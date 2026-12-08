@@ -303,7 +303,7 @@ textarea { width:100%; border:1.5px solid #D8CDBD; border-radius:11px; padding:1
 .req-unit { font-size:12px; }
 .add-item summary { cursor:pointer; color:var(--accent); font-weight:700; font-size:13px; margin:12px 0 4px; min-height:32px; }
 .usage-box { background:var(--accent-bg); border-radius:10px; padding:10px 12px; margin:4px 0 10px; font-size:13px; }
-.item-row { grid-template-columns:1fr 64px 70px 44px 48px auto; }
+.item-row { grid-template-columns:1fr 60px 64px 72px 44px 48px auto; }
 .chk-toggle { display:flex; align-items:center; gap:2px; font-size:13px; }
 .emp-pay { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:6px 12px; font-size:12px; color:#5E4A36; padding:2px 0 4px; }
 .emp-pay label { display:flex; align-items:center; gap:4px; }
@@ -335,7 +335,13 @@ textarea { width:100%; border:1.5px solid #D8CDBD; border-radius:11px; padding:1
 .staff-mode-btn.on { background:var(--accent); color:#fff; }
 .test-banner { background:#FFF4D6; border-bottom:1px solid #E9CF8A; color:#6B4E0E; padding:10px 16px; font-size:13px; line-height:1.5; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
 .test-banner .btn-mini { margin-left:auto; }
-@media(max-width:560px){ .item-row { grid-template-columns:1fr 64px 70px; } .item-row.head { display:none; } .item-row > :nth-child(1) { grid-column:1/-1; } }
+@media(max-width:560px){ .item-row { grid-template-columns:1fr 1fr 1fr; } .item-row.head { display:none; } .item-row > :nth-child(1) { grid-column:1/-1; } }
+.summary-pre { background:#F4FAFD; border:1px solid var(--accent-soft); border-radius:10px; padding:12px; font-size:13px; line-height:1.6; white-space:pre-wrap; font-family:inherit; margin:0 0 10px; }
+.steps { padding-left:20px; font-size:13px; line-height:1.7; margin:8px 0; } .steps li { margin-bottom:8px; }
+.steps code { background:#F0E9DD; padding:1px 5px; border-radius:4px; }
+.link-summary { cursor:pointer; color:var(--accent); font-weight:700; font-size:13px; min-height:32px; }
+.prev-row.off { opacity:.55; }
+.payday.cash-alert { background:#FBE4E3; color:#7A1F1C; }
 .kv { display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid #F0E9DD; font-size:14px; }
 .kv b { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric:tabular-nums; }
 </style>
@@ -603,7 +609,7 @@ function renderApp() {
     <main class="content" id="screen"><div class="loading">${tt("loading")}</div></main>`;
   renderScreen();
   refreshBoardBadge();
-  if (isAdmin()) purgeOldPhotos(false);
+  if (isAdmin()) { purgeOldPhotos(false); postRecurring(false); }
 }
 function go(t) { resetCam(); if (t === "board") { board.mode = "list"; board.id = null; } state.tab = t; renderApp(); }
 const SCREENS = {
@@ -634,7 +640,7 @@ async function screenDashboard(){
     sb.from("notes").select("id,title,category,author_employee_id,last_activity_at,last_activity_by,resolved,photo_path,note_comments(count)")
       .gte("last_activity_at", since).order("last_activity_at", { ascending:false }).limit(15),
     sb.from("notes").select("id", { count:"exact", head:true }).eq("resolved", false),
-    sb.from("closings").select("cash,gcash,card").eq("date", d).maybeSingle(),
+    sb.from("closings").select("*").eq("date", d).maybeSingle(),
     sbk.from("supply_requests").select("id", { count:"exact", head:true }).eq("source","CAFE").eq("status","PENDING"),
     unreadNoteIds(),
   ]);
@@ -649,6 +655,8 @@ async function screenDashboard(){
   const working = attRows.filter((a) => a.clock_in && !a.clock_out);
   const low = (inv.data||[]).filter((i) => Number(i.stock) < Number(i.reorder_level));
   const sales = close.data ? closingTotal(close.data) : null;
+  const mc = await sb.from("closings").select("*").gte("date", d.slice(0, 8) + "01").lte("date", d), cst = cashStats(mc.data || []);
+  const todayDiff = close.data ? closingDiff(close.data) : null;
   const ko = state.lang === "ko";
   const workingTxt = working.map((a) => `${esc(empName(empById(a.employee_id)))} ${timeHM(a.clock_in)}${a.verified?" ✅":" ⚠️"}`).join("<br>");
   const lowTxt = low.slice(0,4).map((i) => `${esc(ko?i.name:(i.name_en||i.name))} ${Number(i.stock)}/${Number(i.reorder_level)}${esc(i.unit||"")}`).join("<br>");
@@ -686,9 +694,10 @@ async function screenDashboard(){
   const pp = (() => { const c = currentPeriod(); return payPeriod(c.month, c.half); })();
   $("screen").innerHTML = `<div class="report-title">${ko?"오늘의 매장":"Today at the cafe"} <span>· ${d}</span></div>
     ${supErr}
+    ${cst.streak >= 3 ? `<button class="payday cash-alert" onclick="go('report')">🚨 ${ko?`현금이 ${cst.streak}일 연속 부족합니다 · 이번 달 누적 ${diffTxt(cst.total)} — 보고서 보기`:`Cash short ${cst.streak} days in a row · month ${diffTxt(cst.total)}`} →</button>` : ""}
     ${d === pp.end ? `<button class="payday" onclick="pay.month=null;go('payroll')">💸 ${ko?`오늘은 급여일입니다 (${pp.start.slice(5)} ~ ${pp.end.slice(5)}) — 급여 확인하기`:`Pay day today (${pp.start.slice(5)} – ${pp.end.slice(5)}) — open payroll`} →</button>` : ""}
     <div class="kpi-row four">
-      <div class="kpi accent" role="button" tabindex="0" style="cursor:pointer" onclick="openClosing(today())"><div class="kpi-label">${ko?"오늘 매출":"Today's sales"}</div><div class="kpi-value">${sales===null?"—":fmt(sales)}</div><div class="delta flat">${sales===null?(ko?"마감 전":"Not closed yet"):(ko?"마감 완료":"Closed")}</div></div>
+      <div class="kpi accent" role="button" tabindex="0" style="cursor:pointer" onclick="openClosing(today())"><div class="kpi-label">${ko?"오늘 매출":"Today's sales"}</div><div class="kpi-value">${sales===null?"—":fmt(sales)}</div><div class="delta flat">${sales===null?(ko?"마감 전":"Not closed yet"):`${ko?"차액":"Diff"} ${diffTxt(todayDiff)} · ${ko?"월":"Mo"} ${diffTxt(cst.total)}`}</div></div>
       <div class="kpi"><div class="kpi-label">${ko?"근무 중":"Working now"}</div><div class="kpi-value">${working.length}</div><div class="kpi-sub">${workingTxt}</div></div>
       <div class="kpi ${low.length?"alert":""}"><div class="kpi-label">${ko?"저재고":"Low stock"}</div><div class="kpi-value">${low.length}</div><div class="kpi-sub">${lowTxt}</div></div>
       <div class="kpi ${sup.count?"alert":""}"><div class="kpi-label">${ko?"승인 대기":"Pending approval"}</div><div class="kpi-value">${sup.error?"—":(sup.count||0)}</div><div class="kpi-sub">${ko?"☕ 공급요청":"☕ Supply requests"}</div></div>
@@ -741,6 +750,7 @@ async function screenManage(){
       </div>
     </div>
     <div class="grid-2">${salesHTML}</div>
+    ${await alertCardHTML()}
     <div class="card"><h2>📷 ${ko?"출근 사진 보관":"Clock-in photo retention"}</h2>
       <div class="kv"><span>${ko?"보관 기간":"Keep photos for"}</span><span><input id="keepDays" type="number" min="30" max="730" step="1" value="${esc(s.photo_retention_days||90)}" style="width:80px;border:1px solid #D8CDBD;border-radius:7px;padding:6px 8px;text-align:right"> ${ko?"일":"days"}</span></div>
       <div class="kv"><span>${ko?"마지막 자동 정리":"Last cleanup"}</span><b>${esc(s.photo_cleanup_on || "—")}</b></div>
@@ -1223,7 +1233,8 @@ const isTracked = (i) => i.daily_check || Number(i.reorder_level) > 0;
 const inv = { items:[], move:{ itemId:"", type:"OUT" }, req:{}, reqNote:"", reqCat:"DRINK", filter:"CHECK", check:{}, usageOpen:null, adminCat:"DRINK" };
 
 async function loadInventoryItems(){
-  let r = await sb.from("inventory_items").select("id,name,name_en,unit,stock,reorder_level,active,sort,category,groups,daily_check").order("sort").order("id");
+  let r = await sb.from("inventory_items").select("id,name,name_en,unit,stock,reorder_level,active,sort,category,groups,daily_check,unit_cost").order("sort").order("id");
+  if (r.error) r = await sb.from("inventory_items").select("id,name,name_en,unit,stock,reorder_level,active,sort,category,groups,daily_check").order("sort").order("id"); // 11 SQL 실행 전
   if (r.error) r = await sb.from("inventory_items").select("id,name,name_en,unit,stock,reorder_level,active,sort").order("sort").order("id"); // 08 SQL 실행 전
   if (r.error) throw r.error;
   inv.items = r.data || [];
@@ -1445,6 +1456,7 @@ async function itemAdminHTML(){
         <select class="cat-sel" aria-label="category" onchange="updateItemCat(${i.id}, this.value)">${Object.keys(INV_CATS).map((c) => `<option value="${c}" ${itemCat(i)===c?"selected":""}>${invCatLabel(c)}</option>`).join("")}</select></div>
       <input aria-label="unit" value="${esc(i.unit||"")}" onchange="updateItem(${i.id},'unit',this.value.trim())">
       <input aria-label="reorder level" type="number" min="0" step="any" value="${qtyFmt(i.reorder_level)}" onchange="updateItem(${i.id},'reorder_level',Number(this.value)||0)">
+      ${i.unit_cost !== undefined ? `<input aria-label="unit cost" type="number" min="0" step="any" placeholder="₱" value="${i.unit_cost ?? ""}" onchange="updateItem(${i.id},'unit_cost',this.value===''?null:Number(this.value))">` : "<span></span>"}
       <label class="chk-toggle"><input type="checkbox" ${i.daily_check?"checked":""} onchange="updateItem(${i.id},'daily_check',this.checked)"> 📋</label>
       <button class="btn-mini" onclick="inv.usageOpen=inv.usageOpen===${i.id}?null:${i.id};screenInventory()">🔗 ${us.length || ""}</button>
       <button class="mng-del" onclick="updateItem(${i.id},'active',${i.active===false})">${i.active===false?(ko?"복구":"Restore"):(ko?"숨김":"Hide")}</button></div>
@@ -1455,7 +1467,7 @@ async function itemAdminHTML(){
   }).join("");
   return `<div class="card"><h2>${ko?"품목 관리":"Items"}</h2>
     <div class="fchips">${Object.keys(INV_CATS).map((c) => `<button class="fchip ${cat===c?"on":""}" onclick="inv.adminCat='${c}';screenInventory()">${invCatLabel(c)}</button>`).join("")}</div>
-    <div class="item-row head muted"><span>${ko?"품목":"Item"}</span><span>${ko?"단위":"Unit"}</span><span>${ko?"최소재고":"Min"}</span><span>${ko?"매일":"Daily"}</span><span>${ko?"판매연결":"Menu"}</span><span></span></div>
+    <div class="item-row head muted"><span>${ko?"품목":"Item"}</span><span>${ko?"단위":"Unit"}</span><span>${ko?"최소재고":"Min"}</span><span>${ko?"단가₱":"Cost₱"}</span><span>${ko?"매일":"Daily"}</span><span>${ko?"판매연결":"Menu"}</span><span></span></div>
     ${rows || `<p class="empty">—</p>`}
     <p class="hint">${ko?"📋 = 퇴근 전 매일 개수 확인 품목. 🔗 = 메뉴가 팔릴 때 재고에서 자동으로 빠지는 양(예: 산도 1개 판매 → 산도 1개). 최소재고보다 적으면 빨간 경고. 새 품목은 위 '물품 신청'에서 추가합니다.":"📋 = counted every day before closing. 🔗 = amount deducted per menu item sold. Below min stock shows red. Add new items in the order request above."}</p></div>`;
 }
@@ -1638,11 +1650,11 @@ const cl = { date:null, loadedFor:null, qty:{}, promo:{}, free:{}, src:{}, cash:
 const SOURCES = { REELS:{ko:"릴스·SNS",en:"Reels / SNS",tl:"Reels"}, FLYER:{ko:"전단지",en:"Flyer",tl:"Flyer"}, WALKIN:{ko:"지나가다가",en:"Walk-in",tl:"Dumaan lang"}, OTHER:{ko:"기타·지인",en:"Other / friend",tl:"Iba pa"} };
 const srcLabel = (k) => state.lang==="ko" ? SOURCES[k].ko : SOURCES[k].en;
 async function loadClosing(date){
-  Object.assign(cl, { qty:{}, promo:{}, free:{}, src:{}, cash:"", gcash:"", card:"", note:"", exists:false, by:null, at:null });
+  Object.assign(cl, { qty:{}, promo:{}, free:{}, src:{}, cash:"", gcash:"", card:"", note:"", diffReason:"", exists:false, by:null, at:null });
   const { data, error } = await sb.from("closings").select("*").eq("date", date).maybeSingle();
   if (error) throw error;
   if (data) {
-    Object.assign(cl, { exists:true, cash:data.cash ?? "", gcash:data.gcash ?? "", card:data.card || "", note:data.note || "", by:data.closed_by, at:data.updated_at, src:{ ...(data.sources||{}) } });
+    Object.assign(cl, { exists:true, cash:data.cash ?? "", gcash:data.gcash ?? "", card:data.card || "", note:data.note || "", by:data.closed_by, at:data.updated_at, src:{ ...(data.sources||{}) }, diffReason:data.diff_reason || "" });
     Object.entries(data.items||{}).forEach(([id, v]) => {
       if (id === "_free") { cl.free = { ...(v||{}) }; return; }
       if (id.startsWith("_")) return;
@@ -1744,11 +1756,18 @@ async function saveClosing(){
   if (Object.keys(free).length) items._free = free;
   const menuTotal = Object.values(items).reduce((s, v) => s + (v.q ? v.q*v.p : 0), 0);
   const recv = (Number(cl.cash)||0) + (Number(cl.gcash)||0) + (Number(cl.card)||0);
-  if (Math.abs(recv - menuTotal) >= 0.005 && !confirm(state.lang==="ko" ? `메뉴 합계(${fmt(menuTotal)})와 실제 수입(${fmt(recv)})이 다릅니다. 그대로 저장할까요?` : `Menu total (${fmt(menuTotal)}) and income (${fmt(recv)}) differ. Save anyway?`)) return;
+  let diffReason = null;
+  if (Math.abs(recv - menuTotal) >= 0.005) {
+    const ko = state.lang === "ko", dv = recv - menuTotal;
+    diffReason = prompt(ko ? `메뉴 합계(${fmt(menuTotal)})와 실제 수입(${fmt(recv)})이 ${diffTxt(dv)} 다릅니다.\n사유를 적고 저장하세요 (예: 거스름돈 실수, 할인 누락). 사장님 보고서에 표시됩니다.` : `Menu total (${fmt(menuTotal)}) and income (${fmt(recv)}) differ by ${diffTxt(dv)}.\nEnter a reason to save (shown to the owner).`, cl.diffReason || "");
+    if (diffReason === null) return;
+    diffReason = diffReason.trim() || (ko ? "사유 미입력" : "no reason given");
+  }
   const btn = $("saveBtn"); btn.disabled = true; btn.textContent = tt("saving");
   const src = {}; Object.entries(cl.src).forEach(([k, v]) => { if (Number(v) > 0) src[k] = Number(v); });
   const row = { date: cl.date, items, cash: Number(cl.cash)||0, gcash: Number(cl.gcash)||0, card: Number(cl.card)||0, note: cl.note.trim() || null, closed_by: state.user.id };
-  let { error } = await sb.from("closings").upsert({ ...row, sources: src }, { onConflict:"date" });
+  let { error } = await sb.from("closings").upsert({ ...row, sources: src, diff_reason: diffReason }, { onConflict:"date" });
+  if (error && /diff_reason/.test(error.message)) ({ error } = await sb.from("closings").upsert({ ...row, sources: src }, { onConflict:"date" })); // 11 SQL 실행 전
   if (error && /sources/.test(error.message)) ({ error } = await sb.from("closings").upsert(row, { onConflict:"date" })); // 08 SQL 실행 전
   if (error) { toast(tt("save_fail") + error.message); btn.disabled = false; btn.innerHTML = tl("save_closing"); return; }
   const n = await syncSalesUsage(cl.date, items);
@@ -1785,7 +1804,7 @@ const sales = { month:null, rankMonth:null, rankBy:"q", repMonth:null, expMonth:
 async function screenDaily(){
   const month = sales.month ||= thisMonth(), { start, end, days } = monthRange(month), ko = state.lang === "ko", d0 = today();
   const [cs, ex, first] = await Promise.all([
-    sb.from("closings").select("date,cash,gcash,card,note").gte("date", start).lt("date", end),
+    sb.from("closings").select("*").gte("date", start).lt("date", end),
     sb.from("expenses").select("date,amount").gte("date", start).lt("date", end),
     sb.from("closings").select("date").order("date").limit(1),
   ]);
@@ -1794,14 +1813,15 @@ async function screenDaily(){
   const byDate = Object.fromEntries((cs.data||[]).map((c) => [c.date, c])), expBy = {};
   (ex.data||[]).forEach((e) => { expBy[e.date] = (expBy[e.date]||0) + Number(e.amount); });
   const dates = []; for (let i = days; i >= 1; i--) { const d = `${month}-${String(i).padStart(2,"0")}`; if (d <= d0) dates.push(d); }
-  const tot = { cash:0, gcash:0, card:0, sales:0, exp:0 };
+  const tot = { cash:0, gcash:0, card:0, sales:0, exp:0, diff:0 };
   const rows = dates.map((d) => {
     const c = byDate[d], e = expBy[d] || 0, s = c ? closingTotal(c) : 0;
-    if (c) { tot.cash += Number(c.cash); tot.gcash += Number(c.gcash); tot.card += Number(c.card||0); tot.sales += s; } tot.exp += e;
+    const df = c ? closingDiff(c) : 0;
+    if (c) { tot.cash += Number(c.cash); tot.gcash += Number(c.gcash); tot.card += Number(c.card||0); tot.sales += s; tot.diff += df; } tot.exp += e;
     return `<tr class="${[0,6].includes(new Date(d+"T00:00:00").getDay())?"we":""}" onclick="openClosing('${d}')" style="cursor:pointer">
       <td>${d.slice(8)} <span class="muted">${weekday(d)}</span></td>
-      ${c ? `<td class="num">${fmt(c.cash)}</td><td class="num">${fmt(c.gcash)}</td><td class="num">${fmt(c.card||0)}</td><td class="num"><b>${fmt(s)}</b>${c.note?" 📝":""}</td>`
-          : `<td colspan="4" class="muted" style="text-align:center">${d===d0?(ko?"마감 전":"not closed yet"):d<firstDate?"—":`<span class="tag-due">${ko?"미마감":"missing"}</span>`}</td>`}
+      ${c ? `<td class="num">${fmt(c.cash)}</td><td class="num">${fmt(c.gcash)}</td><td class="num">${fmt(c.card||0)}</td><td class="num"><b>${fmt(s)}</b>${c.note?" 📝":""}</td><td class="num ${diffCls(df)}" title="${esc(c.diff_reason||"")}">${diffTxt(df)}${c.diff_reason ? " 💬" : ""}</td>`
+          : `<td colspan="5" class="muted" style="text-align:center">${d===d0?(ko?"마감 전":"not closed yet"):d<firstDate?"—":`<span class="tag-due">${ko?"미마감":"missing"}</span>`}</td>`}
       <td class="num">${e ? fmt(e) : "—"}</td><td class="num ${s-e>=0?"pos":"neg"}">${c||e ? fmt(s-e) : "—"}</td></tr>`;
   }).join("");
   const closedDays = Object.keys(byDate).length;
@@ -1816,10 +1836,10 @@ async function screenDaily(){
     </div>
     ${chartDates.length ? `<div class="card">${svgBars(chartDates.map((d) => d.slice(8)), chartDates.map((d) => byDate[d] ? closingTotal(byDate[d]) : 0))}</div>` : ""}
     <div class="card"><div class="tscroll"><table class="data-table">
-      <thead><tr><th>${ko?"날짜":"Date"}</th><th class="num">${ko?"현금":"Cash"}</th><th class="num">GCash</th><th class="num">${ko?"카드/기타":"Card"}</th><th class="num">${ko?"매출":"Sales"}</th><th class="num">${ko?"지출":"Exp."}</th><th class="num">${ko?"순이익":"Net"}</th></tr></thead>
-      <tbody>${rows || `<tr><td colspan="7" class="empty">—</td></tr>`}
-      <tr class="att-total"><td>${ko?"합계":"Total"}</td><td class="num">${fmt(tot.cash)}</td><td class="num">${fmt(tot.gcash)}</td><td class="num">${fmt(tot.card)}</td><td class="num">${fmt(tot.sales)}</td><td class="num">${fmt(tot.exp)}</td><td class="num">${fmt(tot.sales-tot.exp)}</td></tr></tbody></table></div>
-      <p class="hint">${ko?"날짜를 누르면 그날 마감을 열어 수정할 수 있어요.":"Tap a day to open and edit its closing."}</p></div>`;
+      <thead><tr><th>${ko?"날짜":"Date"}</th><th class="num">${ko?"현금":"Cash"}</th><th class="num">GCash</th><th class="num">${ko?"카드/기타":"Card"}</th><th class="num">${ko?"매출":"Sales"}</th><th class="num">${ko?"현금 차액":"Cash diff"}</th><th class="num">${ko?"지출":"Exp."}</th><th class="num">${ko?"순이익":"Net"}</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="8" class="empty">—</td></tr>`}
+      <tr class="att-total"><td>${ko?"합계":"Total"}</td><td class="num">${fmt(tot.cash)}</td><td class="num">${fmt(tot.gcash)}</td><td class="num">${fmt(tot.card)}</td><td class="num">${fmt(tot.sales)}</td><td class="num ${diffCls(tot.diff)}">${diffTxt(tot.diff)}</td><td class="num">${fmt(tot.exp)}</td><td class="num">${fmt(tot.sales-tot.exp)}</td></tr></tbody></table></div>
+      <p class="hint">${ko?"날짜를 누르면 그날 마감을 열어 수정할 수 있어요. 현금 차액 = 현금+GCash+카드 − 메뉴 합계 (− 는 부족, 💬 는 차액 사유 있음).":"Tap a day to open and edit its closing. Cash diff = cash+GCash+card − menu total (− = short, 💬 = reason given)."}</p></div>`;
 }
 function svgBars(labels, values){
   const W = 720, H = 260, pl = 78, pr = 8, pt = 16, pb = 36, iw = W-pl-pr, ih = H-pt-pb, max = Math.max(...values, 1), n = labels.length, bw = iw/n;
@@ -1850,13 +1870,13 @@ async function screenMenuRank(){
   if (error) throw error;
   const agg = {};
   (data||[]).forEach((c) => Object.entries(closingLines(c.items)).forEach(([id, o]) => { const a = (agg[id] ||= { q:0, rev:0, free:0 }); a.q += o.q; a.rev += o.rev; a.free += o.free; }));
-  const by = sales.rankBy, list = Object.entries(agg).map(([id, o]) => ({ id, ...o, m: menuById(id) })).sort((a, b) => (by === "rev" ? b.rev - a.rev : (b.q + b.free) - (a.q + a.free)));
+  const by = sales.rankBy, marginView = by === "margin" ? await marginHTML(agg) : "", list = Object.entries(agg).map(([id, o]) => ({ id, ...o, m: menuById(id) })).sort((a, b) => (by === "rev" ? b.rev - a.rev : (b.q + b.free) - (a.q + a.free)));
   const max = Math.max(...list.map((r) => by === "rev" ? r.rev : r.q + r.free), 1), totQ = list.reduce((s, r) => s + r.q, 0), totR = list.reduce((s, r) => s + r.rev, 0);
   const catAgg = {}; list.forEach((r) => { const c = menuCat(r.m); catAgg[c] = (catAgg[c]||0) + r.rev; });
   $("screen").innerHTML = `<div class="report-title">${tt("tab_menurank")} <span>· ${month}</span></div>
     <div class="filter-bar"><input type="month" value="${month}" max="${thisMonth()}" aria-label="month" onchange="sales.rankMonth=this.value;screenMenuRank()">
-      <div class="fchips" style="margin:0">${[["q", ko?"판매 수량":"By quantity"], ["rev", ko?"매출액":"By revenue"]].map(([k, l]) => `<button class="fchip ${by===k?"on":""}" onclick="sales.rankBy='${k}';screenMenuRank()">${l}</button>`).join("")}</div></div>
-    <div class="grid-2">
+      <div class="fchips" style="margin:0">${[["q", ko?"판매 수량":"By quantity"], ["rev", ko?"매출액":"By revenue"], ["margin", ko?"💹 원가·마진":"💹 Margin"]].map(([k, l]) => `<button class="fchip ${by===k?"on":""}" onclick="sales.rankBy='${k}';screenMenuRank()">${l}</button>`).join("")}</div></div>
+    ${marginView || `<div class="grid-2">
       <div class="card"><h2>${ko?"메뉴별":"By menu"} <span class="muted">${totQ}${ko?"잔/개":" sold"} · ${fmt(totR)}</span></h2>
         ${list.map((r, i) => { const v = by === "rev" ? r.rev : r.q + r.free; return `<div class="bar-row rank-row"><span class="bar-name"><b class="rank-no">${i+1}</b>${esc(menuName(r.m) || r.id)}</span>
           <div class="bar-track"><div class="bar-fill" style="width:${(v/max*100).toFixed(1)}%"></div></div>
@@ -1865,7 +1885,7 @@ async function screenMenuRank(){
       <div class="card"><h2>${ko?"분류별 매출":"Sales by category"}</h2>
         ${Object.keys(MENU_CATS).filter((c) => catAgg[c]).map((c) => `<div class="ebar-row"><span class="ebar-name">${menuCatLabel(c)}</span><div class="ebar-track"><div class="ebar-fill" style="width:${(catAgg[c]/(totR||1)*100).toFixed(1)}%"></div></div><span class="ebar-val">${Math.round(catAgg[c]/(totR||1)*100)}%</span></div>`).join("") || `<p class="empty">—</p>`}
         <p class="hint">🎁 ${ko?"= 쿠폰/무료 제공 수량 (매출 0, 수량 순위에만 포함)":"= free/coupon items (₱0, counted in quantity only)"}</p></div>
-    </div>`;
+    </div>`}`;
 }
 
 // ── 월별 보고서 ──
@@ -1918,6 +1938,14 @@ async function screenReport(){
         ${[1,2,3,4,5,6,0].map((w) => `<div class="ebar-row"><span class="ebar-name">${WEEKDAYS[ko?"ko":"en"][w]}</span><div class="ebar-track"><div class="bar-fill" style="width:${(wdAvg[w]/wdMax*100).toFixed(1)}%"></div></div><span class="ebar-val">${wdAvg[w] ? kfmt(wdAvg[w]) : "—"}</span></div>`).join("")}
       </div>
     </div>
+    ${(() => { const cs2 = cashStats((cs.data||[]).filter((x) => x.date.startsWith(month))); if (!cs2.list.length) return "";
+      const worst = cs2.list.filter((c) => c.diff < 0).sort((a, b) => a.diff - b.diff).slice(0, 3);
+      return `<div class="card"><h2>💵 ${ko?"현금 차액":"Cash differences"} <span class="${diffCls(cs2.total)}">${diffTxt(cs2.total)}</span></h2>
+        ${cs2.streak >= 3 ? `<div class="low-box">🚨 ${ko?`최근 ${cs2.streak}일 연속 현금 부족`:`${cs2.streak} days in a row short`}</div>` : ""}
+        <div class="kv"><span>${ko?"부족한 날 / 남은 날":"Short / over days"}</span><b>${cs2.short} / ${cs2.over} <span class="muted">(${cs2.list.length}${ko?"일 중":" days"})</span></b></div>
+        ${worst.length ? `<div class="kv"><span>${ko?"부족이 큰 날":"Largest shortages"}</span><span>${worst.map((c) => `${c.date.slice(5)} <b class="neg">${diffTxt(c.diff)}</b>${c.diff_reason ? ` <span class="muted">(${esc(c.diff_reason)})</span>` : ""}`).join("<br>")}</span></div>` : ""}
+        <div class="section-label">${ko?"마감한 사람별":"By who closed"}</div>
+        ${Object.entries(cs2.by).map(([id, o]) => `<div class="prev-row"><span>${esc(empName(empById(id)) || "—")} <span class="muted">${o.n}${ko?"회 · 부족":" closings · short"} ${o.short}</span></span><b class="${diffCls(o.sum)}">${diffTxt(o.sum)}</b></div>`).join("")}</div>`; })()}
     ${(() => { const tot = Object.values(cur.src).reduce((a, b) => a + b, 0); if (!tot) return "";
       return `<div class="card"><h2>📣 ${ko?"유입 경로":"How customers found us"} <span class="muted">${tot}${ko?"팀":" groups"}</span></h2>
         ${Object.keys(SOURCES).map((k) => `<div class="ebar-row"><span class="ebar-name">${srcLabel(k)}</span><div class="ebar-track"><div class="bar-fill" style="width:${((cur.src[k]||0)/tot*100).toFixed(1)}%"></div></div><span class="ebar-val">${cur.src[k]||0} · ${Math.round((cur.src[k]||0)/tot*100)}%</span></div>`).join("")}</div>`; })()}
@@ -1932,11 +1960,13 @@ async function screenReport(){
 async function manageSalesHTML(){
   await loadMenus();
   const ko = state.lang === "ko", month = sales.expMonth ||= thisMonth(), { start, end } = monthRange(month);
-  const { data: exps } = await sb.from("expenses").select("id,date,category,amount,note,created_by").gte("date", start).lt("date", end).order("date", { ascending:false }).order("id", { ascending:false });
+  const [{ data: exps }, cm, recHTML] = await Promise.all([
+    sb.from("expenses").select("id,date,category,amount,note,created_by").gte("date", start).lt("date", end).order("date", { ascending:false }).order("id", { ascending:false }),
+    menuCostMap(), recurringHTML()]);
   const menuRows = Object.keys(MENU_CATS).map((c) => {
     const ms = (state.menusAll||[]).filter((m) => menuCat(m) === c); if (!ms.length) return "";
     return `<div class="section-label">${menuCatLabel(c)}</div>` + ms.map((m) => `<div class="menu-mng ${m.active===false?"off":""}">
-      <div><b>${esc(m.name)}</b>${m.name_en ? `<span class="m-en">${esc(m.name_en)}</span>` : ""}</div>
+      <div><b>${esc(m.name)}</b>${m.name_en ? `<span class="m-en">${esc(m.name_en)}</span>` : ""}${costLine(m, cm)}</div>
       <select aria-label="category" onchange="updateMenu('${esc(m.id)}','category',this.value)">${Object.keys(MENU_CATS).map((k) => `<option value="${k}" ${menuCat(m)===k?"selected":""}>${menuCatLabel(k)}</option>`).join("")}</select>
       <div class="peso-field"><span>${PESO}</span><input type="number" inputmode="decimal" min="0" aria-label="price" value="${Number(m.price)}" onchange="updateMenu('${esc(m.id)}','price',Number(this.value)||0)"></div>
       <button class="mng-del" onclick="updateMenu('${esc(m.id)}','active',${m.active===false})">${m.active===false?(ko?"복구":"Restore"):(ko?"숨김":"Hide")}</button></div>`).join("");
@@ -1953,6 +1983,8 @@ async function manageSalesHTML(){
     <div class="card"><div class="card-head"><h2>💸 ${ko?"지출":"Expenses"} <span class="muted">${fmt(expTotal)}</span></h2>
         <input type="month" value="${month}" max="${thisMonth()}" aria-label="month" onchange="sales.expMonth=this.value;renderScreen()" style="border:1px solid #D8CDBD;border-radius:9px;padding:6px 8px"></div>
       ${expenseFormHTML("mx", true)}
+      ${recHTML}
+      <div class="section-label">${ko?"이 달 지출":"This month"}</div>
       ${(exps||[]).map((e) => `<div class="prev-row"><span>${e.date.slice(5)} · ${esc(expCatLabel(e.category))}${e.note ? ` <span class="muted">· ${esc(e.note)}</span>` : ""}${e.created_by ? ` <span class="muted">· ${esc(empName(empById(e.created_by)))}</span>` : ""}</span>
         <span><b>${fmt(e.amount)}</b> <button class="link-del" aria-label="delete" onclick="delExpense(${e.id})">✕</button></span></div>`).join("") || `<p class="empty">—</p>`}</div>`;
 }
@@ -2280,6 +2312,162 @@ async function myPayHTML(){
     <div class="kv"><span>${ko?"예상 급여":"Estimated pay"}</span><b>${fmt2(r.net)}</b></div>
     <p class="hint">${ko?`지급일 ${period.end.slice(5)} · 근무시간표(${toHM(me.shift_start)}–${toHM(me.shift_end)}) 기준, 지각·조퇴는 차감됩니다.`:`Pay day ${period.end.slice(5)} · based on your shift ${toHM(me.shift_start)}–${toHM(me.shift_end)}; late/early time is deducted.`}</p></div>`;
 }
+
+// ══ 사장님 도구: 현금 차액 · 메뉴 원가/마진 · 고정비 · 매일 요약 알림 ══
+
+// ── 현금 차액: (현금+GCash+카드) − 메뉴 판매 합계. 음수 = 부족 ──
+const closingDiff = (c) => Math.round((closingTotal(c) - Object.values(closingLines(c.items)).reduce((s, o) => s + o.rev, 0)) * 100) / 100;
+// 마감 목록(날짜 무관) → 합계, 부족한 날, 최근부터 연속 부족 일수, 마감한 사람별
+function cashStats(closings){
+  const list = (closings||[]).slice().sort((a, b) => b.date.localeCompare(a.date)).map((c) => ({ ...c, diff: closingDiff(c) }));
+  let streak = 0; for (const c of list) { if (c.diff < 0) streak++; else break; }
+  const by = {};
+  list.forEach((c) => { const k = c.closed_by || 0, o = (by[k] ||= { sum:0, n:0, short:0 }); o.sum += c.diff; o.n++; if (c.diff < 0) o.short++; });
+  return { list, total: list.reduce((s, c) => s + c.diff, 0), short: list.filter((c) => c.diff < 0).length, over: list.filter((c) => c.diff > 0).length, streak, by };
+}
+const diffTxt = (v) => Math.abs(v) < 0.005 ? "0" : (v > 0 ? "+" : "−") + fmt(Math.abs(v)).replace("−", "");
+const diffCls = (v) => Math.abs(v) < 0.005 ? "" : v < 0 ? "neg" : "pos";
+
+// ── 메뉴 원가: Σ(1개당 사용량 × 품목 단가) ──
+async function menuCostMap(){
+  const [u, it] = await Promise.all([sb.from("menu_usage").select("menu_id,item_id,qty"), sb.from("inventory_items").select("id,name,unit_cost")]);
+  if (u.error || it.error) return null;
+  const items = Object.fromEntries((it.data||[]).map((i) => [i.id, i])), map = {};
+  (u.data||[]).forEach((x) => {
+    const o = (map[x.menu_id] ||= { cost:0, missing:[], links:0 }), i = items[x.item_id]; o.links++;
+    if (i && i.unit_cost != null && i.unit_cost !== "") o.cost += Number(x.qty) * Number(i.unit_cost); else o.missing.push(i?.name || x.item_id);
+  });
+  return map;
+}
+function costLine(m, cm){
+  const ko = state.lang === "ko", o = cm?.[m.id];
+  if (!cm) return "";
+  if (!o) return `<span class="m-en">${ko?"재료 연결 없음 (재고 탭 🔗)":"No ingredients linked"}</span>`;
+  const price = Number(m.price)||0, margin = price ? (price - o.cost) / price * 100 : 0;
+  return `<span class="m-en">${ko?"원가":"Cost"} ${fmt2(Math.round(o.cost*100)/100)} · ${ko?"마진":"Margin"} <b class="${margin < 50 ? "neg" : "pos"}">${margin.toFixed(0)}%</b>${o.missing.length ? ` · <span class="neg">${ko?"단가 미입력":"no cost"} ${o.missing.length}</span>` : ""}</span>`;
+}
+async function marginHTML(agg){
+  const ko = state.lang === "ko", cm = await menuCostMap();
+  if (!cm) return `<p class="setup-note">${ko?"원가 계산에는 supabase/11_owner_tools.sql 실행이 필요합니다.":"Run supabase/11_owner_tools.sql to enable costs."}</p>`;
+  const rows = Object.entries(agg).map(([id, o]) => { const m = menuById(id), c = cm[id], unit = c ? c.cost : null;
+    const cost = unit == null ? null : unit * (o.q + o.free), profit = cost == null ? null : o.rev - cost;
+    return { id, m, o, unit, cost, profit, margin: o.rev && cost != null ? profit / o.rev * 100 : null, missing: c?.missing.length || 0 }; })
+    .sort((a, b) => (b.profit ?? -1e12) - (a.profit ?? -1e12));
+  const known = rows.filter((r) => r.profit != null), totRev = known.reduce((s, r) => s + r.o.rev, 0), totProfit = known.reduce((s, r) => s + r.profit, 0);
+  return `<div class="card"><h2>💹 ${ko?"메뉴별 원가·마진":"Cost & margin by menu"} ${known.length ? `<span class="muted">${ko?"매출총이익":"Gross profit"} ${fmt2(Math.round(totProfit))} · ${totRev ? (totProfit/totRev*100).toFixed(0) : 0}%</span>` : ""}</h2>
+    <div class="tscroll"><table class="data-table"><thead><tr><th>${ko?"메뉴":"Menu"}</th><th class="num">${ko?"판매":"Sold"}</th><th class="num">${ko?"매출":"Sales"}</th><th class="num">${ko?"1개 원가":"Unit cost"}</th><th class="num">${ko?"이익":"Profit"}</th><th class="num">${ko?"마진":"Margin"}</th></tr></thead>
+    <tbody>${rows.map((r) => `<tr><td>${esc(menuName(r.m) || r.id)}${r.missing ? ` <span class="neg" title="${ko?"단가 미입력 재료":"ingredients without cost"}">*</span>` : ""}</td>
+      <td class="num">${r.o.q}${r.o.free ? `<small class="muted">+${r.o.free}</small>` : ""}</td><td class="num">${fmt(r.o.rev)}</td>
+      <td class="num">${r.unit == null ? `<span class="muted">${ko?"연결 없음":"—"}</span>` : fmt2(Math.round(r.unit*100)/100)}</td>
+      <td class="num">${r.profit == null ? "—" : fmt2(Math.round(r.profit))}</td>
+      <td class="num ${r.margin == null ? "" : r.margin < 50 ? "neg" : "pos"}">${r.margin == null ? "—" : r.margin.toFixed(0) + "%"}</td></tr>`).join("") || `<tr><td colspan="6" class="empty">—</td></tr>`}</tbody></table></div>
+    <p class="hint">${ko?"원가 = 재고 탭 '품목 관리'의 🔗(메뉴 1개당 사용량) × 단가(₱). 무료 쿠폰 음료도 재료가 들어가므로 원가에 포함됩니다. 마진 50% 미만은 빨간색, * 는 단가를 아직 안 넣은 재료가 있는 메뉴입니다.":"Cost = usage per item (🔗 in Items) × unit cost. Free/coupon items count as cost. Under 50% margin is red; * = some ingredient has no cost yet."}</p></div>`;
+}
+
+// ── 고정비 (매달 자동 등록) ──
+async function recurringHTML(){
+  const ko = state.lang === "ko";
+  const { data, error } = await sb.from("recurring_expenses").select("*").order("day_of_month");
+  if (error) return `<p class="setup-note">${ko?"고정비 자동 등록에는 supabase/11_owner_tools.sql 실행이 필요합니다.":"Run supabase/11_owner_tools.sql to enable recurring expenses."}</p>`;
+  return `<div class="section-label">📌 ${ko?"고정비 · 매달 자동 등록":"Fixed monthly expenses"}</div>
+    ${(data||[]).map((r) => `<div class="prev-row ${r.active ? "" : "off"}"><span>${ko?"매달":"Monthly"} <b>${r.day_of_month}${ko?"일":""}</b> · ${esc(expCatLabel(r.category))}${r.note ? ` <span class="muted">· ${esc(r.note)}</span>` : ""}</span>
+      <span><b>${fmt(r.amount)}</b> <button class="btn-mini" style="padding:3px 8px" onclick="toggleRecurring(${r.id}, ${!r.active})">${r.active ? (ko?"중지":"Pause") : (ko?"재개":"Resume")}</button>
+      <button class="link-del" aria-label="delete" onclick="delRecurring(${r.id})">✕</button></span></div>`).join("") || `<p class="muted" style="margin-bottom:8px">${ko?"등록된 고정비가 없습니다.":"None yet."}</p>`}
+    <div class="add-form">
+      <select id="rcCat" aria-label="category">${Object.keys(EXP_CATS).map((k) => `<option value="${k}" ${k==="RENT"?"selected":""}>${expCatLabel(k)}</option>`).join("")}</select>
+      <input id="rcAmt" type="number" inputmode="decimal" min="0" placeholder="${PESO}" aria-label="amount" style="max-width:100px">
+      <input id="rcNote" placeholder="${ko?"항목 (예: 월세)":"Item (e.g. rent)"}" aria-label="note">
+      <label style="display:flex;align-items:center;gap:4px;font-size:13px">${ko?"매달":"Day"} <input id="rcDay" type="number" min="1" max="31" value="1" style="max-width:60px" aria-label="day">${ko?"일":""}</label>
+      <button class="btn-mini" onclick="addRecurring()">${ko?"고정비 추가":"Add"}</button></div>
+    <p class="hint">${ko?"매달 그 날짜가 되면 지출에 자동으로 들어갑니다(31일로 정하면 말일). 같은 달에 두 번 들어가지 않고, 이미 지난 날짜면 바로 이번 달 지출로 등록됩니다.":"Added to expenses automatically on that day each month (31 = last day), once per month."}</p>`;
+}
+async function addRecurring(){
+  const ko = state.lang === "ko", amount = Number($("rcAmt").value), day = Math.min(31, Math.max(1, Math.round(Number($("rcDay").value) || 1)));
+  if (!(amount > 0)) { toast(ko ? "금액을 입력하세요" : "Enter an amount"); return; }
+  const { error } = await sb.from("recurring_expenses").insert({ category: $("rcCat").value, amount, note: $("rcNote").value.trim() || null, day_of_month: day, created_by: state.user.id });
+  if (error) { toast(tt("save_fail") + error.message); return; }
+  const n = await postRecurring(true);
+  toast(tt("saved") + (n ? (ko ? ` · 이번 달 지출 ${n}건 등록` : ` · ${n} added this month`) : "")); renderScreen();
+}
+async function toggleRecurring(id, active){ const { error } = await sb.from("recurring_expenses").update({ active }).eq("id", id); if (error) { toast(error.message); return; } if (active) await postRecurring(true); renderScreen(); }
+async function delRecurring(id){
+  if (!confirm(state.lang==="ko" ? "이 고정비를 삭제할까요? 이미 등록된 지난 지출은 남습니다." : "Delete this? Expenses already added stay.")) return;
+  const { error } = await sb.from("recurring_expenses").delete().eq("id", id); if (error) { toast(error.message); return; } renderScreen();
+}
+// 사장 로그인 시 하루 한 번 (서버 예약 실행이 있어도 안전 — 중복 등록 안 됨)
+async function postRecurring(force){
+  if (!isAdmin()) return 0;
+  const key = "cafe_recurring_" + today();
+  if (!force) { try { if (localStorage.getItem(key)) return 0; } catch (_) {} }
+  const { data, error } = await sb.rpc("post_recurring_expenses");
+  if (error) return 0;
+  try { localStorage.setItem(key, "1"); } catch (_) {}
+  return data || 0;
+}
+
+// ── 매일 요약 알림 (텔레그램) ──
+const tg = { token:"", bot:null, chat:"" };
+async function alertCardHTML(){
+  const ko = state.lang === "ko";
+  const st = await sb.rpc("alert_status");
+  if (st.error) return `<div class="card"><h2>📲 ${ko?"매일 요약 알림":"Daily summary alert"}</h2><p class="setup-note">${ko?"Supabase SQL Editor 에서 supabase/12_daily_alert.sql(또는 00_ALL_IN_ONE.sql)을 실행하면 켜집니다.":"Run supabase/12_daily_alert.sql to enable."}</p></div>`;
+  const s = st.data || {}, hours = Array.from({ length: 24 }, (_, h) => h);
+  const last = s.last_sent_at ? `${ago(s.last_sent_at)}${s.last_status ? ` · ${s.last_status === 200 ? "✓" : "⚠️ " + s.last_status}` : ""}${s.last_error ? ` <span class="neg">${esc(String(s.last_error).slice(0, 80))}</span>` : ""}` : "—";
+  return `<div class="card" id="alertCard"><h2>📲 ${ko?"매일 요약 알림 (텔레그램)":"Daily summary (Telegram)"}</h2>
+    <div class="kv"><span>${ko?"상태":"Status"}</span><b>${s.configured ? (s.enabled ? `✅ ${ko?"켜짐":"On"} (${esc(s.chat_hint || "")})` : (ko?"⏸ 꺼짐":"⏸ Off")) : (ko?"연결 안 됨":"Not connected")}</b></div>
+    <div class="kv"><span>${ko?"보내는 시각 (필리핀)":"Send at (PH time)"}</span><span><select id="alHour" aria-label="hour" onchange="saveAlert(null, null, null, Number(this.value))">${hours.map((h) => `<option value="${h}" ${h===s.hour?"selected":""}>${String(h).padStart(2,"0")}:00</option>`).join("")}</select></span></div>
+    ${s.configured ? `<div class="kv"><span>${ko?"매일 보내기":"Send daily"}</span><input type="checkbox" ${s.enabled?"checked":""} onchange="saveAlert(null, null, this.checked, null)" style="width:22px;height:22px" aria-label="enabled"></div>` : ""}
+    <div class="kv"><span>${ko?"마지막 전송":"Last sent"}</span><span>${last}</span></div>
+    <div class="note-actions" style="margin:10px 0"><button class="btn-mini" onclick="previewSummary()">👀 ${ko?"오늘 요약 미리보기":"Preview today"}</button>${s.configured ? `<button class="btn-mini" onclick="sendSummaryNow()">📤 ${ko?"지금 보내기":"Send now"}</button>` : ""}</div>
+    <pre id="alPreview" class="summary-pre" hidden></pre>
+    <details ${s.configured ? "" : "open"}><summary class="link-summary">${s.configured ? (ko?"다시 연결 / 받는 사람 바꾸기":"Reconnect") : (ko?"연결하기 (3분)":"Connect (3 min)")}</summary>
+      <ol class="steps">
+        <li>${ko?"텔레그램에서 <b>@BotFather</b> 검색 → <code>/newbot</code> → 봇 이름 입력 → 받은 <b>토큰</b>을 복사":"In Telegram open <b>@BotFather</b> → <code>/newbot</code> → copy the <b>token</b>"}</li>
+        <li><div class="add-form" style="margin:6px 0"><input id="tgToken" placeholder="123456789:AA…" aria-label="bot token" value="${esc(tg.token)}"><button class="btn-mini" onclick="checkBot()">${ko?"봇 확인":"Check bot"}</button></div><div id="tgBot" class="muted">${tg.bot ? `✓ @${esc(tg.bot)}` : ""}</div></li>
+        <li>${ko?"알림 받을 폰의 텔레그램에서 위 봇을 열고 <b>아무 메시지</b>나 보냅니다 (여러 명이 받으려면 단체방을 만들고 봇을 초대한 뒤 그 방에 메시지).":"Open the bot on the phone that should receive alerts and send it <b>any message</b> (or add it to a group and post there)."}</li>
+        <li><div class="add-form" style="margin:6px 0"><button class="btn-mini" onclick="findChat()">${ko?"받는 사람 찾기":"Find chat"}</button><input id="tgChat" placeholder="${ko?"또는 chat id 직접 입력":"or enter chat id"}" aria-label="chat id" value="${esc(tg.chat)}" style="max-width:180px"></div><div id="tgChatInfo" class="muted"></div></li>
+        <li><button class="btn-primary" onclick="connectAlert()">✅ ${ko?"연결하고 테스트 보내기":"Connect & send test"}</button></li>
+      </ol>
+      <p class="hint">${ko?"토큰은 서버의 비공개 공간에만 저장되고 앱에서 다시 볼 수 없습니다. 매일 정한 시각에 서버가 직접 보내므로 앱을 열어 두지 않아도 됩니다.":"The token is stored server-side only. The server sends at the set time even when the app is closed."}</p></details></div>`;
+}
+const tgApi = async (token, method) => { if (!/^\d+:[\w-]+$/.test(token)) throw new Error("token format"); const r = await fetch(`https://api.telegram.org/bot${token}/${method}`); return r.json(); };
+async function checkBot(){
+  const ko = state.lang === "ko"; tg.token = $("tgToken").value.trim();
+  try { const r = await tgApi(tg.token, "getMe"); if (!r.ok) throw new Error(r.description || "invalid");
+    tg.bot = r.result.username; $("tgBot").innerHTML = `✓ <a href="https://t.me/${esc(tg.bot)}" target="_blank" rel="noopener">@${esc(tg.bot)}</a> — ${ko?"이 링크를 열어 봇에게 메시지를 보내세요":"open it and send a message"}`;
+  } catch (e) { $("tgBot").innerHTML = `<span class="neg">${ko?"토큰을 확인하세요":"Check the token"} (${esc(e.message)})</span>`; }
+}
+async function findChat(){
+  const ko = state.lang === "ko"; tg.token = $("tgToken").value.trim();
+  try { const r = await tgApi(tg.token, "getUpdates"); if (!r.ok) throw new Error(r.description || "error");
+    const chats = [...new Map((r.result||[]).map((u) => u.message?.chat || u.my_chat_member?.chat || u.channel_post?.chat).filter(Boolean).map((c) => [String(c.id), c])).values()];
+    if (!chats.length) { $("tgChatInfo").innerHTML = `<span class="neg">${ko?"아직 메시지가 없어요. 봇에게 메시지를 보낸 뒤 다시 눌러 주세요.":"No messages yet — message the bot, then try again."}</span>`; return; }
+    const c = chats[chats.length - 1]; tg.chat = String(c.id); $("tgChat").value = tg.chat;
+    $("tgChatInfo").innerHTML = `✓ ${esc(c.title || [c.first_name, c.last_name].filter(Boolean).join(" ") || c.username || tg.chat)} ${chats.length > 1 ? `(${ko?"가장 최근 대화":"latest of"} ${chats.length})` : ""}`;
+  } catch (e) { $("tgChatInfo").innerHTML = `<span class="neg">${ko?"찾지 못했어요 — chat id를 직접 넣어 주세요":"Couldn't fetch — enter the chat id"} (${esc(e.message)})</span>`; }
+}
+async function saveAlert(token, chat, enabled, hour){
+  const { error } = await sb.rpc("set_alert_config", { p_token: token, p_chat_id: chat, p_enabled: enabled, p_hour: hour });
+  if (error) { toast(tt("save_fail") + error.message); return false; }
+  toast(tt("saved")); return true;
+}
+async function connectAlert(){
+  const ko = state.lang === "ko", token = $("tgToken").value.trim(), chat = $("tgChat").value.trim();
+  if (!token || !chat) { toast(ko ? "토큰과 받는 사람(chat id)이 필요합니다" : "Token and chat id required"); return; }
+  if (!(await saveAlert(token, chat, true, Number($("alHour").value)))) return;
+  const r = await sb.rpc("send_daily_summary", { p_date: today() });
+  toast(r.error ? tt("save_fail") + r.error.message : (ko ? "연결했어요 — 텔레그램에 오늘 요약이 도착했는지 확인하세요" : "Connected — check Telegram for today's summary"));
+  tg.token = ""; setTimeout(renderScreen, 2500);
+}
+async function previewSummary(){
+  const { data, error } = await sb.rpc("daily_summary_text", { p_date: today() });
+  const el = $("alPreview"); el.hidden = false; el.textContent = error ? error.message : data;
+}
+async function sendSummaryNow(){
+  const r = await sb.rpc("send_daily_summary", { p_date: today() });
+  toast(r.error ? tt("save_fail") + r.error.message : (state.lang==="ko" ? "보냈어요" : "Sent")); setTimeout(renderScreen, 2500);
+}
+
 
 init();
 </script>
