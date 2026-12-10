@@ -16,6 +16,7 @@
    - [`supabase/10_test_mode.sql`](supabase/10_test_mode.sql) — 직원 모드(테스트) 전용 공간 `cafe_test` (실행 후 Exposed schemas 에 `cafe_test` 추가)
    - [`supabase/11_owner_tools.sql`](supabase/11_owner_tools.sql) — 현금 차액·차액 사유, 품목 단가(메뉴 원가·마진), 고정비 매달 자동 등록
    - [`supabase/12_daily_alert.sql`](supabase/12_daily_alert.sql) — 매일 요약 텔레그램 알림(pg_cron·pg_net), 고정비 자동 등록 예약. 봇 토큰은 비공개 스키마 `cafe_private` 에만 저장
+   - [`supabase/13_trash_trips.sql`](supabase/13_trash_trips.sql) — 쓰레기 운반(IM센터) 교통비: 직원 사진 기록(하루 1회, 금액·날짜는 서버가 결정) → 급여 '교통비'로 자동 합산, 지급 완료 기간은 잠금
 2. **Integrations → Data API → Settings → Exposed schemas** 에 `cafe`, `cafe_test` 추가 (`kfr` 도 유지)
 3. 앱 접속 → `사장` / PIN `0000` 로그인 → **관리** 탭에서 PIN 변경, 직원 추가
 4. 매장 안에서 **관리 → 📍 지금 위치를 매장 좌표로 등록** (출근 지오펜스 기준점, 기본 반경 100m)

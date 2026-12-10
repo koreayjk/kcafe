@@ -685,6 +685,11 @@ async function screenDashboard(){
     events.push({ t, html: `<button class="feed-row feed-btn" onclick="go('${toRecv ? "inventory" : "supply"}')"><span class="feed-ico">${r.status==="DELIVERED" ? "🚚" : "📦"}</span>
     <div class="feed-main"><div><b>${esc(personName(r.requested_by))}</b> ${ko?"주문요청":"request"} ${supBadge(r.status)}${toRecv ? ` <span class="dot-red">${ko?"입고 대기":"to receive"}</span>` : ""}</div><div class="muted">${reqItemsTxt(r.items)}</div></div>
     <span class="muted">${ago(t)}</span></button>` }); });
+  const tr = await sb.from("trash_trips").select("id,employee_id,date,fare,photo_path,admin_edit,created_at").gte("date", addDays(d, -6));
+  (tr.data||[]).forEach((x) => { trashRows.set(x.id, x);
+    events.push({ t: x.created_at, html: `<div class="feed-row"><span class="feed-ico">🗑</span>
+      <div class="feed-main"><b>${esc(empName(empById(x.employee_id)))}</b> ${ko?"쓰레기 운반 (IM센터)":"garbage to IM Center"} · ${fmt2(x.fare)}${x.admin_edit ? ` <span class="muted">${ko?"(사장님 입력)":"(by owner)"}</span>` : ""}
+      ${x.photo_path ? ` <button class="photo-btn" aria-label="photo" onclick="showTrashPhoto(${x.id})">📷</button>` : ""}</div><span class="muted">${ago(x.created_at)}</span></div>` }); });
   const byDay = {}; (checks.data||[]).forEach((c) => (byDay[c.date] ||= []).push(c));
   Object.entries(byDay).forEach(([day, list]) => { const bad = list.filter((c) => Number(c.diff) !== 0), t = list.map((c) => c.created_at).sort().pop();
     events.push({ t, html: `<button class="feed-row feed-btn" onclick="go('inventory')"><span class="feed-ico">📋</span>
@@ -751,6 +756,9 @@ async function screenManage(){
     </div>
     <div class="grid-2">${salesHTML}</div>
     ${await alertCardHTML()}
+    <div class="card"><h2>🗑 ${ko?"쓰레기 운반 교통비":"Garbage trip allowance"}</h2>
+      <div class="kv"><span>${ko?"1회 지급액 (왕복)":"Per trip (round trip)"}</span><span>${PESO}<input id="trashFare" type="number" min="0" step="any" value="${esc(s.trash_fare ?? 30)}" style="width:80px;border:1px solid #D8CDBD;border-radius:7px;padding:6px 8px;text-align:right"></span></div>
+      <p class="hint">${ko?"직원이 출퇴근 탭에서 IM센터 사진을 찍어 기록하면(하루 1회) 이 금액이 급여 '교통비'에 자동으로 더해집니다. 기본 ₱30 = 지프니 ₱15 왕복. 금액을 바꾸면 그 뒤 기록부터 적용됩니다. 빠진 날은 급여 탭 → 직원 → 교통비에서 직접 추가하세요.":"When staff photograph the IM Center drop-off in the Clock tab (once a day), this amount is added to their pay as transport. Default ₱30 = ₱15 jeepney round trip. Changes apply to new records."}</p></div>
     <div class="card"><h2>📷 ${ko?"출근 사진 보관":"Clock-in photo retention"}</h2>
       <div class="kv"><span>${ko?"보관 기간":"Keep photos for"}</span><span><input id="keepDays" type="number" min="30" max="730" step="1" value="${esc(s.photo_retention_days||90)}" style="width:80px;border:1px solid #D8CDBD;border-radius:7px;padding:6px 8px;text-align:right"> ${ko?"일":"days"}</span></div>
       <div class="kv"><span>${ko?"마지막 자동 정리":"Last cleanup"}</span><b>${esc(s.photo_cleanup_on || "—")}</b></div>
@@ -759,6 +767,11 @@ async function screenManage(){
   $("keepDays").addEventListener("change", async (e) => {
     const v = Math.min(730, Math.max(30, Math.round(Number(e.target.value) || 90))); e.target.value = v;
     const { error } = await setSetting("photo_retention_days", v);
+    toast(error ? tt("save_fail") + error.message : tt("saved"));
+  });
+  $("trashFare").addEventListener("change", async (e) => {
+    const v = Math.max(0, round2(Number(e.target.value) || 0)); e.target.value = v;
+    const { error } = await setSetting("trash_fare", v);
     toast(error ? tt("save_fail") + error.message : tt("saved"));
   });
   $("geofence").addEventListener("change", async (e) => {
@@ -861,6 +874,7 @@ async function screenClock(){
     ${storeSet ? "" : `<div class="setup-note">${tt("store_not_set")}</div>`}
     <div class="grid-2">
       <div class="card">${status}</div>
+      ${await trashCardHTML()}
       ${await myPayHTML()}
       <div class="card"><h2>${tl("my_records")}</h2>
         ${rows ? `<table class="data-table"><thead><tr><th>${tt("h_date")}</th><th class="num">${tt("h_in")}</th><th class="num">${tt("h_out")}</th><th class="num">${tt("h_hours")}</th><th></th></tr></thead><tbody>${rows}</tbody></table>` : `<p class="empty">—</p>`}
@@ -2030,6 +2044,17 @@ async function purgeOldPhotos(manual){
       total += cleared;
       if (data.length < 100 || !cleared) break;
     }
+    // 쓰레기 운반 사진도 같은 기간으로 정리 (13 SQL 실행 전이면 건너뜀)
+    for (let round = 0; round < 20; round++) {
+      const { data, error } = await sb.from("trash_trips").select("id,photo_path").not("photo_path", "is", null).lt("created_at", new Date(cutoff + "T00:00:00+08:00").toISOString()).order("id").limit(100);
+      if (error || !data?.length) break;
+      const up = await sb.from("trash_trips").update({ photo_path: null }).in("id", data.map((r) => r.id)).select("id,photo_path");
+      if (up.error) throw up.error;
+      const ok = new Set((up.data||[]).filter((r) => !r.photo_path).map((r) => r.id)), cleared = ok.size;
+      if (cleared) { const rm = await sb.storage.from(STORAGE_BUCKET).remove(data.filter((r) => ok.has(r.id)).map((r) => r.photo_path)); if (rm.error) throw rm.error; }
+      total += cleared;
+      if (data.length < 100 || !cleared) break;
+    }
     // 청소 사진도 같은 기간으로 정리 (08 SQL 실행 전이면 건너뜀)
     for (let round = 0; round < 20; round++) {
       const { data, error } = await sb.from("clean_photos").select("id,photo_path").not("photo_path", "is", null).lt("created_at", new Date(cutoff + "T00:00:00+08:00").toISOString()).order("id").limit(100);
@@ -2078,10 +2103,11 @@ function shiftCalc(e, date, recs){
   return { reg, ot, late, early, open };
 }
 async function computePayroll(period, empIds){
-  const [att, adj] = await Promise.all([
+  const [att, adj, trips] = await Promise.all([
     sb.from("attendance").select("id,employee_id,date,clock_in,clock_out,manual_edit,verified").gte("date", period.start).lte("date", period.end).order("clock_in"),
     sb.from("pay_adjustments").select("id,employee_id,date,kind,amount,note").gte("date", period.start).lte("date", period.end).order("date"),
-  ]);
+    sb.from("trash_trips").select("id,employee_id,date,fare,photo_path,photo_purged_at,admin_edit,note,created_at").gte("date", period.start).lte("date", period.end).order("date"),
+  ]).then(([a, b, t]) => [a, b, t.error ? { data: [] } : t]); // 13 SQL 실행 전이면 교통비 없이 계산
   if (att.error) throw att.error;
   const otOn = state.settings.ot_enabled !== "0", mult = Number(state.settings.ot_multiplier || 1);
   return empIds.map((id) => {
@@ -2093,8 +2119,9 @@ async function computePayroll(period, empIds){
     const s = (f) => days.reduce((t, d) => t + d[f], 0);
     const other = adjs.filter((a) => a.kind !== "MINUS").reduce((t, a) => t + Number(a.amount), 0), ded = adjs.filter((a) => a.kind === "MINUS").reduce((t, a) => t + Number(a.amount), 0);
     const basic = round2(s("pay")), otPay = round2(s("otPay"));
-    return { id, e, p, hourly, days, adjs, worked: days.filter((d) => d.reg > 0).length, reg: s("reg"), ot: s("ot"), late: s("late"), early: s("early"), open: days.filter((d) => d.open).length,
-      basic, otPay, other: round2(other), ded: round2(ded), net: round2(basic + otPay + other - ded) };
+    const myTrips = (trips.data||[]).filter((x) => x.employee_id === id), transport = round2(myTrips.reduce((t, x) => t + Number(x.fare), 0));
+    return { id, e, p, hourly, days, adjs, trips: myTrips, transport, worked: days.filter((d) => d.reg > 0).length, reg: s("reg"), ot: s("ot"), late: s("late"), early: s("early"), open: days.filter((d) => d.open).length,
+      basic, otPay, other: round2(other), ded: round2(ded), net: round2(basic + otPay + transport + other - ded) };
   });
 }
 const pay = { month:null, half:null, open:null };
@@ -2112,6 +2139,7 @@ async function screenPayroll(){
       <td><b>${esc(empName(r.e))}</b>${r.open ? ` <span class="tag-due">${ko?"퇴근누락":"no out"} ${r.open}</span>` : ""}</td>
       <td class="num">${r.worked}</td><td class="num">${fmtH(r.reg)}</td><td class="num ${r.late?"neg":""}">${r.late ? `${r.late}${ko?"분":"m"}` : "—"}</td>
       <td class="num">${r.ot ? fmtH(r.ot) : "—"}</td><td class="num">${fmt2(r.basic)}</td><td class="num">${r.otPay ? fmt2(r.otPay) : "—"}</td>
+      <td class="num">${r.transport ? `${fmt2(r.transport)} <span class="muted">(${r.trips.length})</span>` : "—"}</td>
       <td class="num">${r.other ? fmt2(r.other) : "—"}</td><td class="num ${r.ded?"neg":""}">${r.ded ? "−" + fmt2(r.ded) : "—"}</td>
       <td class="num"><b>${fmt2(r.net)}</b></td>
       <td>${paid ? `<span class="done-mark">✓ ${ko?"지급":"Paid"}</span>` : ""}</td></tr>`; }).join("");
@@ -2120,8 +2148,8 @@ async function screenPayroll(){
     <div class="filter-bar"><input type="month" value="${pay.month}" aria-label="month" onchange="pay.month=this.value;pay.open=null;screenPayroll()">
       <div class="fchips" style="margin:0">${[[1, ko?"1일~15일":"1st–15th"], [2, ko?"16일~말일":"16th–end"]].map(([h, l]) => `<button class="fchip ${pay.half===h?"on":""}" onclick="pay.half=${h};pay.open=null;screenPayroll()">${l}</button>`).join("")}</div></div>
     <div class="card"><div class="tscroll"><table class="data-table pay-table">
-      <thead><tr><th>${ko?"직원":"Staff"}</th><th class="num">${ko?"근무일":"Days"}</th><th class="num">${ko?"정규":"Reg."}</th><th class="num">${ko?"지각":"Late"}</th><th class="num">OT</th><th class="num">${ko?"기본급":"Basic"}</th><th class="num">${ko?"OT수당":"OT pay"}</th><th class="num">${ko?"기타지급":"Other"}</th><th class="num">${ko?"공제":"Deduct."}</th><th class="num">${ko?"실지급":"Net"}</th><th></th></tr></thead>
-      <tbody>${rows || `<tr><td colspan="11" class="empty">—</td></tr>`}</tbody></table></div>
+      <thead><tr><th>${ko?"직원":"Staff"}</th><th class="num">${ko?"근무일":"Days"}</th><th class="num">${ko?"정규":"Reg."}</th><th class="num">${ko?"지각":"Late"}</th><th class="num">OT</th><th class="num">${ko?"기본급":"Basic"}</th><th class="num">${ko?"OT수당":"OT pay"}</th><th class="num">🗑 ${ko?"교통비":"Transport"}</th><th class="num">${ko?"기타지급":"Other"}</th><th class="num">${ko?"공제":"Deduct."}</th><th class="num">${ko?"실지급":"Net"}</th><th></th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="12" class="empty">—</td></tr>`}</tbody></table></div>
       <p class="hint">${ko?"직원 이름을 누르면 근무시간표가 열립니다. 계산: 근무 시간표(관리 탭의 출근·퇴근 시각) 안에서 일한 시간만 인정 → 지각·조퇴는 그만큼 자동 차감, 5시간 넘게 근무하면 휴게시간 제외, 일급 ÷ 기준시간 × 근무시간. 퇴근 시각 30분 이상 지나서 퇴근하면 OT(30분 단위).":"Tap a name for the timesheet. Only time inside the shift counts (late/early is deducted), break is excluded for shifts over 5h, pay = daily rate ÷ standard hours × hours. Staying 30+ min past shift end counts as OT (30-min blocks)."}</p></div>
     ${detail ? payDetailHTML(detail, period, paidBy[detail.id], ended) : ""}`;
 }
@@ -2139,6 +2167,7 @@ function payDetailHTML(r, period, paid, ended){
     <div class="muted" style="margin-bottom:10px">${ko?"일급":"Daily rate"} ${fmt2(r.p.rate)} · ${ko?"기준":"std"} ${r.p.std}h · ${ko?"근무":"shift"} ${String(Math.floor(r.p.start/60)).padStart(2,"0")}:${String(r.p.start%60).padStart(2,"0")}–${String(Math.floor(r.p.end/60)).padStart(2,"0")}:${String(r.p.end%60).padStart(2,"0")} · ${ko?"시급":"hourly"} ${fmt2(round2(r.hourly))}</div>
     <div class="tscroll"><table class="data-table"><thead><tr><th>${ko?"날짜":"Date"}</th><th class="num">In</th><th class="num">Out</th><th class="num">${ko?"정규":"Reg."}</th><th class="num">${ko?"지각/조퇴":"Late"}</th><th class="num">OT</th><th class="num">${ko?"금액":"Pay"}</th><th></th></tr></thead>
       <tbody>${days || `<tr><td colspan="8" class="empty">—</td></tr>`}</tbody></table></div>
+    ${trashPayHTML(r, period, paid)}
     <div class="section-label">${ko?"기타 지급 / 공제":"Other pay / deductions"}</div>
     ${adjs || `<p class="muted">—</p>`}
     ${paid ? "" : `<div class="add-form" style="margin-top:8px"><input id="adjDate" type="date" value="${today() < period.end ? today() : period.end}" min="${period.start}" max="${period.end}" style="flex:none;max-width:150px" aria-label="date">
@@ -2148,6 +2177,7 @@ function payDetailHTML(r, period, paid, ended){
     <div class="report-pl" style="margin-top:14px">
       <div class="pl-row"><span>${ko?"기본급":"Basic pay"} (${fmtH(r.reg)})</span><b>${fmt2(r.basic)}</b></div>
       <div class="pl-row"><span>${ko?"OT 수당":"Overtime pay"} (${fmtH(r.ot)})</span><b>${fmt2(r.otPay)}</b></div>
+      ${r.transport ? `<div class="pl-row"><span>🗑 ${ko?"교통비 (쓰레기 운반)":"Transport (garbage trips)"} ${r.trips.length}${ko?"회":"×"}</span><b>${fmt2(r.transport)}</b></div>` : ""}
       <div class="pl-row"><span>${ko?"기타 지급":"Other pay"}</span><b>${fmt2(r.other)}</b></div>
       <div class="pl-row"><span>${ko?"공제":"Deductions"}</span><b>−${fmt2(r.ded)}</b></div>
       <div class="pl-row total"><span>${ko?"실지급액":"Net pay"}</span><b>${fmt2(r.net)}</b></div></div>
@@ -2180,7 +2210,7 @@ async function markPaid(empId){
   const exp = await sb.from("expenses").insert({ date: today() < period.end ? today() : period.end, category:"LABOR", amount: r.net, note: `${ko?"급여":"Wages"} ${r.e.name} ${period.start.slice(5)}~${period.end.slice(5)}`, created_by: state.user.id }).select("id").single();
   if (exp.error) { toast(tt("save_fail") + exp.error.message); return; }
   const run = await sb.from("payroll_runs").insert({ employee_id: empId, period_start: period.start, period_end: period.end, days: r.worked, regular_hours: round2(r.reg/60), ot_hours: round2(r.ot/60), late_min: r.late,
-    basic: r.basic, ot_pay: r.otPay, other_pay: r.other, deductions: r.ded, net: r.net, details: r.days.map((d) => ({ date:d.date, reg:d.reg, ot:d.ot, late:d.late, early:d.early, pay:d.pay, ot_pay:d.otPay })), expense_id: exp.data.id, paid_by: state.user.id });
+    basic: r.basic, ot_pay: r.otPay, transport: r.transport, other_pay: r.other, deductions: r.ded, net: r.net, details: r.days.map((d) => ({ date:d.date, reg:d.reg, ot:d.ot, late:d.late, early:d.early, pay:d.pay, ot_pay:d.otPay })), expense_id: exp.data.id, paid_by: state.user.id });
   if (run.error) { await sb.from("expenses").delete().eq("id", exp.data.id); toast(tt("save_fail") + run.error.message); return; }
   toast(ko ? "지급 완료 처리했습니다" : "Marked as paid"); screenPayroll();
 }
@@ -2205,11 +2235,81 @@ async function printPayslip(empId){
     <table><thead><tr><th>Date</th><th>Day</th><th>Time In</th><th>Time Out</th><th>Regular Hrs</th><th>OT Hrs</th><th>Late</th><th>Basic Pay</th><th>OT Pay</th><th>Employee Initial/Signature</th></tr></thead><tbody>${rows}</tbody></table>
     <table class="sum"><tr><th>PAYROLL SUMMARY</th><th>AMOUNT</th></tr>
       <tr><td>Basic Pay</td><td>${fmt2(r.basic)}</td></tr><tr><td>Overtime Pay</td><td>${fmt2(r.otPay)}</td></tr>
+      ${r.transport ? `<tr><td>Transport Allowance (garbage to IM Center: ${r.trips.map((x) => x.date.slice(5).replace("-", ".")).join(", ")})</td><td>${fmt2(r.transport)}</td></tr>` : ""}
       <tr><td>Other Pay / Benefits</td><td>${fmt2(r.other)}</td></tr><tr><td>Deductions</td><td>${r.ded ? "−" + fmt2(r.ded) : fmt2(0)}</td></tr>
       <tr><td><b>Net Pay</b></td><td><b>${fmt2(r.net)}</b></td></tr></table>
     <p style="margin-top:28px;font-size:13px">Received by: ______________________ &nbsp;&nbsp; Date: ____________</p>
     <button onclick="print()">Print</button></body></html>`);
   w.document.close();
+}
+
+// ── 쓰레기 운반(IM센터) 교통비: 직원이 사진으로 기록 → 급여에 자동 합산 ──
+const trashRows = new Map(); // 사진 보기용 캐시
+async function trashCardHTML(){
+  if (state.user.role !== "STAFF" && !state.staffMode) return "";
+  const ko = state.lang === "ko", cp = currentPeriod(), period = payPeriod(cp.month, cp.half);
+  const { data, error } = await sb.from("trash_trips").select("id,date,fare,created_at,admin_edit").eq("employee_id", state.user.id).gte("date", period.start).lte("date", period.end).order("date", { ascending:false });
+  if (error) return ""; // 13 SQL 실행 전
+  const fare = Number(state.settings.trash_fare ?? 30), mine = data || [], todayRec = mine.find((x) => x.date === today());
+  const total = mine.reduce((t, x) => t + Number(x.fare), 0);
+  return `<div class="card"><h2>🗑 ${ko?"쓰레기 버리기 (IM센터)":"Garbage to IM Center"}${ko?"":`<span class="lang-sub">Pagtapon ng basura</span>`}</h2>
+    ${todayRec ? `<div class="done-mark">✓ ${ko?`오늘 기록됨 ${timeHM(todayRec.created_at)} · ${fmt2(todayRec.fare)}`:`Recorded today ${timeHM(todayRec.created_at)} · ${fmt2(todayRec.fare)}`}</div>`
+      : `<button class="btn-primary" id="trashBtn" onclick="recordTrashTrip()">📷 ${ko?"IM센터에서 사진 찍고 기록":"Take photo at IM Center"}</button>`}
+    <div class="kv" style="margin-top:10px"><span>${ko?"이번 급여 기간":"This pay period"} ${period.start.slice(5)} ~ ${period.end.slice(5)}</span><b>${mine.length}${ko?"회":"×"} · ${fmt2(total)}</b></div>
+    ${mine.length ? `<div class="muted">${mine.map((x) => x.date.slice(5)).join(", ")}</div>` : ""}
+    <p class="hint">${ko?`IM센터에 쓰레기를 버린 뒤 그 자리에서 사진을 찍어 주세요. 1회 ${fmt2(fare)}(지프니 왕복)이 급여에 교통비로 더해집니다. 하루 1회.`:`After dropping the garbage at the IM Center, take a photo there. ${fmt2(fare)} (jeepney round trip) is added to your pay. Once a day. / Kunan ng litrato sa IM Center pagkatapos itapon ang basura.`}</p></div>`;
+}
+async function recordTrashTrip(){
+  const ko = state.lang === "ko";
+  let pos = null; const posP = getPosition().then((p) => { pos = p.coords; }).catch(() => {});
+  const blob = await cameraModal(`🗑 ${ko?"IM센터 쓰레기 버리기":"Garbage at IM Center"}`, "environment"); if (!blob) return;
+  const btn = $("trashBtn"); if (btn) btn.disabled = true;
+  await Promise.race([posP, new Promise((r) => setTimeout(r, 4000))]);
+  const path = `${pathPrefix()}trash/${today()}/${state.user.id}_${Date.now()}.jpg`;
+  const up = await sb.storage.from(STORAGE_BUCKET).upload(path, blob, { contentType:"image/jpeg", upsert:false });
+  if (up.error) { toast(tt("save_fail") + up.error.message); if (btn) btn.disabled = false; return; }
+  const { error } = await sb.from("trash_trips").insert({ employee_id: state.user.id, photo_path: path, created_by: state.user.id,
+    lat: pos?.latitude ?? null, lng: pos?.longitude ?? null, accuracy_m: pos ? Math.round(pos.accuracy) : null });
+  if (error) {
+    await sb.storage.from(STORAGE_BUCKET).remove([path]);
+    toast(/duplicate|unique/i.test(error.message) ? (ko ? "오늘은 이미 기록했어요 (하루 1회)" : "Already recorded today (once a day)") : tt("save_fail") + error.message);
+    screenClock(); return;
+  }
+  toast(ko ? "🗑 기록했습니다 · 교통비가 급여에 더해집니다" : "🗑 Recorded · added to your pay"); screenClock();
+}
+function trashPayHTML(r, period, paid){
+  const ko = state.lang === "ko";
+  r.trips.forEach((x) => trashRows.set(x.id, { ...x, employee_id: r.id }));
+  const list = r.trips.map((x) => `<div class="prev-row"><span>${x.date.slice(5)} <span class="muted">${weekday(x.date)}</span>${x.admin_edit ? ` <span class="muted">· ${ko?"사장님 입력":"by owner"}${x.note ? " · " + esc(x.note) : ""}</span>` : ` <span class="muted">· ${timeHM(x.created_at)}</span>`}
+      ${x.photo_path ? ` <button class="photo-btn" aria-label="photo" onclick="showTrashPhoto(${x.id})">📷</button>` : x.photo_purged_at ? ` <span class="muted">📷✕</span>` : ""}</span>
+      <span><b>${fmt2(x.fare)}</b> ${paid ? "" : `<button class="link-del" aria-label="delete" onclick="delTrashTrip(${x.id})">✕</button>`}</span></div>`).join("");
+  return `<div class="section-label">🗑 ${ko?"교통비 · 쓰레기 운반 (IM센터)":"Transport · garbage trips (IM Center)"} — ${r.trips.length}${ko?"회":"×"} · ${fmt2(r.transport)}</div>
+    ${list || `<p class="muted">—</p>`}
+    ${paid ? "" : `<div class="add-form" style="margin-top:8px"><input id="trashDate" type="date" value="${today() < period.end ? today() : period.end}" min="${period.start}" max="${today() < period.end ? today() : period.end}" style="flex:none;max-width:150px" aria-label="date">
+      <input id="trashNote" placeholder="${ko?"메모 (예: 사진 못 찍음)":"Note"}"><button class="btn-mini" onclick="addTrashTrip(${r.id})">${ko?"빠진 날 추가":"Add missed trip"}</button></div>`}`;
+}
+async function addTrashTrip(empId){
+  const ko = state.lang === "ko", d = $("trashDate").value;
+  if (!d) { toast(ko ? "날짜를 고르세요" : "Pick a date"); return; }
+  const { error } = await sb.from("trash_trips").insert({ employee_id: empId, date: d, admin_edit: true, note: $("trashNote").value.trim() || null, created_by: state.user.id });
+  if (error) { toast(/duplicate|unique/i.test(error.message) ? (ko ? "그 날짜는 이미 기록이 있어요" : "That date is already recorded") : tt("save_fail") + error.message); return; }
+  toast(tt("saved")); screenPayroll();
+}
+async function delTrashTrip(id){
+  if (!confirm(state.lang==="ko" ? "이 교통비 기록을 삭제할까요?" : "Delete this trip?")) return;
+  const r = trashRows.get(id);
+  const { error } = await sb.from("trash_trips").delete().eq("id", id);
+  if (error) { toast(error.message); return; }
+  if (r?.photo_path) await sb.storage.from(STORAGE_BUCKET).remove([r.photo_path]);
+  screenPayroll();
+}
+async function showTrashPhoto(id){
+  const r = trashRows.get(id); if (!r?.photo_path) return;
+  const { data, error } = await sb.storage.from(STORAGE_BUCKET).createSignedUrl(r.photo_path, 300);
+  if (error) { toast(error.message); return; }
+  const m = document.createElement("div"); m.className = "modal"; m.setAttribute("role", "dialog");
+  m.innerHTML = `<div><img src="${data.signedUrl}" alt=""><div class="modal-cap">🗑 ${esc(empName(empById(r.employee_id)))} · ${r.date} ${timeHM(r.created_at)} · ${fmt2(r.fare)}</div></div>`;
+  m.onclick = () => m.remove(); document.body.appendChild(m);
 }
 
 // ── 퇴근 전 청소 사진 (매장·야외·주방·화장실) ──
@@ -2309,6 +2409,7 @@ async function myPayHTML(){
     <div class="kv"><span>${ko?"근무":"Worked"}</span><b>${r.worked}${ko?"일":"d"} · ${fmtH(r.reg)}</b></div>
     ${r.late ? `<div class="kv"><span>${ko?"지각":"Late"}</span><b class="neg">${r.late}${ko?"분":"m"}</b></div>` : ""}
     ${r.ot ? `<div class="kv"><span>OT</span><b>${fmtH(r.ot)}</b></div>` : ""}
+    ${r.transport ? `<div class="kv"><span>🗑 ${ko?"교통비":"Transport"}</span><b>${r.trips.length}${ko?"회":"×"} · ${fmt2(r.transport)}</b></div>` : ""}
     <div class="kv"><span>${ko?"예상 급여":"Estimated pay"}</span><b>${fmt2(r.net)}</b></div>
     <p class="hint">${ko?`지급일 ${period.end.slice(5)} · 근무시간표(${toHM(me.shift_start)}–${toHM(me.shift_end)}) 기준, 지각·조퇴는 차감됩니다.`:`Pay day ${period.end.slice(5)} · based on your shift ${toHM(me.shift_start)}–${toHM(me.shift_end)}; late/early time is deducted.`}</p></div>`;
 }
