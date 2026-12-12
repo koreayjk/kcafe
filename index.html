@@ -610,6 +610,7 @@ function renderApp() {
   renderScreen();
   refreshBoardBadge();
   if (isAdmin()) { purgeOldPhotos(false); postRecurring(false); }
+  if (isAdmin() && !state.staffMode && /[?&](code|error)=/.test(location.search)) finishKakao();
 }
 function go(t) { resetCam(); if (t === "board") { board.mode = "list"; board.id = null; } state.tab = t; renderApp(); }
 const SCREENS = {
@@ -2508,20 +2509,35 @@ async function postRecurring(force){
 
 // ── 매일 요약 알림 (텔레그램) ──
 const tg = { token:"", bot:null, chat:"" };
+const kakaoAppUrl = () => location.origin + location.pathname;
 async function alertCardHTML(){
   const ko = state.lang === "ko";
   const st = await sb.rpc("alert_status");
   if (st.error) return `<div class="card"><h2>📲 ${ko?"매일 요약 알림":"Daily summary alert"}</h2><p class="setup-note">${ko?"Supabase SQL Editor 에서 supabase/12_daily_alert.sql(또는 00_ALL_IN_ONE.sql)을 실행하면 켜집니다.":"Run supabase/12_daily_alert.sql to enable."}</p></div>`;
   const s = st.data || {}, hours = Array.from({ length: 24 }, (_, h) => h);
+  const hasKakao = "channel" in s, ch = s.channel || "telegram"; // 14 SQL 실행 전이면 텔레그램만
+  if (!alertUi.ch) alertUi.ch = hasKakao ? (ch === "telegram" && !s.telegram_ready ? "kakao" : ch) : "telegram";
+  const view = alertUi.ch;
+  const chName = (c) => c === "kakao" ? (ko?"카카오톡":"KakaoTalk") : (ko?"텔레그램":"Telegram");
   const last = s.last_sent_at ? `${ago(s.last_sent_at)}${s.last_status ? ` · ${s.last_status === 200 ? "✓" : "⚠️ " + s.last_status}` : ""}${s.last_error ? ` <span class="neg">${esc(String(s.last_error).slice(0, 80))}</span>` : ""}` : "—";
-  return `<div class="card" id="alertCard"><h2>📲 ${ko?"매일 요약 알림 (텔레그램)":"Daily summary (Telegram)"}</h2>
-    <div class="kv"><span>${ko?"상태":"Status"}</span><b>${s.configured ? (s.enabled ? `✅ ${ko?"켜짐":"On"} (${esc(s.chat_hint || "")})` : (ko?"⏸ 꺼짐":"⏸ Off")) : (ko?"연결 안 됨":"Not connected")}</b></div>
+  const ready = view === "kakao" ? s.kakao_ready : (hasKakao ? s.telegram_ready : s.configured);
+  return `<div class="card" id="alertCard"><h2>📲 ${ko?"매일 요약 알림":"Daily summary alert"}</h2>
+    ${hasKakao ? `<div class="fchips" style="margin:0 0 10px">${["kakao","telegram"].map((c) => `<button class="fchip ${view===c?"on":""}" onclick="alertUi.ch='${c}';renderScreen()">${c==="kakao"?"💬":"✈️"} ${chName(c)}${ch===c && s.configured ? " ✓" : ""}</button>`).join("")}</div>` : ""}
+    <div class="kv"><span>${ko?"상태":"Status"}</span><b>${s.configured ? (s.enabled ? `✅ ${chName(ch)}${ko?"으로 보내는 중":""}${ch==="telegram" && s.chat_hint ? ` (${esc(s.chat_hint)})` : ""}` : (ko?"⏸ 꺼짐":"⏸ Off")) : (ko?"연결 안 됨":"Not connected")}</b></div>
+    ${hasKakao && ready && ch !== view ? `<button class="btn-mini" style="margin:4px 0 8px" onclick="setAlertChannel('${view}')">${ko?`${chName(view)}으로 받기로 바꾸기`:`Switch to ${chName(view)}`}</button>` : ""}
+    ${view === "kakao" && s.kakao_refresh_exp ? `<div class="kv"><span>${ko?"카카오 연결 유지":"Kakao link valid"}</span><span class="muted">${ko?"서버가 자동 연장 · 현재":"auto-renewed · now until"} ${esc(String(s.kakao_refresh_exp).slice(0, 10))}</span></div>` : ""}
     <div class="kv"><span>${ko?"보내는 시각 (필리핀)":"Send at (PH time)"}</span><span><select id="alHour" aria-label="hour" onchange="saveAlert(null, null, null, Number(this.value))">${hours.map((h) => `<option value="${h}" ${h===s.hour?"selected":""}>${String(h).padStart(2,"0")}:00</option>`).join("")}</select></span></div>
     ${s.configured ? `<div class="kv"><span>${ko?"매일 보내기":"Send daily"}</span><input type="checkbox" ${s.enabled?"checked":""} onchange="saveAlert(null, null, this.checked, null)" style="width:22px;height:22px" aria-label="enabled"></div>` : ""}
     <div class="kv"><span>${ko?"마지막 전송":"Last sent"}</span><span>${last}</span></div>
     <div class="note-actions" style="margin:10px 0"><button class="btn-mini" onclick="previewSummary()">👀 ${ko?"오늘 요약 미리보기":"Preview today"}</button>${s.configured ? `<button class="btn-mini" onclick="sendSummaryNow()">📤 ${ko?"지금 보내기":"Send now"}</button>` : ""}</div>
     <pre id="alPreview" class="summary-pre" hidden></pre>
-    <details ${s.configured ? "" : "open"}><summary class="link-summary">${s.configured ? (ko?"다시 연결 / 받는 사람 바꾸기":"Reconnect") : (ko?"연결하기 (3분)":"Connect (3 min)")}</summary>
+    ${view === "kakao" ? kakaoStepsHTML(s) : tgDetailsHTML(s)}
+  </div>`;
+}
+const alertUi = { ch:null };
+function tgDetailsHTML(s){
+  const ko = state.lang === "ko";
+  return `    <details ${(s.telegram_ready ?? s.configured) ? "" : "open"}><summary class="link-summary">${(s.telegram_ready ?? s.configured) ? (ko?"다시 연결 / 받는 사람 바꾸기":"Reconnect") : (ko?"연결하기 (3분)":"Connect (3 min)")}</summary>
       <ol class="steps">
         <li>${ko?"텔레그램에서 <b>@BotFather</b> 검색 → <code>/newbot</code> → 봇 이름 입력 → 받은 <b>토큰</b>을 복사":"In Telegram open <b>@BotFather</b> → <code>/newbot</code> → copy the <b>token</b>"}</li>
         <li><div class="add-form" style="margin:6px 0"><input id="tgToken" placeholder="123456789:AA…" aria-label="bot token" value="${esc(tg.token)}"><button class="btn-mini" onclick="checkBot()">${ko?"봇 확인":"Check bot"}</button></div><div id="tgBot" class="muted">${tg.bot ? `✓ @${esc(tg.bot)}` : ""}</div></li>
@@ -2529,7 +2545,53 @@ async function alertCardHTML(){
         <li><div class="add-form" style="margin:6px 0"><button class="btn-mini" onclick="findChat()">${ko?"받는 사람 찾기":"Find chat"}</button><input id="tgChat" placeholder="${ko?"또는 chat id 직접 입력":"or enter chat id"}" aria-label="chat id" value="${esc(tg.chat)}" style="max-width:180px"></div><div id="tgChatInfo" class="muted"></div></li>
         <li><button class="btn-primary" onclick="connectAlert()">✅ ${ko?"연결하고 테스트 보내기":"Connect & send test"}</button></li>
       </ol>
-      <p class="hint">${ko?"토큰은 서버의 비공개 공간에만 저장되고 앱에서 다시 볼 수 없습니다. 매일 정한 시각에 서버가 직접 보내므로 앱을 열어 두지 않아도 됩니다.":"The token is stored server-side only. The server sends at the set time even when the app is closed."}</p></details></div>`;
+      <p class="hint">${ko?"토큰은 서버의 비공개 공간에만 저장되고 앱에서 다시 볼 수 없습니다. 매일 정한 시각에 서버가 직접 보내므로 앱을 열어 두지 않아도 됩니다.":"The token is stored server-side only. The server sends at the set time even when the app is closed."}</p></details>`;
+}
+function kakaoStepsHTML(s){
+  const ko = state.lang === "ko", url = kakaoAppUrl(), saved = (() => { try { return JSON.parse(sessionStorage.getItem("kakao_setup") || "{}"); } catch (_) { return {}; } })();
+  const cp = (t) => `<button class="btn-mini" onclick="navigator.clipboard?.writeText('${esc(t)}').then(()=>toast('${ko?"복사했어요":"Copied"}'))">${ko?"복사":"Copy"}</button>`;
+  return `<details ${s.kakao_ready ? "" : "open"}><summary class="link-summary">${s.kakao_ready ? (ko?"다시 연결":"Reconnect") : (ko?"카카오톡 연결하기 (10분, 처음 한 번)":"Connect KakaoTalk (10 min, once)")}</summary>
+      <ol class="steps">
+        <li>${ko?"PC에서 <b>developers.kakao.com</b> 접속 → 알림 받을 카카오 계정으로 로그인 → <b>내 애플리케이션 → 애플리케이션 추가</b> (앱 이름 예: Bahayy 알림)":"On a PC open <b>developers.kakao.com</b>, log in with the Kakao account that should receive alerts → <b>My Application → Add</b>"}</li>
+        <li>${ko?"<b>플랫폼 → Web</b> 에 사이트 도메인 등록":"<b>Platform → Web</b>: add site domain"}: <code>${esc(location.origin)}</code> ${cp(location.origin)}</li>
+        <li>${ko?"<b>카카오 로그인</b> 활성화 ON → <b>Redirect URI</b> 등록":"Turn <b>Kakao Login</b> ON → add <b>Redirect URI</b>"}: <code>${esc(url)}</code> ${cp(url)}</li>
+        <li>${ko?"<b>카카오 로그인 → 동의항목</b> → <b>카카오톡 메시지 전송</b>을 '선택 동의'로 설정 (목적: 매장 요약 알림)":"<b>Consent items</b> → set <b>Send KakaoTalk message</b> to optional consent"}</li>
+        <li>${ko?"<b>앱 키</b>(또는 플랫폼 키)에서 <b>REST API 키</b>를 복사해 붙여넣기. <b>보안 → Client Secret</b>을 '사용'으로 켜 두었다면 그 코드도 넣으세요(안 쓰면 비워 두기).":"Paste the <b>REST API key</b>. If <b>Client Secret</b> is enabled, paste it too."}
+          <div class="add-form" style="margin:6px 0"><input id="kkKey" placeholder="REST API ${ko?"키":"key"}" aria-label="REST API key" value="${esc(saved.key || "")}"></div>
+          <div class="add-form" style="margin:6px 0"><input id="kkSecret" placeholder="Client Secret (${ko?"선택":"optional"})" aria-label="client secret" value=""></div></li>
+        <li><button class="btn-primary" onclick="startKakao()">💬 ${ko?"카카오 로그인으로 연결하기":"Connect with Kakao Login"}</button>
+          <div class="muted">${ko?"카카오 화면에서 '카카오톡 메시지 전송'에 동의하면 이 화면으로 돌아와 오늘 요약을 카톡(나와의 채팅)으로 보내 봅니다.":"Agree to 'Send KakaoTalk message'; you'll come back here and a test summary is sent to your 'Chat with me'."}</div></li>
+      </ol>
+      <p class="hint">${ko?"요약은 카카오톡 <b>나와의 채팅</b>으로 옵니다. 카톡 한 통은 200자까지라 길면 2~4통으로 나눠 옵니다. 토큰은 서버 비공개 공간에만 저장되고 서버가 자동으로 연장합니다. 다른 사람이 받으려면 그 사람 카카오 계정으로 4번(로그인)을 하면 됩니다(앱을 만든 계정이 아니면 개발자 사이트의 팀원으로 추가해야 할 수 있어요).":"Summaries arrive in KakaoTalk 'Chat with me' (200 chars per message, so long summaries come as 2–4 messages). Tokens stay server-side and are renewed automatically."}</p></details>`;
+}
+async function setAlertChannel(c){
+  const { error } = await sb.rpc("set_alert_channel", { p_channel: c });
+  if (error) { toast(tt("save_fail") + error.message); return; }
+  toast(tt("saved")); renderScreen();
+}
+function startKakao(){
+  const ko = state.lang === "ko", key = $("kkKey").value.trim(), secret = $("kkSecret").value.trim();
+  if (!/^[0-9a-f]{20,64}$/i.test(key)) { toast(ko ? "REST API 키를 확인하세요 (영문·숫자 32자)" : "Check the REST API key"); return; }
+  const st = Math.random().toString(36).slice(2);
+  try { sessionStorage.setItem("kakao_setup", JSON.stringify({ key, secret, state: st, redirect: kakaoAppUrl() })); } catch (_) {}
+  location.href = `https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=${encodeURIComponent(key)}&redirect_uri=${encodeURIComponent(kakaoAppUrl())}&scope=talk_message&state=${st}`;
+}
+// 카카오 로그인에서 돌아오면 (?code=…&state=…) 서버에서 토큰 교환 → 테스트 전송
+async function finishKakao(){
+  const q = new URLSearchParams(location.search); if (!q.has("code") && !q.has("error")) return;
+  let saved = {}; try { saved = JSON.parse(sessionStorage.getItem("kakao_setup") || "{}"); } catch (_) {}
+  history.replaceState(null, "", location.pathname);
+  if (!saved.state || q.get("state") !== saved.state) return;
+  const ko = state.lang === "ko";
+  state.tab = "manage"; alertUi.ch = "kakao";
+  if (q.has("error")) { toast((ko ? "카카오 연결 취소: " : "Kakao: ") + (q.get("error_description") || q.get("error"))); renderApp(); return; }
+  toast(ko ? "카카오 연결 중…" : "Connecting Kakao…");
+  const r = await sb.rpc("kakao_connect", { p_rest_key: saved.key, p_secret: saved.secret || "", p_redirect: saved.redirect, p_code: q.get("code") });
+  try { sessionStorage.setItem("kakao_setup", JSON.stringify({ key: saved.key })); } catch (_) {}
+  if (r.error || !r.data?.ok) { toast((ko ? "카카오 연결 실패: " : "Kakao failed: ") + (r.error?.message || r.data?.error || "")); renderApp(); return; }
+  const t = await sb.rpc("send_daily_summary", { p_date: today() });
+  toast(t.data === "sent" ? (ko ? "✅ 연결했어요 — 카톡 '나와의 채팅'에 오늘 요약이 왔는지 확인하세요" : "✅ Connected — check KakaoTalk 'Chat with me'") : (ko ? "연결은 됐지만 보내기에 실패했어요 — 아래 '마지막 전송' 오류를 확인하세요" : "Connected, but sending failed — see 'Last sent'"));
+  renderApp();
 }
 const tgApi = async (token, method) => { if (!/^\d+:[\w-]+$/.test(token)) throw new Error("token format"); const r = await fetch(`https://api.telegram.org/bot${token}/${method}`); return r.json(); };
 async function checkBot(){
@@ -2556,6 +2618,7 @@ async function connectAlert(){
   const ko = state.lang === "ko", token = $("tgToken").value.trim(), chat = $("tgChat").value.trim();
   if (!token || !chat) { toast(ko ? "토큰과 받는 사람(chat id)이 필요합니다" : "Token and chat id required"); return; }
   if (!(await saveAlert(token, chat, true, Number($("alHour").value)))) return;
+  await sb.rpc("set_alert_channel", { p_channel: "telegram" }); // 14 SQL 실행 전이면 무시
   const r = await sb.rpc("send_daily_summary", { p_date: today() });
   toast(r.error ? tt("save_fail") + r.error.message : (ko ? "연결했어요 — 텔레그램에 오늘 요약이 도착했는지 확인하세요" : "Connected — check Telegram for today's summary"));
   tg.token = ""; setTimeout(renderScreen, 2500);
@@ -2566,7 +2629,8 @@ async function previewSummary(){
 }
 async function sendSummaryNow(){
   const r = await sb.rpc("send_daily_summary", { p_date: today() });
-  toast(r.error ? tt("save_fail") + r.error.message : (state.lang==="ko" ? "보냈어요" : "Sent")); setTimeout(renderScreen, 2500);
+  const ko = state.lang === "ko";
+  toast(r.error ? tt("save_fail") + r.error.message : r.data === "error" ? (ko ? "보내기 실패 — '마지막 전송' 오류를 확인하세요" : "Send failed — see 'Last sent'") : (ko ? "보냈어요" : "Sent")); setTimeout(renderScreen, 2500);
 }
 
 
