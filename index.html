@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#B7E4F7">
 <link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <title>Bahayy Cafe</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
@@ -17,8 +18,8 @@
   --accent-bg:#E8F6FC;   /* 선택된 행/카드 배경 (로고 하늘색 연하게) */
   --sky:#B7E4F7;         /* 로고 배경 하늘색 */
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: -apple-system, "Pretendard", "Segoe UI", sans-serif; background:#F6F2EC; color:#1E1A17; -webkit-text-size-adjust:100%; }
+* { box-sizing: border-box; margin:0; padding:0; }
+body { font-family:"Pretendard Variable", Pretendard, -apple-system, "Segoe UI", sans-serif; background:#F6F2EC; color:#1E1A17; line-height:1.5; word-break:keep-all; overflow-wrap:break-word; -webkit-text-size-adjust:100%; }
 input, select, button { font-family: inherit; }
 /* muted text darkened for AA contrast (was #807460) */
 :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
@@ -26,38 +27,35 @@ input:focus, select:focus, textarea:focus { border-color:var(--accent); }
 .peso-field:focus-within { border-color:var(--accent); }
 /* 정렬용 숫자 모노 (시스템 폰트, 외부 로딩 없음; 한글은 Pretendard로 폴백) */
 /* GCash = 중립 정보(파랑) KPI 변형 */
-.kpi.accent-blue { background:linear-gradient(135deg,#2563EB,#1E40AF); border:none; }
-.kpi.accent-blue .kpi-label,.kpi.accent-blue .delta,.kpi.accent-blue .delta.up,.kpi.accent-blue .delta.down,.kpi.accent-blue .delta.flat { color:#C7D9F3; }
-.kpi.accent-blue .kpi-value { color:#fff; }
 .login-wrap { min-height:100vh; display:grid; place-items:center; padding:20px; }
-.login-card { background:#fff; border-radius:20px; padding:34px 30px; width:100%; max-width:390px; box-shadow:0 14px 40px rgba(110,60,30,.12); }
-.login-logo-img { width:100%; max-width:260px; display:block; margin:6px auto 18px; }
-.login-card h1 { text-align:center; font-size:18px; margin-bottom:4px; letter-spacing:-.3px; }
-.login-card .sub { text-align:center; color:#807460; font-size:12px; margin-bottom:22px; letter-spacing:.5px; text-transform:uppercase; }
-.field { margin-bottom:14px; }
+.login-card { background:#fff; border-radius:20px; padding:32px 32px; width:100%; max-width:390px; box-shadow:0 8px 24px rgba(0,0,0,.06); }
+.login-logo-img { width:100%; max-width:260px; display:block; margin:6px auto 16px; }
+.login-card h1 { text-align:center; font-size:18px; margin-bottom:4px; }
+.login-card .sub { text-align:center; color:#807460; font-size:12px; margin-bottom:24px; }
+.field { margin-bottom:16px; }
 .field label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
-.field select, .field input { width:100%; border:1.5px solid #D8CDBD; border-radius:11px; padding:12px; font-size:15px; background:#fff; }
-.err { background:#FBE4E3; color:var(--accent); padding:10px; border-radius:9px; font-size:13px; margin-bottom:14px; text-align:center; }
-.setup-note { background:#FBF1DC; color:#9A6A1E; padding:14px; border-radius:11px; font-size:12.5px; line-height:1.6; margin-bottom:16px; }
-.topbar { display:flex; justify-content:space-between; align-items:center; padding:13px 20px; background:#fff; border-bottom:1px solid #E6DFD4; gap:12px; }
+.field select, .field input { width:100%; border:1.5px solid #D8CDBD; border-radius:12px; padding:12px; font-size:15px; background:#fff; }
+.err { background:#FBE4E3; color:var(--accent); padding:10px; border-radius:8px; font-size:13px; margin-bottom:16px; text-align:center; }
+.setup-note { background:#FBF1DC; color:#9A6A1E; padding:16px; border-radius:12px; font-size:12.5px; line-height:1.6; margin-bottom:16px; }
+.topbar { display:flex; justify-content:space-between; align-items:center; padding:12px 20px; background:#fff; border-bottom:1px solid #E6DFD4; gap:12px; }
 .topbar-logo { height:30px; }
 .who { display:flex; align-items:center; gap:10px; }
 .who-name { font-size:13px; font-weight:600; text-align:right; }
 .who-name small { display:block; color:#807460; font-weight:500; }
-.logout { border:1px solid #D8CDBD; background:#fff; border-radius:9px; padding:7px 12px; font-size:12px; cursor:pointer; color:#5E4A36; }
+.logout { border:1px solid #D8CDBD; background:#fff; border-radius:8px; padding:8px 12px; font-size:12px; cursor:pointer; color:#5E4A36; }
 .tabs { display:flex; gap:2px; padding:10px 20px 0; background:#fff; border-bottom:1px solid #E6DFD4; overflow-x:auto; }
-.tab { border:none; background:none; padding:10px 14px; font-size:14px; font-weight:600; color:#807460; cursor:pointer; border-bottom:2.5px solid transparent; white-space:nowrap; }
+.tab { border:none; background:none; padding:10px 16px; font-size:14px; font-weight:600; color:#807460; cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; }
 .tab.on { color:var(--accent); border-bottom-color:var(--accent); }
 .content { padding:20px; max-width:1080px; margin:0 auto; }
-.grid-2 { display:grid; grid-template-columns:1.4fr 1fr; gap:18px; }
+.grid-2 { display:grid; grid-template-columns:1.4fr 1fr; gap:16px; }
 @media(max-width:820px){ .grid-2{ grid-template-columns:1fr; } }
-.card { background:#fff; border:1px solid #E6DFD4; border-radius:16px; padding:20px; margin-bottom:18px; }
-.card-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px; flex-wrap:wrap; gap:8px; }
-.card h2 { font-size:16px; font-weight:800; margin:0 0 14px; letter-spacing:-.3px; }
+.card { background:#fff; border:1px solid #E6DFD4; border-radius:16px; padding:20px; margin-bottom:16px; }
+.card-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:16px; flex-wrap:wrap; gap:8px; }
+.card h2 { font-size:17px; font-weight:700; margin:0 0 16px; }
 .card-head h2 { margin:0; }
-.date-pill { background:#F3ECE0; color:#8E7A5E; font-size:12px; font-weight:600; padding:5px 10px; border-radius:20px; border:none; }
+.date-pill { background:#F3ECE0; color:#8E7A5E; font-size:12px; font-weight:600; padding:4px 8px; border-radius:8px; border:none; }
 .muted { color:#807460; font-size:12px; }
-.section-label { font-size:12px; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:.5px; margin:18px 0 8px; }
+.section-label { font-size:13px; font-weight:600; color:var(--accent); margin:24px 0 8px; }
 .menu-row { display:grid; grid-template-columns:1fr auto auto auto; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #F0E9DD; }
 .m-name { font-weight:600; font-size:14px; }
 .m-price { color:#807460; font-size:13px; }
@@ -66,124 +64,124 @@ input:focus, select:focus, textarea:focus { border-color:var(--accent); }
 .stepper button { width:38px; height:38px; border:1px solid #D8CDBD; background:#fff; border-radius:8px; font-size:18px; cursor:pointer; color:#5E4A36; }
 .stepper input { width:52px; text-align:center; border:1px solid #D8CDBD; border-radius:8px; padding:8px; font-size:15px; font-variant-numeric:tabular-nums; }
 .exp-row { display:grid; grid-template-columns:1.2fr 100px auto; gap:8px; margin-bottom:8px; }
-.exp-row select, .exp-row input { border:1px solid #D8CDBD; border-radius:8px; padding:9px 10px; font-size:13px; width:100%; }
+.exp-row select, .exp-row input { border:1px solid #D8CDBD; border-radius:8px; padding:8px 10px; font-size:13px; width:100%; }
 .exp-add { border:1px solid #D8CDBD; background:#F6F2EC; border-radius:8px; width:38px; cursor:pointer; font-size:17px; color:#5E4A36; }
 .sticky { align-self:start; }
 .pay-input { margin-bottom:12px; }
-.pay-input label { display:block; font-size:13px; font-weight:600; margin-bottom:5px; }
+.pay-input label { display:block; font-size:13px; font-weight:600; margin-bottom:4px; }
 .peso-field { display:flex; align-items:center; border:1.5px solid #D8CDBD; border-radius:10px; overflow:hidden; }
 .peso-field span { padding:0 12px; color:#807460; font-weight:700; background:#F6F2EC; align-self:stretch; display:flex; align-items:center; }
 .peso-field input { flex:1; border:none; padding:12px; font-size:16px; font-variant-numeric:tabular-nums; outline:none; width:100%; }
-.reconcile { background:#FAF6EF; border-radius:12px; padding:14px; margin:14px 0; }
-.rec-row { display:flex; justify-content:space-between; padding:5px 0; font-size:14px; }
+.reconcile { background:#FAF6EF; border-radius:12px; padding:16px; margin:16px 0; }
+.rec-row { display:flex; justify-content:space-between; padding:4px 0; font-size:14px; }
 .rec-row.big { font-size:16px; padding:12px 0; border-top:1px solid #E6DFD4; margin-top:8px; }
 .rec-row b { font-variant-numeric:tabular-nums; }
-.rec-flag { margin-top:8px; padding:10px 12px; border-radius:9px; font-weight:700; font-size:14px; text-align:center; }
+.rec-flag { margin-top:8px; padding:10px 12px; border-radius:8px; font-weight:700; font-size:14px; text-align:center; }
 .rec-flag.ok { background:#E3F3E8; color:#1F7A43; }
 .rec-flag.bad { background:#FBE4E3; color:var(--accent); }
 .rec-flag.idle { background:#F0E9DD; color:#807460; font-weight:500; }
-.btn-primary { width:100%; background:var(--accent); color:#fff; border:none; padding:14px; border-radius:11px; font-size:15px; font-weight:700; cursor:pointer; margin-top:6px; }
+.btn-primary { width:100%; background:var(--accent); color:#fff; border:none; padding:16px; border-radius:12px; font-size:15px; font-weight:700; cursor:pointer; margin-top:6px; }
 .btn-primary:disabled { background:#D8CDBD; cursor:not-allowed; }
 .hint { font-size:12px; color:#807460; margin:10px 0 0; line-height:1.5; }
-.prev-row { display:flex; justify-content:space-between; padding:7px 0; font-size:13px; border-bottom:1px solid #F0E9DD; }
-.kpi-row { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:18px; }
+.prev-row { display:flex; justify-content:space-between; padding:8px 0; font-size:13px; border-bottom:1px solid #F0E9DD; }
+.kpi-row { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:16px; }
 @media(max-width:820px){ .kpi-row{ grid-template-columns:1fr; } }
-.kpi { background:#fff; border:1px solid #E6DFD4; border-radius:14px; padding:18px; }
-.kpi.accent { background:linear-gradient(135deg,var(--accent),var(--accent-dark)); border:none; }
+.kpi { background:#fff; border:1px solid #E6DFD4; border-radius:16px; padding:16px; }
+.kpi.accent { background:var(--accent); border-color:var(--accent); }
 .kpi-label { font-size:12px; color:#807460; margin-bottom:8px; }
 .kpi.accent .kpi-label { color:var(--accent-soft); }
-.kpi-value { font-size:23px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.5px; }
+.kpi-value { font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.2; }
 .kpi.accent .kpi-value { color:#fff; }
-.bar-row { display:grid; grid-template-columns:92px 1fr auto; align-items:center; gap:10px; margin-bottom:11px; }
-.bar-name { font-size:13px; font-weight:600; display:flex; align-items:center; gap:5px; }
+.bar-row { display:grid; grid-template-columns:92px 1fr auto; align-items:center; gap:10px; margin-bottom:12px; }
+.bar-name { font-size:13px; font-weight:600; display:flex; align-items:center; gap:4px; }
 .bar-track { background:#F0E9DD; border-radius:6px; height:13px; overflow:hidden; }
-.bar-fill { background:linear-gradient(90deg,var(--accent-2),var(--accent)); height:100%; }
+.bar-fill { background:var(--accent); height:100%; }
 .bar-val { font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; min-width:66px; text-align:right; }
-.badge { font-size:10px; font-weight:700; padding:1px 6px; border-radius:5px; }
+.badge { font-size:10px; font-weight:700; padding:1px 6px; border-radius:4px; }
 .data-table { width:100%; border-collapse:collapse; font-size:13px; }
-.data-table th { text-align:left; color:#807460; font-size:11px; text-transform:uppercase; letter-spacing:.4px; padding:8px 6px; border-bottom:2px solid #E6DFD4; }
-.data-table th small { display:block; font-weight:500; text-transform:none; letter-spacing:0; color:#BDB2A0; }
-.data-table td { padding:9px 6px; border-bottom:1px solid #F0E9DD; }
+.data-table th { text-align:left; color:#807460; font-size:12px; font-weight:500; padding:8px 6px; border-bottom:2px solid #E6DFD4; }
+.data-table th small { display:block; font-weight:400; color:#9A8F7E; }
+.data-table td { padding:8px 6px; border-bottom:1px solid #F0E9DD; }
 .tscroll { overflow:auto; max-height:76vh; -webkit-overflow-scrolling:touch; }
 .tscroll thead th { position:sticky; top:0; background:#fff; z-index:2; }
 .data-table .num { text-align:right; font-variant-numeric:tabular-nums; }
 .data-table .pos { color:#1F7A43; }
 .data-table .neg { color:var(--accent); }
-.empty { color:#807460; text-align:center; padding:18px; }
+.empty { color:#807460; text-align:center; padding:16px; }
 .tag-due { background:#FBE4E3; color:var(--accent); padding:2px 8px; border-radius:6px; font-weight:700; }
-.formula { margin-top:14px; background:#FAF6EF; border-radius:10px; padding:12px 14px; font-size:13px; color:#5E4A36; line-height:1.6; }
-.order-card { border:1px solid #E6DFD4; border-radius:12px; padding:14px; margin-bottom:12px; }
+.formula { margin-top:16px; background:#FAF6EF; border-radius:10px; padding:12px 16px; font-size:13px; color:#5E4A36; line-height:1.6; }
+.order-card { border:1px solid #E6DFD4; border-radius:12px; padding:16px; margin-bottom:12px; }
 .order-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
 .order-items { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
-.chip { background:#F3ECE0; color:#5E4A36; font-size:12px; font-weight:600; padding:4px 10px; border-radius:20px; }
+.chip { background:#F3ECE0; color:#5E4A36; font-size:12px; font-weight:600; padding:4px 10px; border-radius:6px; }
 .order-foot { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:#5E4A36; gap:8px; flex-wrap:wrap; }
-.status { font-size:12px; font-weight:700; padding:3px 10px; border-radius:20px; }
+.status { font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; }
 .s-CONFIRMED { background:#E8EEF6; color:#3A5A82; }
 .s-SHIPPING { background:#FBF1DC; color:#9A6A1E; }
 .s-DELIVERED { background:#E3F3E8; color:#1F7A43; }
-.btn-mini { border:1px solid var(--accent); color:var(--accent); background:#fff; border-radius:8px; padding:9px 12px; font-size:12px; font-weight:700; cursor:pointer; }
+.btn-mini { border:1px solid var(--accent); color:var(--accent); background:#fff; border-radius:8px; padding:8px 12px; font-size:12px; font-weight:700; cursor:pointer; }
 .done-mark { color:#1F7A43; font-weight:700; font-size:13px; }
-.toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#1E1A17; color:#fff; padding:13px 22px; border-radius:30px; font-size:14px; font-weight:600; box-shadow:0 8px 24px rgba(0,0,0,.25); z-index:99; }
+.toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#1E1A17; color:#fff; padding:12px 20px; border-radius:12px; font-size:14px; font-weight:500; box-shadow:0 8px 24px rgba(0,0,0,.12); z-index:99; }
 .loading { text-align:center; padding:40px; color:#807460; }
-.report-pl .pl-row { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid #F0E9DD; font-size:14px; }
-.report-pl .pl-row.total { border-top:2px solid #E6DFD4; border-bottom:none; font-weight:800; font-size:17px; padding-top:13px; margin-top:4px; }
+.report-pl .pl-row { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #F0E9DD; font-size:14px; }
+.report-pl .pl-row.total { border-top:2px solid #E6DFD4; border-bottom:none; font-weight:700; font-size:17px; padding-top:12px; margin-top:4px; }
 .report-pl b { font-variant-numeric:tabular-nums; }
 .filter-bar { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
-.filter-bar select, .filter-bar input { border:1px solid #D8CDBD; border-radius:9px; padding:8px 10px; font-size:13px; }
+.filter-bar select, .filter-bar input { border:1px solid #D8CDBD; border-radius:8px; padding:8px 10px; font-size:13px; }
 .scroll-list { max-height:none; }
 .kpi-row.four { grid-template-columns:repeat(4,1fr); }
 @media(max-width:820px){ .kpi-row.four{ grid-template-columns:repeat(2,1fr); } }
-.kpi .delta { font-size:12px; font-weight:700; margin-top:5px; }
+.kpi .delta { font-size:12px; font-weight:700; margin-top:4px; }
 .kpi.accent .delta { color:var(--accent-soft); }
 .delta.up{ color:#1F7A43; } .delta.down{ color:var(--accent); } .delta.flat{ color:#807460; }
 .kpi.accent .delta.up,.kpi.accent .delta.down,.kpi.accent .delta.flat{ color:var(--accent-soft); }
-.report-title { font-size:18px; font-weight:800; margin:2px 0 16px; letter-spacing:-.3px; }
+.report-title { font-size:20px; font-weight:700; margin:4px 0 16px; }
 .report-title span { color:#807460; font-weight:600; font-size:14px; }
 .ebar-row { display:grid; grid-template-columns:110px 1fr auto; align-items:center; gap:10px; margin-bottom:10px; }
 .ebar-name { font-size:13px; font-weight:600; }
 .ebar-track { background:#F0E9DD; border-radius:6px; height:12px; overflow:hidden; }
-.ebar-fill { background:linear-gradient(90deg,#E0A93F,#C9842A); height:100%; }
+.ebar-fill { background:#C9842A; height:100%; }
 .ebar-val { font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; min-width:66px; text-align:right; }
-.pl-sub { padding-left:14px; color:#807460; font-size:13px; }
-.legend { display:flex; gap:18px; margin-bottom:6px; }
+.pl-sub { padding-left:16px; color:#807460; font-size:13px; }
+.legend { display:flex; gap:16px; margin-bottom:6px; }
 .legend span { display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#5E4A36; }
-.legend i { width:11px; height:11px; border-radius:3px; display:inline-block; }
-.minibar { display:inline-block; height:8px; border-radius:4px; background:linear-gradient(90deg,var(--accent-2),var(--accent)); vertical-align:middle; margin-right:6px; }
+.legend i { width:11px; height:11px; border-radius:4px; display:inline-block; }
+.minibar { display:inline-block; height:8px; border-radius:4px; background:var(--accent); vertical-align:middle; margin-right:6px; }
 .m-en { display:block; font-size:11px; color:#807460; font-weight:500; font-style:normal; }
-.add-form { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; align-items:center; }
-.add-form input, .add-form select { border:1px solid #D8CDBD; border-radius:8px; padding:9px 10px; font-size:13px; }
+.add-form { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px; align-items:center; }
+.add-form input, .add-form select { border:1px solid #D8CDBD; border-radius:8px; padding:8px 10px; font-size:13px; }
 .add-form input { flex:1; min-width:80px; }
 .mng-row { display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #F0E9DD; font-size:14px; }
 .mng-price { font-weight:700; font-variant-numeric:tabular-nums; color:#5E4A36; }
-.mng-del { border:1px solid #E0C0BE; color:var(--accent); background:#fff; border-radius:7px; padding:5px 10px; font-size:12px; font-weight:600; cursor:pointer; }
+.mng-del { border:1px solid #E0C0BE; color:var(--accent); background:#fff; border-radius:8px; padding:4px 10px; font-size:12px; font-weight:600; cursor:pointer; }
 .lang-toggle { display:flex; gap:4px; }
 .lang-toggle button { border:1px solid #D8CDBD; background:#fff; border-radius:8px; padding:6px 10px; font-size:12px; font-weight:700; color:#807460; cursor:pointer; white-space:nowrap; }
 .lang-toggle button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
-.lang-sub { display:block; font-size:11px; color:#807460; font-weight:500; font-style:italic; margin-top:1px; }
+.lang-sub { display:block; font-size:11px; color:#807460; font-weight:400; margin-top:2px; }
 .btn-primary .lang-sub { color:var(--accent-soft); font-weight:600; }
 .update-stamp { font-size:12.5px; color:#807460; font-weight:600; margin:0 0 16px; }
 .update-stamp b { color:#5E4A36; }
 .mng-row.editable { grid-template-columns:1fr 96px auto; }
-.mng-price-input { width:96px; text-align:right; border:1px solid #D8CDBD; border-radius:7px; padding:6px 8px; font-size:13px; font-variant-numeric:tabular-nums; }
+.mng-price-input { width:96px; text-align:right; border:1px solid #D8CDBD; border-radius:8px; padding:6px 8px; font-size:13px; font-variant-numeric:tabular-nums; }
 .legend.multi { flex-wrap:wrap; gap:8px 16px; }
 /* ── Bahay Cafe 추가 ── */
-.wordmark { text-align:center; margin:6px 0 18px; }
-.wordmark b { display:block; font-size:28px; font-weight:800; letter-spacing:-.6px; color:var(--accent); }
-.wordmark small { display:block; font-size:11px; color:#807460; letter-spacing:2px; text-transform:uppercase; margin-top:2px; }
-.topbar-mark { font-size:17px; font-weight:800; color:var(--accent); letter-spacing:-.4px; white-space:nowrap; }
+.wordmark { text-align:center; margin:6px 0 16px; }
+.wordmark b { display:block; font-size:28px; font-weight:700; letter-spacing:-.02em; color:var(--accent); }
+.wordmark small { display:block; font-size:12px; color:#807460; margin-top:4px; }
+.topbar-mark { font-size:17px; font-weight:700; color:var(--accent); white-space:nowrap; }
 .tab { min-height:44px; }
 .logout, .lang-toggle button, .btn-mini, .mng-del { min-height:36px; }
 .kpi.alert { border-color:#E0A9A6; background:#FDF3F2; }
 .kpi.alert .kpi-value { color:#B5322E; }
 .kpi .kpi-sub { font-size:12px; color:#5E4A36; margin-top:6px; line-height:1.5; }
-.dot-red { display:inline-block; min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:#B5322E; color:#fff; font-size:11px; font-weight:700; line-height:18px; text-align:center; margin-left:5px; vertical-align:1px; }
+.dot-red { display:inline-block; min-width:18px; height:18px; padding:0 4px; border-radius:8px; background:#B5322E; color:#fff; font-size:11px; font-weight:700; line-height:18px; text-align:center; margin-left:4px; vertical-align:1px; }
 .feed-row { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px solid #F0E9DD; font-size:14px; }
 .feed-row:last-child { border-bottom:none; }
 .feed-row .muted { white-space:nowrap; }
-.soon { border:1.5px dashed #D8CDBD; border-radius:14px; padding:22px; text-align:center; color:#5E4A36; line-height:1.7; }
+.soon { border:1.5px dashed #D8CDBD; border-radius:16px; padding:24px; text-align:center; color:#5E4A36; line-height:1.7; }
 .soon b { color:var(--accent); }
-.emp-row { display:grid; grid-template-columns:1fr 96px 84px auto; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid #F0E9DD; font-size:13px; }
-.emp-row select, .emp-row input { border:1px solid #D8CDBD; border-radius:7px; padding:7px 8px; font-size:13px; width:100%; }
+.emp-row { display:grid; grid-template-columns:1fr 96px 84px auto; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid #F0E9DD; font-size:13px; }
+.emp-row select, .emp-row input { border:1px solid #D8CDBD; border-radius:8px; padding:8px 8px; font-size:13px; width:100%; }
 .emp-row.off { opacity:.55; }
 @media(max-width:560px){ .emp-row{ grid-template-columns:1fr 1fr; } }
 .badge.admin { background:var(--accent-bg); color:var(--accent); }
@@ -192,91 +190,91 @@ input:focus, select:focus, textarea:focus { border-color:var(--accent); }
 .s-APPROVED { background:var(--accent-bg); color:var(--accent); }
 .s-REJECTED { background:#FBE4E3; color:#B5322E; }
 @media(max-width:560px){ .topbar{ flex-wrap:wrap; padding:10px 16px; } .who{ width:100%; justify-content:space-between; flex-wrap:wrap; gap:8px; } .content{ padding:16px; } .who .lang-toggle button { padding:6px 8px; } }
-.cam-wrap { background:#1E1A17; border-radius:14px; overflow:hidden; margin-bottom:12px; aspect-ratio:4/3; }
+.cam-wrap { background:#1E1A17; border-radius:16px; overflow:hidden; margin-bottom:12px; aspect-ratio:4/3; }
 .cam-wrap video, .cam-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
 .cam-wrap video { transform:scaleX(-1); }
-.btn-ghost { width:100%; background:#fff; color:#5E4A36; border:1.5px solid #D8CDBD; padding:13px; border-radius:11px; font-size:14px; font-weight:700; cursor:pointer; margin-top:8px; }
-.clock-state { font-size:22px; font-weight:800; letter-spacing:-.4px; margin-bottom:4px; }
+.btn-ghost { width:100%; background:#fff; color:#5E4A36; border:1.5px solid #D8CDBD; padding:12px; border-radius:12px; font-size:14px; font-weight:700; cursor:pointer; margin-top:8px; }
+.clock-state { font-size:24px; font-weight:700; letter-spacing:-.01em; margin-bottom:4px; }
 .clock-state.on { color:#1F7A43; }
-.clock-sub { color:#5E4A36; font-size:14px; margin-bottom:14px; line-height:1.6; }
+.clock-sub { color:#5E4A36; font-size:14px; margin-bottom:16px; line-height:1.6; }
 .gps-line { padding:10px 12px; border-radius:10px; font-size:14px; font-weight:600; margin-bottom:6px; background:#F0E9DD; color:#5E4A36; }
 .gps-line.ok { background:#E3F3E8; color:#1F7A43; }
 .gps-line.warn { background:#FBF1DC; color:#9A6A1E; }
 .att-table td { vertical-align:top; min-width:118px; }
 .att-table td:first-child, .att-table th:first-child { min-width:64px; position:sticky; left:0; background:#fff; z-index:1; }
 .att-table thead th:first-child { z-index:3; }
-.shift { font-size:12px; line-height:1.5; padding:4px 6px; border-radius:7px; margin-bottom:4px; background:#E3F3E8; }
+.shift { font-size:12px; line-height:1.5; padding:4px 6px; border-radius:8px; margin-bottom:4px; background:#E3F3E8; }
 .shift.warn { background:#FBF1DC; }
 .shift.open { outline:1.5px dashed #9A6A1E; }
 .shift b { font-size:13px; }
-.photo-btn { border:1px solid #D8CDBD; background:#fff; border-radius:6px; padding:2px 6px; font-size:12px; cursor:pointer; min-height:26px; }
+.photo-btn { border:1px solid #D8CDBD; background:#fff; border-radius:6px; padding:2px 6px; font-size:12px; cursor:pointer; min-height:24px; }
 .att-total td { font-weight:700; border-top:2px solid #E6DFD4; background:#FAF6EF; }
 .modal { position:fixed; inset:0; background:rgba(20,15,10,.82); display:grid; place-items:center; z-index:100; padding:16px; }
 .modal img { max-width:100%; max-height:80vh; border-radius:12px; display:block; }
 .modal .modal-cap { color:#fff; text-align:center; margin-top:10px; font-size:14px; }
 .fchips { display:flex; gap:6px; overflow-x:auto; margin:12px 0; padding-bottom:2px; }
-.fchip { border:1px solid #D8CDBD; background:#fff; border-radius:20px; padding:8px 14px; font-size:13px; font-weight:600; color:#5E4A36; cursor:pointer; white-space:nowrap; min-height:38px; }
+.fchip { border:1px solid #D8CDBD; background:#fff; border-radius:10px; padding:8px 12px; font-size:13px; font-weight:600; color:#5E4A36; cursor:pointer; white-space:nowrap; min-height:40px; }
 .fchip.on { background:var(--accent); border-color:var(--accent); color:#fff; }
 .note-item { display:block; width:100%; text-align:left; background:none; border:none; border-bottom:1px solid #F0E9DD; padding:12px 2px; cursor:pointer; font:inherit; color:inherit; }
 .note-item:last-child { border-bottom:none; }
 .note-item.done .note-title { color:#807460; }
 .note-top { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
-.note-title { font-weight:700; font-size:15px; margin:6px 0 3px; }
+.note-title { font-weight:700; font-size:15px; margin:6px 0 4px; }
 .note-meta { font-size:12px; color:#807460; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .cat { font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; background:#F0E9DD; color:#5E4A36; white-space:nowrap; }
 .cat-REQUEST { background:#E8EEF6; color:#3A5A82; }
 .cat-ISSUE { background:#FBE4E3; color:#B5322E; }
 .cat-FIX { background:#FBF1DC; color:#9A6A1E; }
 .pre { white-space:pre-wrap; word-break:break-word; line-height:1.6; font-size:14px; }
-.note-body { margin-bottom:14px; }
-.note-photo { margin:10px 0 14px; }
+.note-body { margin-bottom:16px; }
+.note-photo { margin:10px 0 16px; }
 .note-photo img { max-width:100%; max-height:420px; border-radius:12px; display:block; }
 .note-actions { display:flex; gap:8px; justify-content:space-between; margin-top:6px; }
 .comment { padding:10px 12px; border-radius:10px; background:#FAF6EF; margin-bottom:8px; }
 .comment.owner { background:var(--accent-bg); }
 .comment-head { display:flex; gap:8px; align-items:center; margin-bottom:4px; font-size:13px; }
 .link-del { margin-left:auto; border:none; background:none; color:#807460; cursor:pointer; font-size:14px; min-width:32px; min-height:32px; }
-textarea { width:100%; border:1.5px solid #D8CDBD; border-radius:11px; padding:12px; font-size:15px; font-family:inherit; resize:vertical; }
-.field input[type=file] { padding:9px; }
+textarea { width:100%; border:1.5px solid #D8CDBD; border-radius:12px; padding:12px; font-size:15px; font-family:inherit; resize:vertical; }
+.field input[type=file] { padding:8px; }
 .feed-btn { width:100%; text-align:left; background:none; border:none; border-bottom:1px solid #F0E9DD; font:inherit; color:inherit; cursor:pointer; }
 .feed-ico { width:22px; text-align:center; flex:none; }
 .feed-main { flex:1; min-width:0; }
-.low-box { background:#FBE4E3; border:1px solid #E0A9A6; color:#7A1F1C; border-radius:14px; padding:14px 16px; margin-bottom:18px; font-size:14px; line-height:1.7; }
+.low-box { background:#FBE4E3; border:1px solid #E0A9A6; color:#7A1F1C; border-radius:16px; padding:16px 16px; margin-bottom:16px; font-size:14px; line-height:1.7; }
 .low-box .btn-mini { margin-top:8px; }
-.inv-row { display:grid; grid-template-columns:1fr auto 70px; gap:10px; align-items:center; width:100%; text-align:left; background:none; border:none; border-bottom:1px solid #F0E9DD; padding:11px 4px; font:inherit; color:inherit; cursor:pointer; min-height:48px; }
+.inv-row { display:grid; grid-template-columns:1fr auto 70px; gap:10px; align-items:center; width:100%; text-align:left; background:none; border:none; border-bottom:1px solid #F0E9DD; padding:12px 4px; font:inherit; color:inherit; cursor:pointer; min-height:48px; }
 .inv-row.sel { background:var(--accent-bg); border-radius:8px; }
 .inv-row.low .inv-stock { color:#B5322E; }
-.inv-row.low .inv-name::before { content:"🔴 "; }
+.inv-row.low .inv-name::before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:#B5322E; margin-right:8px; vertical-align:2px; }
 .inv-name { font-weight:600; font-size:14px; }
-.inv-stock { font-size:17px; font-weight:800; text-align:right; }
+.inv-stock { font-size:17px; font-weight:700; text-align:right; }
 .inv-stock small { font-size:11px; font-weight:600; color:#807460; }
 .inv-min { font-size:12px; text-align:right; }
-.seg { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:14px; }
+.seg { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:16px; }
 .seg button { border:1.5px solid #D8CDBD; background:#fff; border-radius:10px; padding:10px 4px; font-size:14px; font-weight:700; color:#5E4A36; cursor:pointer; min-height:48px; }
 .seg button.on.mv-IN { background:#1F7A43; border-color:#1F7A43; color:#fff; }
 .seg button.on.mv-OUT { background:#B5322E; border-color:#B5322E; color:#fff; }
 .seg button.on.mv-ADJUST { background:#3A5A82; border-color:#3A5A82; color:#fff; }
 .seg button.on .lang-sub { color:#fff; opacity:.85; }
-.mv-tag { font-size:11px; font-weight:700; padding:2px 7px; border-radius:6px; white-space:nowrap; }
+.mv-tag { font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; white-space:nowrap; }
 .mv-tag.mv-IN { background:#E3F3E8; color:#1F7A43; } .mv-tag.mv-OUT { background:#FBE4E3; color:#B5322E; } .mv-tag.mv-ADJUST { background:#E8EEF6; color:#3A5A82; }
-.chip-x { border:none; background:none; color:#807460; cursor:pointer; margin-left:2px; font-size:12px; min-width:22px; min-height:22px; }
+.chip-x { border:none; background:none; color:#807460; cursor:pointer; margin-left:2px; font-size:12px; min-width:22px; min-height:24px; }
 .item-row { display:grid; grid-template-columns:1fr 80px 90px auto; gap:8px; align-items:center; padding:8px 0; border-bottom:1px solid #F0E9DD; font-size:13px; }
-.item-row.head { font-size:11px; font-weight:700; text-transform:uppercase; padding-top:0; }
-.item-row input { border:1px solid #D8CDBD; border-radius:7px; padding:7px 8px; font-size:13px; width:100%; }
+.item-row.head { font-size:12px; font-weight:500; color:#807460; padding-top:0; }
+.item-row input { border:1px solid #D8CDBD; border-radius:8px; padding:8px 8px; font-size:13px; width:100%; }
 .item-row.off { opacity:.55; }
 .btn-mini.on { background:var(--accent); color:#fff; }
 .s-CONFIRMED { background:#E8EEF6; color:#3A5A82; }
 .sup-steps { display:flex; gap:4px; margin:2px 0 10px; }
-.sup-steps span { flex:1; height:5px; border-radius:3px; background:#F0E9DD; }
+.sup-steps span { flex:1; height:5px; border-radius:4px; background:#F0E9DD; }
 .sup-steps span.on { background:#1F7A43; }
 .cl-row { display:grid; grid-template-columns:1fr auto 64px 76px; grid-template-areas:"name step promo sub"; gap:8px 10px; align-items:center; padding:8px 0; border-bottom:1px solid #F0E9DD; }
 .cl-row > :nth-child(1) { grid-area:name; } .cl-row > :nth-child(2) { grid-area:step; } .cl-row > :nth-child(3) { grid-area:promo; } .cl-row > :nth-child(4) { grid-area:sub; }
-.cl-head { font-size:11px; color:#807460; font-weight:700; text-transform:uppercase; letter-spacing:.4px; border-bottom:2px solid #E6DFD4; padding-top:0; }
+.cl-head { font-size:12px; color:#807460; font-weight:500; border-bottom:2px solid #E6DFD4; padding-top:0; }
 .cl-head span:not(:first-child) { text-align:center; }
 .cl-name { display:flex; flex-direction:column; min-width:0; }
 .cl-row .m-sub { min-width:0; }
 @media(max-width:560px){ .cl-row { grid-template-columns:1fr auto; grid-template-areas:"name sub" "step promo"; } .cl-head { display:none; } }
-.promo-box { width:64px; text-align:center; border:1px dashed #C9842A; border-radius:7px; padding:8px 4px; font-size:13px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; background:#FFFDF8; min-height:38px; }
+.promo-box { width:64px; text-align:center; border:1px dashed #C9842A; border-radius:8px; padding:8px 4px; font-size:13px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; background:#FFFDF8; min-height:40px; }
 .promo-box::placeholder { color:#BDB2A0; }
 .prev-btn { width:100%; background:none; border:none; border-bottom:1px solid #F0E9DD; font:inherit; color:inherit; cursor:pointer; text-align:left; }
 .prev-btn.sel { background:var(--accent-bg); border-radius:8px; }
@@ -287,18 +285,18 @@ textarea { width:100%; border:1.5px solid #D8CDBD; border-radius:11px; padding:1
 .rank-row .bar-name { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; display:block; }
 .data-table tr.we td:first-child { color:#B5322E; }
 .menu-mng { display:grid; grid-template-columns:1fr 110px 110px auto; gap:8px; align-items:center; padding:8px 0; border-bottom:1px solid #F0E9DD; font-size:13px; }
-.menu-mng select { border:1px solid #D8CDBD; border-radius:7px; padding:7px; font-size:13px; width:100%; }
-.menu-mng .peso-field input { padding:7px; font-size:13px; }
+.menu-mng select { border:1px solid #D8CDBD; border-radius:8px; padding:8px; font-size:13px; width:100%; }
+.menu-mng .peso-field input { padding:8px; font-size:13px; }
 .menu-mng.off { opacity:.55; }
 @media(max-width:560px){ .menu-mng { grid-template-columns:1fr 1fr; } }
-.login-logo-img { max-width:200px; border-radius:18px; }
+.login-logo-img { max-width:200px; border-radius:16px; }
 .topbar-logo { height:40px; border-radius:8px; }
 .mv-tag.mv-SALE { background:#F3E6DC; color:#7A4321; }
 .chk-card { border-color:var(--accent-soft); }
 .chk-row { display:grid; grid-template-columns:1fr auto 84px 54px; gap:8px; align-items:center; padding:8px 0; border-bottom:1px solid #F0E9DD; }
-.chk-row input { border:1.5px solid #D8CDBD; border-radius:9px; padding:9px; font-size:15px; text-align:center; width:100%; min-height:42px; }
-.chk-diff { font-weight:800; text-align:right; } .chk-diff.ok, .chk-done.ok { color:#1F7A43; } .chk-diff.bad, .chk-done.bad { color:#B5322E; }
-.chk-done { font-size:12px; font-weight:800; }
+.chk-row input { border:1.5px solid #D8CDBD; border-radius:8px; padding:8px; font-size:15px; text-align:center; width:100%; min-height:40px; }
+.chk-diff { font-weight:700; text-align:right; } .chk-diff.ok, .chk-done.ok { color:#1F7A43; } .chk-diff.bad, .chk-done.bad { color:#B5322E; }
+.chk-done { font-size:12px; font-weight:700; }
 .req-row { display:grid; grid-template-columns:1fr auto 34px; gap:8px; align-items:center; padding:6px 0; border-bottom:1px solid #F0E9DD; }
 .req-unit { font-size:12px; }
 .add-item summary { cursor:pointer; color:var(--accent); font-weight:700; font-size:13px; margin:12px 0 4px; min-height:32px; }
@@ -307,9 +305,9 @@ textarea { width:100%; border:1.5px solid #D8CDBD; border-radius:11px; padding:1
 .chk-toggle { display:flex; align-items:center; gap:2px; font-size:13px; }
 .emp-pay { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:6px 12px; font-size:12px; color:#5E4A36; padding:2px 0 4px; }
 .emp-pay label { display:flex; align-items:center; gap:4px; }
-.emp-pay input { width:auto; max-width:92px; padding:5px 6px; }
+.emp-pay input { width:auto; max-width:92px; padding:4px 6px; }
 .peso-mini { display:inline-flex; align-items:center; gap:2px; }
-.late-tag { display:inline-block; font-size:11px; font-weight:700; color:#B5322E; background:#FBE4E3; border-radius:5px; padding:0 5px; margin-left:4px; }
+.late-tag { display:inline-block; font-size:11px; font-weight:700; color:#B5322E; background:#FBE4E3; border-radius:4px; padding:0 4px; margin-left:4px; }
 .link-btn { background:none; border:none; color:#5E4A36; text-decoration:underline; font-size:13px; margin-top:10px; cursor:pointer; min-height:36px; width:100%; }
 .clean-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:6px; }
 @media(max-width:560px){ .clean-grid { grid-template-columns:repeat(2,1fr); } }
@@ -319,34 +317,58 @@ textarea { width:100%; border:1.5px solid #D8CDBD; border-radius:11px; padding:1
 .clean-ico { font-size:22px; line-height:56px; }
 .clean-tile b { font-size:13px; } .clean-tile small { font-size:11px; color:#807460; }
 .cam-sheet { background:#fff; border-radius:16px; padding:16px; width:100%; max-width:420px; }
-.cam-title { font-weight:800; margin-bottom:10px; }
+.cam-title { font-weight:700; margin-bottom:10px; }
 .clean-gallery { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; max-width:680px; width:100%; }
 .clean-gallery figure { margin:0; } .clean-gallery img { width:100%; border-radius:10px; display:block; }
 .clean-gallery figcaption { color:#fff; font-size:13px; text-align:center; margin-top:4px; }
 .clean-missing { background:#333; color:#ccc; border-radius:10px; aspect-ratio:4/3; display:grid; place-items:center; }
 .pay-table tr.sel td { background:var(--accent-bg); }
-.payday { width:100%; text-align:left; background:var(--sky); color:#0E3A4F; border:none; border-radius:14px; padding:14px 16px; font-size:15px; font-weight:800; margin-bottom:16px; cursor:pointer; }
+.payday { width:100%; text-align:left; background:var(--sky); color:#0E3A4F; border:none; border-radius:16px; padding:16px 16px; font-size:15px; font-weight:700; margin-bottom:16px; cursor:pointer; }
 .src-row { display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #F0E9DD; font-size:14px; font-weight:600; }
 .grid-2 > * { min-width:0; }
 .toast { pointer-events:none; }
-.cat-sel { display:block; margin-top:4px; border:1px solid #D8CDBD; border-radius:6px; padding:3px 4px; font-size:12px; max-width:120px; }
+.cat-sel { display:block; margin-top:4px; border:1px solid #D8CDBD; border-radius:6px; padding:4px 4px; font-size:12px; max-width:120px; }
 .emp-pay input[type=time] { max-width:120px; }
-.staff-mode-btn { border:1.5px solid var(--accent); background:#fff; color:var(--accent); border-radius:9px; padding:6px 10px; font-size:12px; font-weight:800; cursor:pointer; min-height:36px; white-space:nowrap; }
+.staff-mode-btn { border:1.5px solid var(--accent); background:#fff; color:var(--accent); border-radius:8px; padding:6px 10px; font-size:12px; font-weight:700; cursor:pointer; min-height:36px; white-space:nowrap; }
 .staff-mode-btn.on { background:var(--accent); color:#fff; }
 .test-banner { background:#FFF4D6; border-bottom:1px solid #E9CF8A; color:#6B4E0E; padding:10px 16px; font-size:13px; line-height:1.5; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
 .test-banner .btn-mini { margin-left:auto; }
 @media(max-width:560px){ .item-row { grid-template-columns:1fr 1fr 1fr; } .item-row.head { display:none; } .item-row > :nth-child(1) { grid-column:1/-1; } }
 .summary-pre { background:#F4FAFD; border:1px solid var(--accent-soft); border-radius:10px; padding:12px; font-size:13px; line-height:1.6; white-space:pre-wrap; font-family:inherit; margin:0 0 10px; }
 .steps { padding-left:20px; font-size:13px; line-height:1.7; margin:8px 0; } .steps li { margin-bottom:8px; }
-.steps code { background:#F0E9DD; padding:1px 5px; border-radius:4px; }
+.steps code { background:#F0E9DD; padding:1px 4px; border-radius:4px; }
 .link-summary { cursor:pointer; color:var(--accent); font-weight:700; font-size:13px; min-height:32px; }
 .prev-row.off { opacity:.55; }
 .payday.cash-alert { background:#FBE4E3; color:#7A1F1C; }
 .kv { display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid #F0E9DD; font-size:14px; }
 .kv b { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric:tabular-nums; }
+
+/* ── unslop pass (based on unslop by @heydamir, CC BY 4.0) ── */
+.ic, .ick, .icw { width:16px; height:16px; flex:none; display:inline-block; vertical-align:-3px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+.ick { color:#1F7A43; } .icw { color:#B7791F; }
+.btn-primary .ic, .btn-ghost .ic { width:18px; height:18px; vertical-align:-4px; margin-right:2px; }
+.feed-ico { color:#807460; padding-top:2px; } .feed-ico .ic { width:18px; height:18px; }
+.photo-btn .ic { width:14px; height:14px; vertical-align:-2px; color:#5E4A36; }
+.payday .ic, .low-box .ic { width:18px; height:18px; vertical-align:-4px; margin-right:4px; }
+.dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#B5322E; vertical-align:1px; }
+.num, .kpi-value, .m-sub, .bar-val, .ebar-val, .rec-row b, .report-pl b, .kv b, .mng-price { font-variant-numeric:tabular-nums; }
+/* signature: receipt-style dashed rule on totals */
+.rec-row.big, .report-pl .pl-row.total, .att-total td { border-top:1px dashed #BFB3A0; }
+h1, h2, .report-title, .clock-state { text-wrap:balance; }
+button { transition:background-color .15s cubic-bezier(.22,1,.36,1), border-color .15s cubic-bezier(.22,1,.36,1), color .15s cubic-bezier(.22,1,.36,1); }
+.btn-primary:not(:disabled):hover { background:var(--accent-dark); }
+.btn-primary:not(:disabled):active, .btn-mini:active, .fchip:active { transform:scale(.98); }
+.tab:hover { color:#5E4A36; } .tab.on:hover { color:var(--accent); }
+@media(max-width:560px){
+  .topbar { display:grid; grid-template-columns:auto 1fr auto; grid-template-areas:"logo name out" "lang lang staff"; align-items:center; gap:8px 12px; padding:8px 16px; }
+  .topbar > :first-child { grid-area:logo; }
+  .who { display:contents; }
+  .who .lang-toggle { grid-area:lang; } .staff-mode-btn, .logout { justify-self:end; align-self:center; } .who-name { grid-area:name; text-align:left; } .staff-mode-btn { grid-area:staff; } .logout { grid-area:out; }
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- icons: lucide (ISC) --><symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2" /><circle cx="12" cy="12" r="2" /><path d="M6 12h.01M18 12h.01" /></symbol><symbol id="i-brush" viewBox="0 0 24 24"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08" /><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol><symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" /><path d="M8.5 2h7" /><path d="M7 16h10" /></symbol><symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M12 8v13" /><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" /><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" /></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></symbol><symbol id="i-log-in" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" x2="3" y1="12" y2="12" /></symbol><symbol id="i-log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" x2="9" y1="12" y2="12" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /><path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-package-check" viewBox="0 0 24 24"><path d="m16 16 2 2 4-4" /><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" /><path d="m7.5 4.27 9 5.15" /><polyline points="3.29 7 12 12 20.71 7" /><line x1="12" x2="12" y1="22" y2="12" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /><path d="m21.854 2.147-10.94 10.939" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /><line x1="10" x2="10" y1="11" y2="17" /><line x1="14" x2="14" y1="11" y2="17" /></symbol><symbol id="i-trending-up" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></symbol><symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></symbol></svg>
 <div id="root"><div class="loading">불러오는 중… / Loading…</div></div>
 <script>
 // ════════════════════════════════════════════════════════
@@ -421,10 +443,10 @@ const I18N = {
   clock_out_confirm:{ko:"지금 퇴근할까요?",en:"Clock out now? / Mag-clock out na?"},
   already_in:{ko:"이미 출근 상태입니다",en:"Already clocked in"},
   saving:{ko:"저장 중…",en:"Saving…"},
-  gps_checking:{ko:"📍 위치 확인 중…",en:"📍 Checking location…"},
-  gps_fail:{ko:"⚠️ 위치를 가져오지 못했어요 (위치 권한 확인)",en:"⚠️ Couldn't get location — allow location access"},
-  gps_no_store:{ko:"📍 위치 기록됨 (매장 좌표 미등록)",en:"📍 Location recorded (store not set)"},
-  no_gps_confirm:{ko:"위치 없이 출근할까요? 사장님 화면에 ⚠️로 표시됩니다.",en:"Clock in without location? The owner will see ⚠️. / Mag-clock in nang walang lokasyon?"},
+  gps_checking:{ko:"위치 확인 중…",en:"Checking location…"},
+  gps_fail:{ko:"위치를 가져오지 못했어요 (위치 권한 확인)",en:"Couldn't get location — allow location access"},
+  gps_no_store:{ko:"위치 기록됨 (매장 좌표 미등록)",en:"Location recorded (store not set)"},
+  no_gps_confirm:{ko:"위치 없이 출근할까요? 사장님 화면에 확인 필요로 표시됩니다.",en:"Clock in without location? The owner will see it flagged. / Mag-clock in nang walang lokasyon?"},
   cam_denied:{ko:"카메라를 열 수 없어요. 브라우저 설정에서 카메라 권한을 허용해 주세요.",en:"Can't open the camera. Allow camera access in your browser settings. / Payagan ang camera."},
   cam_unsupported:{ko:"이 브라우저는 카메라를 지원하지 않아요 (Chrome/Safari 사용)",en:"This browser can't use the camera (use Chrome/Safari)"},
   photo_note:{ko:"사진은 지금 이 자리에서만 찍을 수 있어요. 시각은 서버가 기록합니다.",en:"The photo must be taken live. Time is recorded by the server. / Ang oras ay itinatala ng server."},
@@ -486,10 +508,10 @@ const isAdmin = () => isOwner() && !state.staffMode;            // 화면 권한
 
 function logoHTML(big){
   if (LOGO) return big ? `<img class="login-logo-img" src="${LOGO}" alt="Bahayy Cafe"><div class="sub">${tl("system_name")}</div>` : `<img class="topbar-logo" src="${LOGO}" alt="Bahayy Cafe">`;
-  return big ? `<div class="wordmark"><b>☕ Bahayy Cafe</b><small>${tl("system_name")}</small></div>` : `<span class="topbar-mark">☕ Bahayy Cafe</span>`;
+  return big ? `<div class="wordmark"><b>Bahayy Cafe</b><small>${tl("system_name")}</small></div>` : `<span class="topbar-mark">Bahayy Cafe</span>`;
 }
 function setupError(msg, e){
-  const hint = /schema/i.test(e?.message||"") ? `<br><br>👉 Supabase → Settings → API → <b>Exposed schemas</b> 에 <b>cafe</b>, <b>kfr</b> 가 모두 있는지 확인하세요.` : "";
+  const hint = /schema/i.test(e?.message||"") ? `<br><br>Supabase → Settings → API → <b>Exposed schemas</b> 에 <b>cafe</b>, <b>kfr</b> 가 모두 있는지 확인하세요.` : "";
   $("root").innerHTML = `<div class="login-wrap"><div class="login-card">${logoHTML(true)}<div class="setup-note">${msg}${hint}<br><br>오류: ${esc(e?.message||e)}</div></div></div>`;
 }
 
@@ -599,12 +621,12 @@ function renderApp() {
       ${logoHTML(false)}
       <div class="who"><div class="lang-toggle">${langButtons()}</div>
         <div class="who-name">${esc(empName(u))}<small>${state.staffMode ? (state.lang==="ko" ? "직원 모드" : "Staff mode") : tt("role_"+u.role)}</small></div>
-        ${isOwner() ? `<button class="staff-mode-btn ${state.staffMode?"on":""}" onclick="${state.staffMode ? "leaveStaffMode()" : "enterStaffMode()"}">${state.staffMode ? (state.lang==="ko" ? "👔 사장 모드" : "👔 Owner") : (state.lang==="ko" ? "👀 직원 모드" : "👀 Staff view")}</button>` : ""}
+        ${isOwner() ? `<button class="staff-mode-btn ${state.staffMode?"on":""}" onclick="${state.staffMode ? "leaveStaffMode()" : "enterStaffMode()"}">${state.staffMode ? (state.lang==="ko" ? "<svg class=ic><use href=#i-user-round></use></svg> 사장 모드" : "<svg class=ic><use href=#i-user-round></use></svg> Owner") : (state.lang==="ko" ? "<svg class=ic><use href=#i-eye></use></svg> 직원 모드" : "<svg class=ic><use href=#i-eye></use></svg> Staff view")}</button>` : ""}
         <button class="logout" onclick="logout()">${tt("logout")}</button></div>
     </div>
-    ${state.staffMode ? `<div class="test-banner">🧪 <b>${state.lang==="ko" ? "직원 모드 · 테스트" : "Staff view · test"}</b> — ${state.lang==="ko" ? "직원 화면을 그대로 써 보는 연습 공간입니다. 여기서 입력한 내용은 실제 데이터·K-Food에 반영되지 않습니다." : "Practice space showing the staff screens. Nothing here touches live data or K-Food."}
+    ${state.staffMode ? `<div class="test-banner"><svg class=ic><use href=#i-flask-conical></use></svg> <b>${state.lang==="ko" ? "직원 모드 · 테스트" : "Staff view · test"}</b> — ${state.lang==="ko" ? "직원 화면을 그대로 써 보는 연습 공간입니다. 여기서 입력한 내용은 실제 데이터·K-Food에 반영되지 않습니다." : "Practice space showing the staff screens. Nothing here touches live data or K-Food."}
       ${state.settings.test_reset_at ? `<span class="muted">${state.lang==="ko" ? "초기화" : "reset"} ${ago(state.settings.test_reset_at)}</span>` : ""}
-      <button class="btn-mini" onclick="resetTestData()">🔄 ${state.lang==="ko" ? "테스트 초기화" : "Reset test"}</button></div>` : ""}
+      <button class="btn-mini" onclick="resetTestData()"><svg class=ic><use href=#i-rotate-ccw></use></svg> ${state.lang==="ko" ? "테스트 초기화" : "Reset test"}</button></div>` : ""}
     <nav class="tabs" role="tablist">${tabsFor().map(([k,l])=>`<button id="tab_${k}" class="tab ${state.tab===k?'on':''}" role="tab" aria-selected="${state.tab===k}" onclick="go('${k}')">${l}</button>`).join("")}</nav>
     <main class="content" id="screen"><div class="loading">${tt("loading")}</div></main>`;
   renderScreen();
@@ -659,54 +681,54 @@ async function screenDashboard(){
   const mc = await sb.from("closings").select("*").gte("date", d.slice(0, 8) + "01").lte("date", d), cst = cashStats(mc.data || []);
   const todayDiff = close.data ? closingDiff(close.data) : null;
   const ko = state.lang === "ko";
-  const workingTxt = working.map((a) => `${esc(empName(empById(a.employee_id)))} ${timeHM(a.clock_in)}${a.verified?" ✅":" ⚠️"}`).join("<br>");
+  const workingTxt = working.map((a) => `${esc(empName(empById(a.employee_id)))} ${timeHM(a.clock_in)}${a.verified?" <svg class=ick><use href=#i-circle-check></use></svg>":" <svg class=icw><use href=#i-triangle-alert></use></svg>"}`).join("<br>");
   const lowTxt = low.slice(0,4).map((i) => `${esc(ko?i.name:(i.name_en||i.name))} ${Number(i.stock)}/${Number(i.reorder_level)}${esc(i.unit||"")}`).join("<br>");
-  const supErr = sup.error ? `<div class="setup-note">⚠️ K-Food 공용 테이블(kfr.supply_requests)을 읽지 못했어요: ${esc(sup.error.message)}</div>` : "";
+  const supErr = sup.error ? `<div class="setup-note"><svg class=ic><use href=#i-triangle-alert></use></svg> K-Food 공용 테이블(kfr.supply_requests)을 읽지 못했어요: ${esc(sup.error.message)}</div>` : "";
   // 현장 피드: 게시글/댓글 + 오늘 출퇴근을 시간순으로 한 줄에
   const events = [];
   (notes.data||[]).forEach((n) => {
     const cnt = n.note_comments?.[0]?.count || 0, commented = cnt && String(n.last_activity_by) !== String(n.author_employee_id);
     events.push({ t: n.last_activity_at, html: `<button class="feed-row feed-btn" onclick="openNote(${n.id})">
-      <span class="feed-ico">${commented ? "💬" : "📝"}</span>
+      <span class="feed-ico">${commented ? "<svg class=ic><use href=#i-message-circle></use></svg>" : "<svg class=ic><use href=#i-file-text></use></svg>"}</span>
       <div class="feed-main"><div>${catBadge(n.category)} <b>${esc(n.title || (ko?"(제목 없음)":"(no title)"))}</b>${unread.has(n.id) ? `<span class="dot-red">N</span>` : ""}${n.resolved ? ` <span class="done-mark">✓</span>` : ""}</div>
-      <div class="muted">${esc(empName(empById(commented ? n.last_activity_by : n.author_employee_id)))}${commented ? (ko?" 댓글":" commented") : ""}${n.photo_path ? " · 📷" : ""}${cnt ? ` · 💬 ${cnt}` : ""}</div></div>
+      <div class="muted">${esc(empName(empById(commented ? n.last_activity_by : n.author_employee_id)))}${commented ? (ko?" 댓글":" commented") : ""}${n.photo_path ? " · <svg class=ic><use href=#i-camera></use></svg>" : ""}${cnt ? ` · <svg class=ic><use href=#i-message-circle></use></svg> ${cnt}` : ""}</div></div>
       <span class="muted">${ago(n.last_activity_at)}</span></button>` });
   });
   attRows.forEach((a) => {
     const who = esc(empName(empById(a.employee_id)));
-    events.push({ t: a.clock_in, html: `<div class="feed-row"><span class="feed-ico">🟢</span>
-      <div class="feed-main"><b>${who}</b> ${ko?"출근":"clocked in"} ${timeHM(a.clock_in)} · ${distTxt(a.distance_m)} ${a.verified?"✅":"⚠️"}
-      ${a.photo_path ? ` <button class="photo-btn" aria-label="photo" onclick="showPhoto(${a.id})">📷</button>` : ""}</div><span class="muted">${ago(a.clock_in)}</span></div>` });
+    events.push({ t: a.clock_in, html: `<div class="feed-row"><span class="feed-ico"><svg class=ic><use href=#i-log-in></use></svg></span>
+      <div class="feed-main"><b>${who}</b> ${ko?"출근":"clocked in"} ${timeHM(a.clock_in)} · ${distTxt(a.distance_m)} ${a.verified?"<svg class=ick><use href=#i-circle-check></use></svg>":"<svg class=icw><use href=#i-triangle-alert></use></svg>"}
+      ${a.photo_path ? ` <button class="photo-btn" aria-label="photo" onclick="showPhoto(${a.id})"><svg class=ic><use href=#i-camera></use></svg></button>` : ""}</div><span class="muted">${ago(a.clock_in)}</span></div>` });
     const cn = cleanN[a.id]?.size || 0;
-    if (a.clock_out) events.push({ t: a.clock_out, html: `<div class="feed-row"><span class="feed-ico">⚪</span>
+    if (a.clock_out) events.push({ t: a.clock_out, html: `<div class="feed-row"><span class="feed-ico"><svg class=ic><use href=#i-log-out></use></svg></span>
       <div class="feed-main"><b>${who}</b> ${ko?"퇴근":"clocked out"} ${timeHM(a.clock_out)} · ${fmtDur(durMin(a.clock_in, a.clock_out))}
-      ${cn ? ` <button class="photo-btn" onclick="showCleanPhotos(${a.id})">🧹 ${cn}/4</button>` : cleans.error ? "" : ` <span class="tag-due">🧹 0/4</span>`}</div><span class="muted">${ago(a.clock_out)}</span></div>` });
+      ${cn ? ` <button class="photo-btn" onclick="showCleanPhotos(${a.id})"><svg class=ic><use href=#i-brush></use></svg> ${cn}/4</button>` : cleans.error ? "" : ` <span class="tag-due"><svg class=ic><use href=#i-brush></use></svg> 0/4</span>`}</div><span class="muted">${ago(a.clock_out)}</span></div>` });
   });
   (reqs.data||[]).forEach((r) => { const t = r.status_at || r.created_at, toRecv = r.status === "DELIVERED" && !r.received_at;
-    events.push({ t, html: `<button class="feed-row feed-btn" onclick="go('${toRecv ? "inventory" : "supply"}')"><span class="feed-ico">${r.status==="DELIVERED" ? "🚚" : "📦"}</span>
+    events.push({ t, html: `<button class="feed-row feed-btn" onclick="go('${toRecv ? "inventory" : "supply"}')"><span class="feed-ico">${r.status==="DELIVERED" ? "<svg class=ic><use href=#i-truck></use></svg>" : "<svg class=ic><use href=#i-package></use></svg>"}</span>
     <div class="feed-main"><div><b>${esc(personName(r.requested_by))}</b> ${ko?"주문요청":"request"} ${supBadge(r.status)}${toRecv ? ` <span class="dot-red">${ko?"입고 대기":"to receive"}</span>` : ""}</div><div class="muted">${reqItemsTxt(r.items)}</div></div>
     <span class="muted">${ago(t)}</span></button>` }); });
   const tr = await sb.from("trash_trips").select("id,employee_id,date,fare,photo_path,admin_edit,created_at").gte("date", addDays(d, -6));
   (tr.data||[]).forEach((x) => { trashRows.set(x.id, x);
-    events.push({ t: x.created_at, html: `<div class="feed-row"><span class="feed-ico">🗑</span>
+    events.push({ t: x.created_at, html: `<div class="feed-row"><span class="feed-ico"><svg class=ic><use href=#i-trash-2></use></svg></span>
       <div class="feed-main"><b>${esc(empName(empById(x.employee_id)))}</b> ${ko?"쓰레기 운반 (IM센터)":"garbage to IM Center"} · ${fmt2(x.fare)}${x.admin_edit ? ` <span class="muted">${ko?"(사장님 입력)":"(by owner)"}</span>` : ""}
-      ${x.photo_path ? ` <button class="photo-btn" aria-label="photo" onclick="showTrashPhoto(${x.id})">📷</button>` : ""}</div><span class="muted">${ago(x.created_at)}</span></div>` }); });
+      ${x.photo_path ? ` <button class="photo-btn" aria-label="photo" onclick="showTrashPhoto(${x.id})"><svg class=ic><use href=#i-camera></use></svg></button>` : ""}</div><span class="muted">${ago(x.created_at)}</span></div>` }); });
   const byDay = {}; (checks.data||[]).forEach((c) => (byDay[c.date] ||= []).push(c));
   Object.entries(byDay).forEach(([day, list]) => { const bad = list.filter((c) => Number(c.diff) !== 0), t = list.map((c) => c.created_at).sort().pop();
-    events.push({ t, html: `<button class="feed-row feed-btn" onclick="go('inventory')"><span class="feed-ico">📋</span>
+    events.push({ t, html: `<button class="feed-row feed-btn" onclick="go('inventory')"><span class="feed-ico"><svg class=ic><use href=#i-clipboard-check></use></svg></span>
       <div class="feed-main"><div><b>${esc(empName(empById(list[0].employee_id)))}</b> ${ko?"재고 확인":"stock count"} ${bad.length ? `<span class="tag-due">${ko?`불일치 ${bad.length}`:`${bad.length} off`}</span>` : `<span class="done-mark">✓</span>`}</div>
       ${bad.length ? `<div class="muted">${bad.map((c) => `${esc(itemNm(c.item_id))} ${Number(c.diff)>0?"+":""}${qtyFmt(c.diff)}`).join(", ")}</div>` : ""}</div><span class="muted">${ago(t)}</span></button>` }); });
   events.sort((a, b) => new Date(b.t) - new Date(a.t));
   const pp = (() => { const c = currentPeriod(); return payPeriod(c.month, c.half); })();
   $("screen").innerHTML = `<div class="report-title">${ko?"오늘의 매장":"Today at the cafe"} <span>· ${d}</span></div>
     ${supErr}
-    ${cst.streak >= 3 ? `<button class="payday cash-alert" onclick="go('report')">🚨 ${ko?`현금이 ${cst.streak}일 연속 부족합니다 · 이번 달 누적 ${diffTxt(cst.total)} — 보고서 보기`:`Cash short ${cst.streak} days in a row · month ${diffTxt(cst.total)}`} →</button>` : ""}
-    ${d === pp.end ? `<button class="payday" onclick="pay.month=null;go('payroll')">💸 ${ko?`오늘은 급여일입니다 (${pp.start.slice(5)} ~ ${pp.end.slice(5)}) — 급여 확인하기`:`Pay day today (${pp.start.slice(5)} – ${pp.end.slice(5)}) — open payroll`} →</button>` : ""}
+    ${cst.streak >= 3 ? `<button class="payday cash-alert" onclick="go('report')"><svg class=ic><use href=#i-triangle-alert></use></svg> ${ko?`현금이 ${cst.streak}일 연속 부족합니다 · 이번 달 누적 ${diffTxt(cst.total)} — 보고서 보기`:`Cash short ${cst.streak} days in a row · month ${diffTxt(cst.total)}`} →</button>` : ""}
+    ${d === pp.end ? `<button class="payday" onclick="pay.month=null;go('payroll')"><svg class=ic><use href=#i-banknote></use></svg> ${ko?`오늘은 급여일입니다 (${pp.start.slice(5)} ~ ${pp.end.slice(5)}) — 급여 확인하기`:`Pay day today (${pp.start.slice(5)} – ${pp.end.slice(5)}) — open payroll`} →</button>` : ""}
     <div class="kpi-row four">
       <div class="kpi accent" role="button" tabindex="0" style="cursor:pointer" onclick="openClosing(today())"><div class="kpi-label">${ko?"오늘 매출":"Today's sales"}</div><div class="kpi-value">${sales===null?"—":fmt(sales)}</div><div class="delta flat">${sales===null?(ko?"마감 전":"Not closed yet"):`${ko?"차액":"Diff"} ${diffTxt(todayDiff)} · ${ko?"월":"Mo"} ${diffTxt(cst.total)}`}</div></div>
       <div class="kpi"><div class="kpi-label">${ko?"근무 중":"Working now"}</div><div class="kpi-value">${working.length}</div><div class="kpi-sub">${workingTxt}</div></div>
       <div class="kpi ${low.length?"alert":""}"><div class="kpi-label">${ko?"저재고":"Low stock"}</div><div class="kpi-value">${low.length}</div><div class="kpi-sub">${lowTxt}</div></div>
-      <div class="kpi ${sup.count?"alert":""}"><div class="kpi-label">${ko?"승인 대기":"Pending approval"}</div><div class="kpi-value">${sup.error?"—":(sup.count||0)}</div><div class="kpi-sub">${ko?"☕ 공급요청":"☕ Supply requests"}</div></div>
+      <div class="kpi ${sup.count?"alert":""}"><div class="kpi-label">${ko?"승인 대기":"Pending approval"}</div><div class="kpi-value">${sup.error?"—":(sup.count||0)}</div><div class="kpi-sub">${ko?"공급요청":"Supply requests"}</div></div>
     </div>
     <div class="card"><div class="card-head"><h2>${ko?"현장 피드":"Live feed"}${unread.size?`<span class="dot-red">${unread.size}</span>`:""}</h2>
       <div style="display:flex;gap:8px;align-items:center">${open.count ? `<span class="muted">${ko?"미해결":"Open"} ${open.count}</span>` : ""}<button class="btn-mini" onclick="go('board')">${tt("tab_board")} →</button></div></div>
@@ -749,7 +771,7 @@ async function screenManage(){
       <div class="card sticky"><h2>${ko?"매장 위치 (출근 지오펜스)":"Store location (geofence)"}</h2>
         <div class="kv"><span>${ko?"매장 좌표":"Store coordinates"}</span><b>${hasStore?`${Number(s.store_lat).toFixed(5)}, ${Number(s.store_lng).toFixed(5)}`:(ko?"미등록":"Not set")}</b></div>
         <div class="kv"><span>${ko?"허용 반경":"Allowed radius"}</span><span><input id="geofence" type="number" min="10" step="10" value="${esc(s.geofence_m||100)}" style="width:80px;border:1px solid #D8CDBD;border-radius:7px;padding:6px 8px;text-align:right"> m</span></div>
-        <button class="btn-primary" onclick="registerStoreLocation()">📍 ${ko?"지금 위치를 매장 좌표로 등록":"Use my current location as the store"}</button>
+        <button class="btn-primary" onclick="registerStoreLocation()"><svg class=ic><use href=#i-map-pin></use></svg> ${ko?"지금 위치를 매장 좌표로 등록":"Use my current location as the store"}</button>
         <p class="hint">${ko?"매장 안에서 한 번 눌러 주세요. 출근 시 이 좌표와의 거리로 '매장 출근'을 확인합니다.":"Press this once while inside the cafe. Clock-ins are checked against this point."}</p>
         <div class="kv" style="margin-top:14px"><span>${ko?"직원 마감 입력 허용":"Staff can enter closing"}</span>
           <input type="checkbox" ${s.staff_closing==="1"?"checked":""} onchange="setSetting('staff_closing', this.checked?'1':'0').then(()=>toast(tt('saved')))" style="width:22px;height:22px"></div>
@@ -757,14 +779,14 @@ async function screenManage(){
     </div>
     <div class="grid-2">${salesHTML}</div>
     ${await alertCardHTML()}
-    <div class="card"><h2>🗑 ${ko?"쓰레기 운반 교통비":"Garbage trip allowance"}</h2>
+    <div class="card"><h2>${ko?"쓰레기 운반 교통비":"Garbage trip allowance"}</h2>
       <div class="kv"><span>${ko?"1회 지급액 (왕복)":"Per trip (round trip)"}</span><span>${PESO}<input id="trashFare" type="number" min="0" step="any" value="${esc(s.trash_fare ?? 30)}" style="width:80px;border:1px solid #D8CDBD;border-radius:7px;padding:6px 8px;text-align:right"></span></div>
       <p class="hint">${ko?"직원이 출퇴근 탭에서 IM센터 사진을 찍어 기록하면(하루 1회) 이 금액이 급여 '교통비'에 자동으로 더해집니다. 기본 ₱30 = 지프니 ₱15 왕복. 금액을 바꾸면 그 뒤 기록부터 적용됩니다. 빠진 날은 급여 탭 → 직원 → 교통비에서 직접 추가하세요.":"When staff photograph the IM Center drop-off in the Clock tab (once a day), this amount is added to their pay as transport. Default ₱30 = ₱15 jeepney round trip. Changes apply to new records."}</p></div>
-    <div class="card"><h2>📷 ${ko?"출근 사진 보관":"Clock-in photo retention"}</h2>
+    <div class="card"><h2>${ko?"출근 사진 보관":"Clock-in photo retention"}</h2>
       <div class="kv"><span>${ko?"보관 기간":"Keep photos for"}</span><span><input id="keepDays" type="number" min="30" max="730" step="1" value="${esc(s.photo_retention_days||90)}" style="width:80px;border:1px solid #D8CDBD;border-radius:7px;padding:6px 8px;text-align:right"> ${ko?"일":"days"}</span></div>
       <div class="kv"><span>${ko?"마지막 자동 정리":"Last cleanup"}</span><b>${esc(s.photo_cleanup_on || "—")}</b></div>
-      <button class="btn-ghost" id="purgeBtn" onclick="purgeOldPhotos(true)">🗑 ${ko?"지금 정리하기":"Clean up now"}</button>
-      <p class="hint">${ko?"사장님이 앱을 열 때 하루 한 번, 보관 기간이 지난 출근 사진만 저장소에서 지웁니다. 출퇴근 시각·위치·✅ 기록은 그대로 남습니다. 최소 30일.":"Once a day when the owner opens the app, clock-in photos older than this are deleted from storage. Times, location and ✅ stay. Minimum 30 days."}</p></div>`;
+      <button class="btn-ghost" id="purgeBtn" onclick="purgeOldPhotos(true)"><svg class=ic><use href=#i-trash-2></use></svg> ${ko?"지금 정리하기":"Clean up now"}</button>
+      <p class="hint">${ko?"사장님이 앱을 열 때 하루 한 번, 보관 기간이 지난 출근 사진만 저장소에서 지웁니다. 출퇴근 시각·위치·<svg class=ic><use href=#i-circle-check></use></svg> 기록은 그대로 남습니다. 최소 30일.":"Once a day when the owner opens the app, clock-in photos older than this are deleted from storage. Times, location and <svg class=ic><use href=#i-circle-check></use></svg> stay. Minimum 30 days."}</p></div>`;
   $("keepDays").addEventListener("change", async (e) => {
     const v = Math.min(730, Math.max(30, Math.round(Number(e.target.value) || 90))); e.target.value = v;
     const { error } = await setSetting("photo_retention_days", v);
@@ -834,7 +856,7 @@ function storeDistance(lat, lng){
   const h = Math.sin((la2-la1)/2)**2 + Math.cos(la1)*Math.cos(la2)*Math.sin(rad(Number(s.store_lng)-lng)/2)**2;
   return Math.round(2 * R * Math.asin(Math.sqrt(h)));
 }
-const distTxt = (d) => d == null ? "📍 —" : `📍 ${d}m`;
+const distTxt = (d) => d == null ? "<svg class=ic><use href=#i-map-pin></use></svg> —" : `<svg class=ic><use href=#i-map-pin></use></svg> ${d}m`;
 const STALE_MS = 16 * 3600e3; // 16시간 넘게 열린 근무 = 퇴근을 잊은 근무 (사장님이 근태 탭에서 퇴근 시각 입력)
 async function openShift(empId){
   const { data, error } = await sb.from("attendance").select("id,date,clock_in,verified,distance_m")
@@ -859,18 +881,18 @@ async function screenClock(){
   const need = latest && state.settings.clean_photos_required !== "0", nClean = latest ? Object.keys(CLEAN_AREAS).filter((a) => latest[a]).length : 0;
   const status = open
     ? `<div class="clock-state on">● ${tt("on_duty")}</div>
-       <div class="clock-sub">${state.lang==="ko" ? `${timeHM(open.clock_in)}부터` : `since ${timeHM(open.clock_in)}`} · ${fmtDur(durMin(open.clock_in, new Date()))} · ${distTxt(open.distance_m)} ${open.verified?"✅":"⚠️"}</div>
+       <div class="clock-sub">${state.lang==="ko" ? `${timeHM(open.clock_in)}부터` : `since ${timeHM(open.clock_in)}`} · ${fmtDur(durMin(open.clock_in, new Date()))} · ${distTxt(open.distance_m)} ${open.verified?"<svg class=ick><use href=#i-circle-check></use></svg>":"<svg class=icw><use href=#i-triangle-alert></use></svg>"}</div>
        ${cleanCardHTML(open, latest)}
-       <button class="btn-primary" id="clockOutBtn" onclick="clockOut(${open.id})" ${need && nClean < 4 ? "disabled" : ""}>${need && nClean < 4 ? `🧹 ${nClean}/4 · ` : ""}${tl("clock_out")}</button>
+       <button class="btn-primary" id="clockOutBtn" onclick="clockOut(${open.id})" ${need && nClean < 4 ? "disabled" : ""}>${need && nClean < 4 ? `<svg class=ic><use href=#i-brush></use></svg> ${nClean}/4 · ` : ""}${tl("clock_out")}</button>
        ${need && nClean < 4 ? `<button class="link-btn" onclick="clockOut(${open.id}, true)">${tt("clean_skip")}</button>` : ""}`
     : `<div class="clock-state">${tl("off_duty")}</div>
        <div class="clock-sub">${esc(empName(state.user))} · ${today()}</div>
-       ${stale ? `<div class="setup-note">⚠️ ${state.lang==="ko" ? `${stale.date} 근무의 퇴근 기록이 없어요. 사장님께 퇴근 시각 입력을 요청하세요. 오늘 출근은 그대로 하면 됩니다.` : `No clock-out for ${stale.date}. Ask the owner to enter it. You can clock in today as usual.`}</div>` : ""}
-       <div id="camBox"><button class="btn-primary" onclick="startClockIn()">📷 ${tl("start_clock_in")}</button>
+       ${stale ? `<div class="setup-note"><svg class=ic><use href=#i-triangle-alert></use></svg> ${state.lang==="ko" ? `${stale.date} 근무의 퇴근 기록이 없어요. 사장님께 퇴근 시각 입력을 요청하세요. 오늘 출근은 그대로 하면 됩니다.` : `No clock-out for ${stale.date}. Ask the owner to enter it. You can clock in today as usual.`}</div>` : ""}
+       <div id="camBox"><button class="btn-primary" onclick="startClockIn()"><svg class=ic><use href=#i-camera></use></svg> ${tl("start_clock_in")}</button>
        <p class="hint">${tt("photo_note")}</p></div>`;
   const rows = (recent.data||[]).map((r) => `<tr><td>${r.date.slice(5)}</td><td class="num">${timeHM(r.clock_in)}</td>
       <td class="num">${r.clock_out ? timeHM(r.clock_out) : "…"}</td><td class="num">${r.clock_out ? fmtDur(durMin(r.clock_in, r.clock_out)) : "—"}</td>
-      <td>${r.verified ? "✅" : "⚠️"}</td></tr>`).join("");
+      <td>${r.verified ? "<svg class=ick><use href=#i-circle-check></use></svg>" : "<svg class=icw><use href=#i-triangle-alert></use></svg>"}</td></tr>`).join("");
   $("screen").innerHTML = `<div class="report-title">${tt("tab_clock")}</div>
     ${storeSet ? "" : `<div class="setup-note">${tt("store_not_set")}</div>`}
     <div class="grid-2">
@@ -896,7 +918,7 @@ async function startClockIn(){
   }
   box.innerHTML = `<div class="cam-wrap"><video id="camVideo" playsinline muted autoplay></video></div>
     <div id="gpsLine" class="gps-line"></div>
-    <button class="btn-primary" onclick="capturePhoto()">📸 ${tl("take_photo")}</button>
+    <button class="btn-primary" onclick="capturePhoto()"><svg class=ic><use href=#i-camera></use></svg> ${tl("take_photo")}</button>
     <button class="btn-ghost" onclick="screenClock()">${tt("cancel")}</button>`;
   updateGpsLine();
   const v = $("camVideo"); v.srcObject = cam.stream; v.play().catch(() => {});
@@ -914,7 +936,7 @@ function capturePhoto(){
     cam.blob = b; cam.url = URL.createObjectURL(b);
     $("camBox").innerHTML = `<div class="cam-wrap"><img src="${cam.url}" alt=""></div>
       <div id="gpsLine" class="gps-line"></div>
-      <button class="btn-primary" id="confirmIn" onclick="confirmClockIn()">✅ ${tl("clock_in")}</button>
+      <button class="btn-primary" id="confirmIn" onclick="confirmClockIn()"><svg class=ic><use href=#i-circle-check></use></svg> ${tl("clock_in")}</button>
       <button class="btn-ghost" onclick="startClockIn()">↺ ${tt("retake")}</button>`;
     updateGpsLine();
   }, "image/jpeg", 0.6);
@@ -926,13 +948,13 @@ function updateGpsLine(){
     if (d == null) { el.className = "gps-line"; el.textContent = tt("gps_no_store"); return; }
     const ok = d <= fence;
     el.className = "gps-line " + (ok ? "ok" : "warn");
-    el.textContent = `📍 ${state.lang==="ko" ? "매장까지" : "Store"} ${d}m (±${Math.round(cam.pos.accuracy)}m) ${ok ? "✅" : "⚠️"}`;
+    el.innerHTML = `${state.lang==="ko" ? "매장까지" : "Store"} ${d}m (±${Math.round(cam.pos.accuracy)}m) ${ok ? "<svg class=ick><use href=#i-circle-check></use></svg>" : "<svg class=icw><use href=#i-triangle-alert></use></svg>"}`;
   } else if (cam.posErr) { el.className = "gps-line warn"; el.textContent = tt("gps_fail"); }
   else { el.className = "gps-line"; el.textContent = tt("gps_checking"); }
 }
 async function confirmClockIn(){
   const btn = $("confirmIn"); btn.disabled = true; btn.textContent = tt("saving");
-  const restore = () => { btn.disabled = false; btn.innerHTML = `✅ ${tl("clock_in")}`; };
+  const restore = () => { btn.disabled = false; btn.innerHTML = `<svg class=ic><use href=#i-circle-check></use></svg> ${tl("clock_in")}`; };
   try {
     if (!cam.pos && !cam.posErr) await Promise.race([cam.posPromise, new Promise((r) => setTimeout(r, 10000))]);
     if (!cam.pos && !confirm(tt("no_gps_confirm"))) { restore(); return; }
@@ -949,7 +971,7 @@ async function confirmClockIn(){
     }).select("clock_in,verified,distance_m").single();
     if (error) throw error;
     resetCam();
-    toast(`${tt("clocked_in")} ${timeHM(data.clock_in)} ${data.verified ? "✅" : "⚠️"}`);
+    toast(`${tt("clocked_in")} ${timeHM(data.clock_in)}${data.verified ? " ✓" : ""}`);
     screenClock();
   } catch (e) { toast(tt("save_fail") + (e.message || e)); restore(); }
 }
@@ -963,7 +985,7 @@ async function clockOut(id, skipPhotos){
   const btn = $("clockOutBtn"); if (btn) { btn.disabled = true; btn.textContent = tt("gps_checking"); }
   let pos = null; try { pos = (await getPosition()).coords; } catch (_) {}
   const { data, error } = await sb.from("attendance")
-    .update({ clock_out: new Date().toISOString(), out_lat: pos?.latitude ?? null, out_lng: pos?.longitude ?? null, ...(reason ? { note: `🧹✕ ${reason.trim()}` } : {}) })
+    .update({ clock_out: new Date().toISOString(), out_lat: pos?.latitude ?? null, out_lng: pos?.longitude ?? null, ...(reason ? { note: `${state.lang==="ko" ? "청소 사진 없음" : "No cleaning photos"}: ${reason.trim()}` } : {}) })
     .eq("id", id).select("clock_in,clock_out").single();
   if (error) { toast(tt("save_fail") + error.message); return screenClock(); }
   toast(`${tt("clocked_out")} ${timeHM(data.clock_out)} · ${fmtDur(durMin(data.clock_in, data.clock_out))}`);
@@ -991,12 +1013,12 @@ async function screenAttendance(){
   const dates = [...new Set(rows.map((r) => r.date))].sort().reverse();
   const cell = (list) => list.map((r, k) => {
     const open = !r.clock_out, e = empById(r.employee_id);
-    const fix = ` <button class="photo-btn" aria-label="edit" title="${ko?"시각 수정":"Edit time"}" onclick="editShift(${r.id})">${open && r.date < d0 ? (ko?"퇴근 입력":"Set out") : "✏️"}</button>`;
+    const fix = ` <button class="photo-btn" aria-label="edit" title="${ko?"시각 수정":"Edit time"}" onclick="editShift(${r.id})">${open && r.date < d0 ? (ko?"퇴근 입력":"Set out") : "<svg class=ic><use href=#i-pencil></use></svg>"}</button>`;
     const sc = k === 0 && e?.shift_start ? shiftCalc(e, r.date, list) : null, cn = cleanN[r.id]?.size || 0;
     return `<div class="shift ${r.verified?"":"warn"} ${open?"open":""}">
       <b>${timeHM(r.clock_in)}–${open ? (r.date === d0 ? (ko?"근무 중":"on duty") : "?") : timeHM(r.clock_out)}</b>${r.manual_edit ? ` <span class="muted">${ko?"수정됨":"edited"}${r.orig_clock_in ? ` (${ko?"원래":"was"} ${timeHM(r.orig_clock_in)})` : ""}</span>` : ""}
       ${sc?.late ? `<span class="late-tag">${ko?"지각":"late"} ${sc.late}${ko?"분":"m"}</span>` : ""}<br>
-      ${distTxt(r.distance_m)} ${r.verified?"✅":"⚠️"}${r.photo_path ? ` <button class="photo-btn" aria-label="photo" onclick="showPhoto(${r.id})">📷</button>` : r.photo_purged_at ? ` <span class="muted" title="${ko?"보관기간이 지나 사진 정리됨":"Photo removed after retention period"}">📷✕</span>` : ""}${cn ? ` <button class="photo-btn" onclick="showCleanPhotos(${r.id})">🧹 ${cn}/4</button>` : (r.clock_out && !cp.error ? ` <span class="muted">🧹0</span>` : "")}${fix}
+      ${distTxt(r.distance_m)} ${r.verified?"<svg class=ick><use href=#i-circle-check></use></svg>":"<svg class=icw><use href=#i-triangle-alert></use></svg>"}${r.photo_path ? ` <button class="photo-btn" aria-label="photo" onclick="showPhoto(${r.id})"><svg class=ic><use href=#i-camera></use></svg></button>` : r.photo_purged_at ? ` <span class="muted" title="${ko?"보관기간이 지나 사진 정리됨":"Photo removed after retention period"}"><svg class=ic><use href=#i-camera></use></svg>✕</span>` : ""}${cn ? ` <button class="photo-btn" onclick="showCleanPhotos(${r.id})"><svg class=ic><use href=#i-brush></use></svg> ${cn}/4</button>` : (r.clock_out && !cp.error ? ` <span class="muted"><svg class=ic><use href=#i-brush></use></svg>0</span>` : "")}${fix}
       ${r.note ? `<br><span class="muted">${esc(r.note)}</span>` : ""}
       ${r.clock_out ? `<br><span class="muted">${fmtDur(durMin(r.clock_in, r.clock_out))}${r.out_distance_m != null ? ` · ${ko?"퇴근":"out"} ${r.out_distance_m}m` : ""}</span>` : ""}
     </div>`;
@@ -1007,7 +1029,7 @@ async function screenAttendance(){
     const mine = rows.filter((r) => r.employee_id === e.id);
     const mins = mine.filter((r) => r.clock_out).reduce((s, r) => s + durMin(r.clock_in, r.clock_out), 0);
     const days = new Set(mine.map((r) => r.date)).size, warn = mine.filter((r) => !r.verified).length;
-    return `<td>${fmtDur(mins)}<br><span class="muted">${days}${ko?"일":" days"}${warn ? ` · ⚠️${warn}` : ""}</span></td>`;
+    return `<td>${fmtDur(mins)}<br><span class="muted">${days}${ko?"일":" days"}${warn ? ` · <svg class=ic><use href=#i-triangle-alert></use></svg>${warn}` : ""}</span></td>`;
   }).join("");
   $("screen").innerHTML = `<div class="report-title">${tt("tab_attendance")} <span>· ${month}</span></div>
     <div class="filter-bar"><input type="month" value="${month}" aria-label="month" onchange="attState.month=this.value;screenAttendance()"></div>
@@ -1016,7 +1038,7 @@ async function screenAttendance(){
         <thead><tr><th>${ko?"날짜":"Date"}</th>${emps.map((e) => `<th>${esc(empName(e))}</th>`).join("")}</tr></thead>
         <tbody>${body}<tr class="att-total"><td>${ko?"월 합계":"Total"}</td>${totals}</tr></tbody></table></div>`
         : `<p class="empty">${ko?"이 달의 출근 기록이 없습니다.":"No attendance this month."}</p>`}
-      <p class="hint">✅ ${ko?"매장 반경 안에서 출근":"Clocked in inside the store radius"} · ⚠️ ${ko?"반경 밖이거나 위치 없음":"Outside the radius or no location"} · ${ko?"시각은 모두 서버 기록(필리핀 시간). ✏️로 수정하면 '수정됨'과 원래 시각이 남습니다.":"All times are server-recorded (PH time). Edits with ✏️ keep an 'edited' mark and the original time."}</p>
+      <p class="hint"><svg class=ic><use href=#i-circle-check></use></svg> ${ko?"매장 반경 안에서 출근":"Clocked in inside the store radius"} · <svg class=ic><use href=#i-triangle-alert></use></svg> ${ko?"반경 밖이거나 위치 없음":"Outside the radius or no location"} · ${ko?"시각은 모두 서버 기록(필리핀 시간). <svg class=ic><use href=#i-pencil></use></svg>로 수정하면 '수정됨'과 원래 시각이 남습니다.":"All times are server-recorded (PH time). Edits with <svg class=ic><use href=#i-pencil></use></svg> keep an 'edited' mark and the original time."}</p>
     </div>
     <div class="card"><h2>＋ ${ko?"빠진 근무 추가":"Add a missing shift"}</h2>
       <div class="add-form"><select id="asEmp" aria-label="staff">${state.employees.filter((e) => e.active !== false).map((e) => `<option value="${e.id}">${esc(empName(e))}</option>`).join("")}</select>
@@ -1031,7 +1053,7 @@ async function showPhoto(id){
   if (error) { toast(error.message); return; }
   const e = empById(r.employee_id), m = document.createElement("div");
   m.className = "modal"; m.setAttribute("role", "dialog");
-  m.innerHTML = `<div><img src="${data.signedUrl}" alt=""><div class="modal-cap">${esc(empName(e))} · ${r.date} ${timeHM(r.clock_in)} · ${distTxt(r.distance_m)}${r.accuracy_m != null ? ` (±${r.accuracy_m}m)` : ""} ${r.verified?"✅":"⚠️"}</div></div>`;
+  m.innerHTML = `<div><img src="${data.signedUrl}" alt=""><div class="modal-cap">${esc(empName(e))} · ${r.date} ${timeHM(r.clock_in)} · ${distTxt(r.distance_m)}${r.accuracy_m != null ? ` (±${r.accuracy_m}m)` : ""} ${r.verified?"<svg class=ick><use href=#i-circle-check></use></svg>":"<svg class=icw><use href=#i-triangle-alert></use></svg>"}</div></div>`;
   const close = () => { m.remove(); document.removeEventListener("keydown", onKey); };
   const onKey = (ev) => { if (ev.key === "Escape") close(); };
   m.onclick = close; document.addEventListener("keydown", onKey);
@@ -1091,7 +1113,7 @@ async function screenBoard(){
     return `<button class="note-item ${n.resolved?"done":""}" onclick="openNote(${n.id})">
       <div class="note-top">${catBadge(n.category)}${n.resolved ? `<span class="done-mark">✓ ${ko?"해결":"Resolved"}</span>` : ""}${unread.has(n.id) ? `<span class="dot-red">N</span>` : ""}<span class="muted" style="margin-left:auto">${ago(n.last_activity_at)}</span></div>
       <div class="note-title">${esc(n.title || (ko?"(제목 없음)":"(no title)"))}</div>
-      <div class="note-meta">${esc(empName(empById(n.author_employee_id)))}${n.photo_path ? " · 📷" : ""}${cnt ? ` · 💬 ${cnt}` : ""}${n.body ? ` · <span class="note-snip">${esc(n.body.slice(0, 60))}</span>` : ""}</div>
+      <div class="note-meta">${esc(empName(empById(n.author_employee_id)))}${n.photo_path ? " · <svg class=ic><use href=#i-camera></use></svg>" : ""}${cnt ? ` · <svg class=ic><use href=#i-message-circle></use></svg> ${cnt}` : ""}${n.body ? ` · <span class="note-snip">${esc(n.body.slice(0, 60))}</span>` : ""}</div>
     </button>`;
   }).join("");
   $("screen").innerHTML = `<div class="card-head"><div class="report-title" style="margin:0">${tt("tab_board")}</div>
@@ -1107,7 +1129,7 @@ async function screenNewNote(){
       <div class="field"><label for="nCat">${tl("category")}</label><select id="nCat">${Object.keys(NOTE_CATS).map((k) => `<option value="${k}" ${k===def?"selected":""}>${catLabel(k)}${state.lang==="ko"?"":" / "+NOTE_CATS[k].tl}</option>`).join("")}</select></div>
       <div class="field"><label for="nTitle">${tl("title")}</label><input id="nTitle" maxlength="120"></div>
       <div class="field"><label for="nBody">${tl("body")}</label><textarea id="nBody" rows="6"></textarea></div>
-      <div class="field"><label for="nPhoto">📷 ${tl("photo_opt")}</label><input id="nPhoto" type="file" accept="image/*" onchange="pickNotePhoto(this)"></div>
+      <div class="field"><label for="nPhoto"><svg class=ic><use href=#i-camera></use></svg> ${tl("photo_opt")}</label><input id="nPhoto" type="file" accept="image/*" onchange="pickNotePhoto(this)"></div>
       <div id="nPreview"></div>
       <button class="btn-primary" id="nSave" onclick="saveNote()">${tl("post")}</button>
     </div>`;
@@ -1170,12 +1192,12 @@ async function screenNote(id){
       <h2 style="margin:8px 0 4px">${esc(note.title || (ko?"(제목 없음)":"(no title)"))}</h2>
       <div class="muted" style="margin-bottom:12px">${esc(empName(empById(note.author_employee_id)))}</div>
       ${note.body ? `<div class="pre note-body">${esc(note.body)}</div>` : ""}
-      ${note.photo_path ? `<div class="note-photo" id="notePhoto"><div class="loading">📷</div></div>` : ""}
+      ${note.photo_path ? `<div class="note-photo" id="notePhoto"><div class="loading"><svg class=ic><use href=#i-camera></use></svg></div></div>` : ""}
       ${canManage ? `<div class="note-actions">
         <button class="btn-mini" onclick="toggleResolved(${note.id}, ${!note.resolved})">${note.resolved ? (ko?"미해결로 되돌리기":"Reopen") : `✓ ${ko?"해결 처리":"Mark resolved"}`}</button>
         <button class="mng-del" onclick="delNote(${note.id})">${ko?"삭제":"Delete"}</button></div>` : ""}
     </div>
-    <div class="card"><h2>💬 ${tt("comments")} ${c.data?.length ? `<span class="muted">${c.data.length}</span>` : ""}</h2>
+    <div class="card"><h2>${tt("comments")} ${c.data?.length ? `<span class="muted">${c.data.length}</span>` : ""}</h2>
       ${comments || `<p class="muted" style="margin-bottom:12px">${ko?"아직 댓글이 없습니다.":"No comments yet."}</p>`}
       <div class="field" style="margin-top:12px"><textarea id="cBody" rows="3" aria-label="comment" placeholder="${ko?"댓글 쓰기…":"Write a comment… / Sumulat ng komento…"}"></textarea></div>
       <button class="btn-primary" id="cSave" onclick="addComment(${note.id})">${tl("add_comment")}</button>
@@ -1269,11 +1291,11 @@ async function screenInventory(){
   }
   const low = items.filter(isLow);
   if (!inv.move.itemId && items[0]) inv.move.itemId = String(items[0].id);
-  const lowBox = low.length ? `<div class="low-box"><b>🔴 ${ko?`주문 필요 ${low.length}품목`:`Low stock: ${low.length}`}</b>
+  const lowBox = low.length ? `<div class="low-box"><b>${ko?`주문 필요 ${low.length}품목`:`Low stock: ${low.length}`}</b>
       <div>${low.map((i) => `${esc(itemName(i))} <b>${qtyFmt(i.stock)}</b>/${qtyFmt(i.reorder_level)}${esc(i.unit||"")}`).join(" · ")}</div>
-      <button class="btn-mini" onclick="requestLowItems()">📦 ${ko?"부족 품목 주문요청 담기":"Add low items to request"}</button></div>` : "";
+      <button class="btn-mini" onclick="requestLowItems()"><svg class=ic><use href=#i-package></use></svg> ${ko?"부족 품목 주문요청 담기":"Add low items to request"}</button></div>` : "";
   // 현재고 목록 (필터: 매일 확인 / 분류별 / 전체)
-  const filters = [["CHECK", ko?"📋 매일 확인":"📋 Daily check"], ...Object.keys(INV_CATS).map((c) => [c, invCatLabel(c)]), ["ALL", ko?"전체":"All"]];
+  const filters = [["CHECK", ko?"<svg class=ic><use href=#i-clipboard-check></use></svg> 매일 확인":"<svg class=ic><use href=#i-clipboard-check></use></svg> Daily check"], ...Object.keys(INV_CATS).map((c) => [c, invCatLabel(c)]), ["ALL", ko?"전체":"All"]];
   const shown = items.filter((i) => inv.filter === "ALL" ? true : inv.filter === "CHECK" ? isTracked(i) : itemCat(i) === inv.filter);
   const rows = shown.map((i) => `<button class="inv-row ${isLow(i)?"low":""} ${String(i.id)===inv.move.itemId?"sel":""}" onclick="pickMoveItem(${i.id})">
       <span class="inv-name">${esc(itemName(i))}${state.lang==="ko" && i.name_en ? `<span class="m-en">${esc(i.name_en)}</span>` : ""}</span>
@@ -1297,7 +1319,7 @@ async function screenInventory(){
       <td>${esc(empName(empById(m.employee_id)))}${m.note ? `<div class="muted">${esc(m.note)}</div>` : ""}</td>
       ${isAdmin() ? `<td><button class="link-del" aria-label="delete" onclick="delMove(${m.id})">✕</button></td>` : ""}</tr>`;
   }).join("");
-  const reqList = reqs.error ? `<div class="setup-note">⚠️ ${esc(reqs.error.message)}</div>` : (reqs.data||[]).map((r) => `<div class="order-card">
+  const reqList = reqs.error ? `<div class="setup-note"><svg class=ic><use href=#i-triangle-alert></use></svg> ${esc(reqs.error.message)}</div>` : (reqs.data||[]).map((r) => `<div class="order-card">
       <div class="order-top"><span class="muted">${r.date} · ${esc(personName(r.requested_by))}</span>${supBadge(r.status)}</div>
       ${supSteps(r)}
       <div class="order-items">${(r.items||[]).map((it) => `<span class="chip">${esc(reqItemName(it))} ×${qtyFmt(it.qty)}${esc(it.unit||"")}</span>`).join("")}</div>
@@ -1314,7 +1336,7 @@ async function screenInventory(){
         ${rows || `<p class="empty">${ko?"품목이 없습니다.":"No items."}</p>`}</div>
       ${moveCard}
     </div>
-    <div class="card" id="reqCard"><h2>📦 ${tl("order_request")}</h2>${requestFormHTML(items)}</div>
+    <div class="card" id="reqCard"><h2>${tl("order_request")}</h2>${requestFormHTML(items)}</div>
     <div class="card"><h2>${tl("my_requests")}</h2>${reqList || `<p class="empty">—</p>`}</div>
     <div class="card"><h2>${tl("ledger")}</h2>${ledger ? `<div class="tscroll"><table class="data-table">
       <thead><tr><th>${ko?"날짜":"Date"}</th><th>${tt("item")}</th><th></th><th class="num">±</th><th class="num">${ko?"재고":"Stock"}</th><th>${ko?"담당":"By"}</th>${isAdmin()?"<th></th>":""}</tr></thead>
@@ -1343,7 +1365,7 @@ function dailyCheckHTML(items, checks, closedToday, missingTable){
     return Object.keys(byDate).sort().reverse().map((d) => { const bad = byDate[d].filter((c) => Number(c.diff) !== 0);
       return `<div class="prev-row"><span>${d.slice(5)} ${weekday(d)} · ${esc(empName(empById(byDate[d][0].employee_id)))}</span><span>${bad.length ? `<span class="tag-due">${ko?`불일치 ${bad.length}`:`${bad.length} off`}</span> ${bad.map((c) => `${esc(itemName(inv.items.find((i) => i.id === c.item_id)))} ${Number(c.diff)>0?"+":""}${qtyFmt(c.diff)}`).join(", ")}` : `<span class="done-mark">✓ ${ko?"모두 일치":"all match"}</span>`}</span></div>`; }).join("");
   })() : "";
-  return `<div class="card chk-card"><h2>📋 ${tl("daily_check")} <span class="muted">${d0.slice(5)}</span></h2>
+  return `<div class="card chk-card"><h2>${tl("daily_check")} <span class="muted">${d0.slice(5)}</span></h2>
     ${list.some((i) => Number(i.stock) < 0) ? `<div class="setup-note">${ko?"예상 개수가 마이너스인 품목은 아직 처음 재고가 입력되지 않은 것입니다. 오늘은 실제 개수를 그대로 입력해 저장하면 그 수량으로 맞춰지고, 내일부터 정확히 비교됩니다.":"Items with a negative expected count have no opening stock yet. Enter the actual count today; comparisons are accurate from tomorrow."}</div>` : ""}
     ${closedToday ? "" : `<div class="setup-note">${ko?"오늘 마감(판매 수량)을 먼저 저장하면 판매한 만큼 빠진 '예상' 개수와 비교할 수 있어요.":"Save today's closing first so the expected count includes today's sales. / I-save muna ang closing."}</div>`}
     ${rows}
@@ -1403,7 +1425,7 @@ function requestFormHTML(items){
   const groupNames = [...new Set([...items.flatMap((i) => itemGroups(i)).filter((g) => g.startsWith(cat + "/")).map((g) => g.split("/")[1])])];
   return `<div class="fchips">${Object.keys(INV_CATS).map((c) => `<button class="fchip ${cat===c?"on":""}" onclick="inv.reqCat='${c}';screenInventory().then(()=>$('reqCard').scrollIntoView({block:'start'}))">${invCatLabel(c)}${counts[c] ? ` <b>${counts[c]}</b>` : ""}</button>`).join("")}</div>
     ${Object.entries(groups).map(([g, list]) => `<div class="section-label">${esc(g)}</div>${list.map((i) => `<div class="req-row">
-        <span class="inv-name">${esc(itemName(i))}${isTracked(i) ? ` <span class="muted">(${qtyFmt(i.stock)}${esc(i.unit||"")})</span>` : ""}${isLow(i) ? " 🔴" : ""}</span>
+        <span class="inv-name">${esc(itemName(i))}${isTracked(i) ? ` <span class="muted">(${qtyFmt(i.stock)}${esc(i.unit||"")})</span>` : ""}${isLow(i) ? " <span class=dot></span>" : ""}</span>
         <div class="stepper"><button aria-label="minus" onclick="stepReq(${i.id},-1)">−</button>
         <input type="number" inputmode="decimal" min="0" step="any" class="rq_${i.id}" aria-label="qty" value="${esc(inv.req[i.id]||"")}" placeholder="0" oninput="setReq(${i.id},this.value)">
         <button aria-label="plus" onclick="stepReq(${i.id},1)">+</button></div><span class="muted req-unit">${esc(i.unit||"")}</span></div>`).join("")}`).join("") || `<p class="empty">—</p>`}
@@ -1472,8 +1494,8 @@ async function itemAdminHTML(){
       <input aria-label="unit" value="${esc(i.unit||"")}" onchange="updateItem(${i.id},'unit',this.value.trim())">
       <input aria-label="reorder level" type="number" min="0" step="any" value="${qtyFmt(i.reorder_level)}" onchange="updateItem(${i.id},'reorder_level',Number(this.value)||0)">
       ${i.unit_cost !== undefined ? `<input aria-label="unit cost" type="number" min="0" step="any" placeholder="₱" value="${i.unit_cost ?? ""}" onchange="updateItem(${i.id},'unit_cost',this.value===''?null:Number(this.value))">` : "<span></span>"}
-      <label class="chk-toggle"><input type="checkbox" ${i.daily_check?"checked":""} onchange="updateItem(${i.id},'daily_check',this.checked)"> 📋</label>
-      <button class="btn-mini" onclick="inv.usageOpen=inv.usageOpen===${i.id}?null:${i.id};screenInventory()">🔗 ${us.length || ""}</button>
+      <label class="chk-toggle"><input type="checkbox" ${i.daily_check?"checked":""} onchange="updateItem(${i.id},'daily_check',this.checked)"> <svg class=ic><use href=#i-clipboard-check></use></svg></label>
+      <button class="btn-mini" onclick="inv.usageOpen=inv.usageOpen===${i.id}?null:${i.id};screenInventory()"><svg class=ic><use href=#i-link></use></svg> ${us.length || ""}</button>
       <button class="mng-del" onclick="updateItem(${i.id},'active',${i.active===false})">${i.active===false?(ko?"복구":"Restore"):(ko?"숨김":"Hide")}</button></div>
       ${inv.usageOpen === i.id ? `<div class="usage-box"><b>${ko?"판매 1개당 재고에서 빠지는 양":"Used per item sold"}</b>
         ${us.map((u) => `<div class="prev-row"><span>${esc(menuName(menuById(u.menu_id)) || u.menu_id)}</span><span>${qtyFmt(u.qty)}${esc(i.unit||"")} <button class="link-del" aria-label="remove" onclick="delUsage('${esc(u.menu_id)}',${i.id})">✕</button></span></div>`).join("") || `<p class="muted">—</p>`}
@@ -1484,7 +1506,7 @@ async function itemAdminHTML(){
     <div class="fchips">${Object.keys(INV_CATS).map((c) => `<button class="fchip ${cat===c?"on":""}" onclick="inv.adminCat='${c}';screenInventory()">${invCatLabel(c)}</button>`).join("")}</div>
     <div class="item-row head muted"><span>${ko?"품목":"Item"}</span><span>${ko?"단위":"Unit"}</span><span>${ko?"최소재고":"Min"}</span><span>${ko?"단가₱":"Cost₱"}</span><span>${ko?"매일":"Daily"}</span><span>${ko?"판매연결":"Menu"}</span><span></span></div>
     ${rows || `<p class="empty">—</p>`}
-    <p class="hint">${ko?"📋 = 퇴근 전 매일 개수 확인 품목. 🔗 = 메뉴가 팔릴 때 재고에서 자동으로 빠지는 양(예: 산도 1개 판매 → 산도 1개). 최소재고보다 적으면 빨간 경고. 새 품목은 위 '물품 신청'에서 추가합니다.":"📋 = counted every day before closing. 🔗 = amount deducted per menu item sold. Below min stock shows red. Add new items in the order request above."}</p></div>`;
+    <p class="hint">${ko?"<svg class=ic><use href=#i-clipboard-check></use></svg> = 퇴근 전 매일 개수 확인 품목. <svg class=ic><use href=#i-link></use></svg> = 메뉴가 팔릴 때 재고에서 자동으로 빠지는 양(예: 산도 1개 판매 → 산도 1개). 최소재고보다 적으면 빨간 경고. 새 품목은 위 '물품 신청'에서 추가합니다.":"<svg class=ic><use href=#i-clipboard-check></use></svg> = counted every day before closing. <svg class=ic><use href=#i-link></use></svg> = amount deducted per menu item sold. Below min stock shows red. Add new items in the order request above."}</p></div>`;
 }
 async function updateItem(id, field, value){
   const { error } = await sb.from("inventory_items").update({ [field]: value }).eq("id", id);
@@ -1546,11 +1568,11 @@ async function screenSupply(){
         <button class="btn-mini on" onclick="decideRequest(${r.id},'APPROVED')">✓ ${ko?"승인 → K-Food로":"Approve → K-Food"}</button></div>`
         : `<div class="muted">${r.approved_by ? `${ko?"결정":"By"}: ${esc(personName(r.approved_by))}` : ""}${r.status_at ? ` · ${ago(r.status_at)}` : ""}</div>${receiveHTML(r)}`}
     </div>`;
-  $("screen").innerHTML = `<div class="report-title">${tt("tab_supply")} <span>· ☕ Bahayy Cafe → K-Food</span></div>
+  $("screen").innerHTML = `<div class="report-title">${tt("tab_supply")} <span>· Bahayy Cafe → K-Food</span></div>
     <div class="card"><h2>${ko?"승인 대기":"Pending"} ${pending.length ? `<span class="dot-red">${pending.length}</span>` : ""}</h2>
       ${pending.map(card).join("") || `<p class="empty">${ko?"대기 중인 요청이 없습니다.":"Nothing to approve."}</p>`}</div>
     <div class="card"><h2>${ko?"처리 내역":"History"}</h2>${rest.map(card).join("") || `<p class="empty">—</p>`}
-      <p class="hint">${ko?"승인된 요청은 K-Food 주문함에 ☕카페로 표시되고, 담당자가 확인→배송→완료로 진행합니다.":"Approved requests appear in K-Food as ☕Cafe and move through Confirmed → Shipping → Delivered."}</p></div>`;
+      <p class="hint">${ko?"승인된 요청은 K-Food 주문함에 카페로 표시되고, 담당자가 확인→배송→완료로 진행합니다.":"Approved requests appear in K-Food as Cafe and move through Confirmed → Shipping → Delivered."}</p></div>`;
 }
 async function decideRequest(id, status){
   const ko = state.lang === "ko";
@@ -1581,8 +1603,8 @@ function supSteps(r){
 function receiveHTML(r){
   const ko = state.lang === "ko";
   if (r.status !== "DELIVERED") return "";
-  if (r.received_at) return `<div class="done-mark" style="margin-top:6px">✅ ${ko?"입고 완료":"Received"} · ${ago(r.received_at)}</div>`;
-  return `<button class="btn-primary" style="margin-top:8px" onclick="receiveRequest(${r.id})">📥 ${tl("receive_stock")}</button>`;
+  if (r.received_at) return `<div class="done-mark" style="margin-top:6px"><svg class=ic><use href=#i-circle-check></use></svg> ${ko?"입고 완료":"Received"} · ${ago(r.received_at)}</div>`;
+  return `<button class="btn-primary" style="margin-top:8px" onclick="receiveRequest(${r.id})"><svg class=ic><use href=#i-package-check></use></svg> ${tl("receive_stock")}</button>`;
 }
 async function receiveRequest(id){
   const ko = state.lang === "ko";
@@ -1702,19 +1724,19 @@ async function screenClosing(){
   const freeIds = Object.keys(cl.free).filter((id) => cl.free[id] > 0);
   const expRows = (exps.data||[]).map((e) => `<div class="prev-row"><span>${esc(expCatLabel(e.category))}${e.note ? ` <span class="muted">· ${esc(e.note)}</span>` : ""}</span>
       <span><b>${fmt(e.amount)}</b>${isAdmin() || String(e.created_by) === String(state.user.id) ? ` <button class="link-del" aria-label="delete" onclick="delExpense(${e.id})">✕</button>` : ""}</span></div>`).join("");
-  $("screen").innerHTML = `${cl.exists ? `<div class="setup-note">✏️ ${ko?`<b>${cl.date}</b> 마감이 이미 저장되어 있어요. 고친 뒤 저장하면 갱신됩니다.`:`A closing for <b>${cl.date}</b> is already saved. Saving will update it.`}${cl.by ? ` <span class="muted">(${esc(empName(empById(cl.by)))} · ${ago(cl.at)})</span>` : ""}</div>` : ""}
+  $("screen").innerHTML = `${cl.exists ? `<div class="setup-note"><svg class=ic><use href=#i-pencil></use></svg> ${ko?`<b>${cl.date}</b> 마감이 이미 저장되어 있어요. 고친 뒤 저장하면 갱신됩니다.`:`A closing for <b>${cl.date}</b> is already saved. Saving will update it.`}${cl.by ? ` <span class="muted">(${esc(empName(empById(cl.by)))} · ${ago(cl.at)})</span>` : ""}</div>` : ""}
     <div class="grid-2">
     <div class="card">
       <div class="card-head"><h2>${tl("closing_title")}</h2>
         <input class="date-pill" type="date" aria-label="date" value="${cl.date}" max="${today()}" ${minClosingDate() ? `min="${minClosingDate()}"` : ""} onchange="changeClosingDate(this.value)" style="border:1px solid #D8CDBD;min-height:36px"></div>
       ${state.menus.length ? `<div class="cl-row cl-head"><span>${tt("h_menu")}</span><span>${tt("h_qty")}</span><span>${tt("h_promo")}</span><span>${tt("h_sub")}</span></div>${groups}`
         : `<p class="empty">${ko?"등록된 메뉴가 없습니다. 관리 탭에서 메뉴를 먼저 등록하세요.":"No menu items yet. Add them in Settings first."}</p>`}
-      <div class="section-label">🎟 ${tl("free_label")}</div>
+      <div class="section-label">${tl("free_label")}</div>
       <div class="add-form"><select id="freeSel" aria-label="menu">${[...state.menus.filter((m) => DRINK_CATS.includes(menuCat(m))), ...state.menus.filter((m) => !DRINK_CATS.includes(menuCat(m)))].map((m) => `<option value="${esc(m.id)}">${esc(menuName(m))}</option>`).join("")}</select>
         <input id="freeQty" type="number" inputmode="numeric" value="1" min="1" style="max-width:64px;text-align:center" aria-label="qty">
         <button class="btn-mini" onclick="addFree()">${tt("free_add")}</button></div>
       <div class="order-items">${freeIds.map((id) => `<span class="chip">${esc(menuName(menuById(id)) || id)} ×${cl.free[id]} <button class="chip-x" aria-label="remove" onclick="delete cl.free['${esc(id)}'];screenClosing()">✕</button></span>`).join("") || `<span class="hint" style="margin:0">${tt("free_hint")}</span>`}</div>
-      <div class="section-label">📣 ${tl("sources")}</div>
+      <div class="section-label">${tl("sources")}</div>
       ${Object.keys(SOURCES).map((k) => `<div class="src-row"><span>${srcLabel(k)}${ko?"":`<span class="lang-sub">${SOURCES[k].tl}</span>`}</span>
         <div class="stepper"><button aria-label="minus" onclick="stepSrc('${k}',-1)">−</button><input type="number" inputmode="numeric" id="src_${k}" aria-label="count" value="${cl.src[k]||""}" placeholder="0" oninput="cl.src['${k}']=Math.max(0,Math.floor(Number(this.value)||0))"><button aria-label="plus" onclick="stepSrc('${k}',1)">+</button></div></div>`).join("")}
       <p class="hint">${ko?"손님에게 물어보거나 짐작해서 팀(테이블) 수로 세어 주세요.":"Count groups/tables by asking or noticing. / Bilangin ang grupo."}</p>
@@ -1730,7 +1752,7 @@ async function screenClosing(){
       <div class="field"><label for="clNote">${tl("memo")}</label><textarea id="clNote" rows="2" oninput="cl.note=this.value">${esc(cl.note)}</textarea></div>
       <button class="btn-primary" id="saveBtn" disabled onclick="saveClosing()">${cl.exists ? (ko?"수정 저장":"Update closing") : tl("save_closing")}</button>
       <p class="hint">${tt("closing_hint")}</p>
-      <div class="section-label">💸 ${tl("today_expenses")} · ${cl.date.slice(5)}</div>
+      <div class="section-label">${tl("today_expenses")} · ${cl.date.slice(5)}</div>
       ${expRows || `<p class="muted" style="margin-bottom:8px">—</p>`}
       ${expenseFormHTML("cx", false)}
       ${prev.data?.length ? `<div class="section-label">${tl("prev_closing")}</div>${prev.data.map((p) => `<button class="prev-row prev-btn ${p.date===cl.date?"sel":""}" onclick="changeClosingDate('${p.date}')" ${!isAdmin() && p.date < minClosingDate() ? "disabled" : ""}><span>${p.date} ${weekday(p.date)}</span><b>${fmt(closingTotal(p))}</b></button>`).join("")}` : ""}
@@ -1835,7 +1857,7 @@ async function screenDaily(){
     if (c) { tot.cash += Number(c.cash); tot.gcash += Number(c.gcash); tot.card += Number(c.card||0); tot.sales += s; tot.diff += df; } tot.exp += e;
     return `<tr class="${[0,6].includes(new Date(d+"T00:00:00").getDay())?"we":""}" onclick="openClosing('${d}')" style="cursor:pointer">
       <td>${d.slice(8)} <span class="muted">${weekday(d)}</span></td>
-      ${c ? `<td class="num">${fmt(c.cash)}</td><td class="num">${fmt(c.gcash)}</td><td class="num">${fmt(c.card||0)}</td><td class="num"><b>${fmt(s)}</b>${c.note?" 📝":""}</td><td class="num ${diffCls(df)}" title="${esc(c.diff_reason||"")}">${diffTxt(df)}${c.diff_reason ? " 💬" : ""}</td>`
+      ${c ? `<td class="num">${fmt(c.cash)}</td><td class="num">${fmt(c.gcash)}</td><td class="num">${fmt(c.card||0)}</td><td class="num"><b>${fmt(s)}</b>${c.note?" <svg class=ic><use href=#i-file-text></use></svg>":""}</td><td class="num ${diffCls(df)}" title="${esc(c.diff_reason||"")}">${diffTxt(df)}${c.diff_reason ? " <svg class=ic><use href=#i-message-circle></use></svg>" : ""}</td>`
           : `<td colspan="5" class="muted" style="text-align:center">${d===d0?(ko?"마감 전":"not closed yet"):d<firstDate?"—":`<span class="tag-due">${ko?"미마감":"missing"}</span>`}</td>`}
       <td class="num">${e ? fmt(e) : "—"}</td><td class="num ${s-e>=0?"pos":"neg"}">${c||e ? fmt(s-e) : "—"}</td></tr>`;
   }).join("");
@@ -1854,7 +1876,7 @@ async function screenDaily(){
       <thead><tr><th>${ko?"날짜":"Date"}</th><th class="num">${ko?"현금":"Cash"}</th><th class="num">GCash</th><th class="num">${ko?"카드/기타":"Card"}</th><th class="num">${ko?"매출":"Sales"}</th><th class="num">${ko?"현금 차액":"Cash diff"}</th><th class="num">${ko?"지출":"Exp."}</th><th class="num">${ko?"순이익":"Net"}</th></tr></thead>
       <tbody>${rows || `<tr><td colspan="8" class="empty">—</td></tr>`}
       <tr class="att-total"><td>${ko?"합계":"Total"}</td><td class="num">${fmt(tot.cash)}</td><td class="num">${fmt(tot.gcash)}</td><td class="num">${fmt(tot.card)}</td><td class="num">${fmt(tot.sales)}</td><td class="num ${diffCls(tot.diff)}">${diffTxt(tot.diff)}</td><td class="num">${fmt(tot.exp)}</td><td class="num">${fmt(tot.sales-tot.exp)}</td></tr></tbody></table></div>
-      <p class="hint">${ko?"날짜를 누르면 그날 마감을 열어 수정할 수 있어요. 현금 차액 = 현금+GCash+카드 − 메뉴 합계 (− 는 부족, 💬 는 차액 사유 있음).":"Tap a day to open and edit its closing. Cash diff = cash+GCash+card − menu total (− = short, 💬 = reason given)."}</p></div>`;
+      <p class="hint">${ko?"날짜를 누르면 그날 마감을 열어 수정할 수 있어요. 현금 차액 = 현금+GCash+카드 − 메뉴 합계 (− 는 부족, <svg class=ic><use href=#i-message-circle></use></svg> 는 차액 사유 있음).":"Tap a day to open and edit its closing. Cash diff = cash+GCash+card − menu total (− = short, <svg class=ic><use href=#i-message-circle></use></svg> = reason given)."}</p></div>`;
 }
 function svgBars(labels, values){
   const W = 720, H = 260, pl = 78, pr = 8, pt = 16, pb = 36, iw = W-pl-pr, ih = H-pt-pb, max = Math.max(...values, 1), n = labels.length, bw = iw/n;
@@ -1890,16 +1912,16 @@ async function screenMenuRank(){
   const catAgg = {}; list.forEach((r) => { const c = menuCat(r.m); catAgg[c] = (catAgg[c]||0) + r.rev; });
   $("screen").innerHTML = `<div class="report-title">${tt("tab_menurank")} <span>· ${month}</span></div>
     <div class="filter-bar"><input type="month" value="${month}" max="${thisMonth()}" aria-label="month" onchange="sales.rankMonth=this.value;screenMenuRank()">
-      <div class="fchips" style="margin:0">${[["q", ko?"판매 수량":"By quantity"], ["rev", ko?"매출액":"By revenue"], ["margin", ko?"💹 원가·마진":"💹 Margin"]].map(([k, l]) => `<button class="fchip ${by===k?"on":""}" onclick="sales.rankBy='${k}';screenMenuRank()">${l}</button>`).join("")}</div></div>
+      <div class="fchips" style="margin:0">${[["q", ko?"판매 수량":"By quantity"], ["rev", ko?"매출액":"By revenue"], ["margin", ko?"<svg class=ic><use href=#i-trending-up></use></svg> 원가·마진":"<svg class=ic><use href=#i-trending-up></use></svg> Margin"]].map(([k, l]) => `<button class="fchip ${by===k?"on":""}" onclick="sales.rankBy='${k}';screenMenuRank()">${l}</button>`).join("")}</div></div>
     ${marginView || `<div class="grid-2">
       <div class="card"><h2>${ko?"메뉴별":"By menu"} <span class="muted">${totQ}${ko?"잔/개":" sold"} · ${fmt(totR)}</span></h2>
         ${list.map((r, i) => { const v = by === "rev" ? r.rev : r.q + r.free; return `<div class="bar-row rank-row"><span class="bar-name"><b class="rank-no">${i+1}</b>${esc(menuName(r.m) || r.id)}</span>
           <div class="bar-track"><div class="bar-fill" style="width:${(v/max*100).toFixed(1)}%"></div></div>
-          <span class="bar-val">${by === "rev" ? fmt(r.rev) : `${r.q}${r.free ? ` <small class="muted">+🎁${r.free}</small>` : ""}`}</span></div>`; }).join("") || `<p class="empty">${ko?"이 달의 마감 기록이 없습니다.":"No closings this month."}</p>`}
+          <span class="bar-val">${by === "rev" ? fmt(r.rev) : `${r.q}${r.free ? ` <small class="muted">+<svg class=ic><use href=#i-gift></use></svg>${r.free}</small>` : ""}`}</span></div>`; }).join("") || `<p class="empty">${ko?"이 달의 마감 기록이 없습니다.":"No closings this month."}</p>`}
       </div>
       <div class="card"><h2>${ko?"분류별 매출":"Sales by category"}</h2>
         ${Object.keys(MENU_CATS).filter((c) => catAgg[c]).map((c) => `<div class="ebar-row"><span class="ebar-name">${menuCatLabel(c)}</span><div class="ebar-track"><div class="ebar-fill" style="width:${(catAgg[c]/(totR||1)*100).toFixed(1)}%"></div></div><span class="ebar-val">${Math.round(catAgg[c]/(totR||1)*100)}%</span></div>`).join("") || `<p class="empty">—</p>`}
-        <p class="hint">🎁 ${ko?"= 쿠폰/무료 제공 수량 (매출 0, 수량 순위에만 포함)":"= free/coupon items (₱0, counted in quantity only)"}</p></div>
+        <p class="hint"><svg class=ic><use href=#i-gift></use></svg> ${ko?"= 쿠폰/무료 제공 수량 (매출 0, 수량 순위에만 포함)":"= free/coupon items (₱0, counted in quantity only)"}</p></div>
     </div>`}`;
 }
 
@@ -1955,14 +1977,14 @@ async function screenReport(){
     </div>
     ${(() => { const cs2 = cashStats((cs.data||[]).filter((x) => x.date.startsWith(month))); if (!cs2.list.length) return "";
       const worst = cs2.list.filter((c) => c.diff < 0).sort((a, b) => a.diff - b.diff).slice(0, 3);
-      return `<div class="card"><h2>💵 ${ko?"현금 차액":"Cash differences"} <span class="${diffCls(cs2.total)}">${diffTxt(cs2.total)}</span></h2>
-        ${cs2.streak >= 3 ? `<div class="low-box">🚨 ${ko?`최근 ${cs2.streak}일 연속 현금 부족`:`${cs2.streak} days in a row short`}</div>` : ""}
+      return `<div class="card"><h2>${ko?"현금 차액":"Cash differences"} <span class="${diffCls(cs2.total)}">${diffTxt(cs2.total)}</span></h2>
+        ${cs2.streak >= 3 ? `<div class="low-box"><svg class=ic><use href=#i-triangle-alert></use></svg> ${ko?`최근 ${cs2.streak}일 연속 현금 부족`:`${cs2.streak} days in a row short`}</div>` : ""}
         <div class="kv"><span>${ko?"부족한 날 / 남은 날":"Short / over days"}</span><b>${cs2.short} / ${cs2.over} <span class="muted">(${cs2.list.length}${ko?"일 중":" days"})</span></b></div>
         ${worst.length ? `<div class="kv"><span>${ko?"부족이 큰 날":"Largest shortages"}</span><span>${worst.map((c) => `${c.date.slice(5)} <b class="neg">${diffTxt(c.diff)}</b>${c.diff_reason ? ` <span class="muted">(${esc(c.diff_reason)})</span>` : ""}`).join("<br>")}</span></div>` : ""}
         <div class="section-label">${ko?"마감한 사람별":"By who closed"}</div>
         ${Object.entries(cs2.by).map(([id, o]) => `<div class="prev-row"><span>${esc(empName(empById(id)) || "—")} <span class="muted">${o.n}${ko?"회 · 부족":" closings · short"} ${o.short}</span></span><b class="${diffCls(o.sum)}">${diffTxt(o.sum)}</b></div>`).join("")}</div>`; })()}
     ${(() => { const tot = Object.values(cur.src).reduce((a, b) => a + b, 0); if (!tot) return "";
-      return `<div class="card"><h2>📣 ${ko?"유입 경로":"How customers found us"} <span class="muted">${tot}${ko?"팀":" groups"}</span></h2>
+      return `<div class="card"><h2>${ko?"유입 경로":"How customers found us"} <span class="muted">${tot}${ko?"팀":" groups"}</span></h2>
         ${Object.keys(SOURCES).map((k) => `<div class="ebar-row"><span class="ebar-name">${srcLabel(k)}</span><div class="ebar-track"><div class="bar-fill" style="width:${((cur.src[k]||0)/tot*100).toFixed(1)}%"></div></div><span class="ebar-val">${cur.src[k]||0} · ${Math.round((cur.src[k]||0)/tot*100)}%</span></div>`).join("")}</div>`; })()}
     <div class="card"><h2>${ko?"최근 6개월":"Last 6 months"}</h2>
       ${svgTrend(months.map((m) => m.slice(2).replace("-", ".")), [
@@ -1987,7 +2009,7 @@ async function manageSalesHTML(){
       <button class="mng-del" onclick="updateMenu('${esc(m.id)}','active',${m.active===false})">${m.active===false?(ko?"복구":"Restore"):(ko?"숨김":"Hide")}</button></div>`).join("");
   }).join("");
   const expTotal = (exps||[]).reduce((s, e) => s + Number(e.amount), 0);
-  return `<div class="card"><h2>☕ ${ko?"메뉴":"Menu"}</h2>
+  return `<div class="card"><h2>${ko?"메뉴":"Menu"}</h2>
       <div class="add-form">
         <input id="mnName" placeholder="${ko?"메뉴명":"Name"}"><input id="mnNameEn" placeholder="${ko?"영문명":"English name"}">
         <select id="mnCat" aria-label="category">${Object.keys(MENU_CATS).map((k) => `<option value="${k}">${menuCatLabel(k)}</option>`).join("")}</select>
@@ -1995,7 +2017,7 @@ async function manageSalesHTML(){
         <button class="btn-mini" onclick="addMenu()">${ko?"추가":"Add"}</button></div>
       ${menuRows || `<p class="empty">${ko?"메뉴가 없습니다.":"No menu items."}</p>`}
       <p class="hint">${ko?"가격을 바꿔도 지난 마감 매출은 그대로입니다(마감 때 단가를 함께 저장). 안 파는 메뉴는 '숨김'.":"Changing a price doesn't change past closings. Hide items you no longer sell."}</p></div>
-    <div class="card"><div class="card-head"><h2>💸 ${ko?"지출":"Expenses"} <span class="muted">${fmt(expTotal)}</span></h2>
+    <div class="card"><div class="card-head"><h2>${ko?"지출":"Expenses"} <span class="muted">${fmt(expTotal)}</span></h2>
         <input type="month" value="${month}" max="${thisMonth()}" aria-label="month" onchange="sales.expMonth=this.value;renderScreen()" style="border:1px solid #D8CDBD;border-radius:9px;padding:6px 8px"></div>
       ${expenseFormHTML("mx", true)}
       ${recHTML}
@@ -2149,7 +2171,7 @@ async function screenPayroll(){
     <div class="filter-bar"><input type="month" value="${pay.month}" aria-label="month" onchange="pay.month=this.value;pay.open=null;screenPayroll()">
       <div class="fchips" style="margin:0">${[[1, ko?"1일~15일":"1st–15th"], [2, ko?"16일~말일":"16th–end"]].map(([h, l]) => `<button class="fchip ${pay.half===h?"on":""}" onclick="pay.half=${h};pay.open=null;screenPayroll()">${l}</button>`).join("")}</div></div>
     <div class="card"><div class="tscroll"><table class="data-table pay-table">
-      <thead><tr><th>${ko?"직원":"Staff"}</th><th class="num">${ko?"근무일":"Days"}</th><th class="num">${ko?"정규":"Reg."}</th><th class="num">${ko?"지각":"Late"}</th><th class="num">OT</th><th class="num">${ko?"기본급":"Basic"}</th><th class="num">${ko?"OT수당":"OT pay"}</th><th class="num">🗑 ${ko?"교통비":"Transport"}</th><th class="num">${ko?"기타지급":"Other"}</th><th class="num">${ko?"공제":"Deduct."}</th><th class="num">${ko?"실지급":"Net"}</th><th></th></tr></thead>
+      <thead><tr><th>${ko?"직원":"Staff"}</th><th class="num">${ko?"근무일":"Days"}</th><th class="num">${ko?"정규":"Reg."}</th><th class="num">${ko?"지각":"Late"}</th><th class="num">OT</th><th class="num">${ko?"기본급":"Basic"}</th><th class="num">${ko?"OT수당":"OT pay"}</th><th class="num">${ko?"교통비":"Transport"}</th><th class="num">${ko?"기타지급":"Other"}</th><th class="num">${ko?"공제":"Deduct."}</th><th class="num">${ko?"실지급":"Net"}</th><th></th></tr></thead>
       <tbody>${rows || `<tr><td colspan="12" class="empty">—</td></tr>`}</tbody></table></div>
       <p class="hint">${ko?"직원 이름을 누르면 근무시간표가 열립니다. 계산: 근무 시간표(관리 탭의 출근·퇴근 시각) 안에서 일한 시간만 인정 → 지각·조퇴는 그만큼 자동 차감, 5시간 넘게 근무하면 휴게시간 제외, 일급 ÷ 기준시간 × 근무시간. 퇴근 시각 30분 이상 지나서 퇴근하면 OT(30분 단위).":"Tap a name for the timesheet. Only time inside the shift counts (late/early is deducted), break is excluded for shifts over 5h, pay = daily rate ÷ standard hours × hours. Staying 30+ min past shift end counts as OT (30-min blocks)."}</p></div>
     ${detail ? payDetailHTML(detail, period, paidBy[detail.id], ended) : ""}`;
@@ -2164,7 +2186,7 @@ function payDetailHTML(r, period, paid, ended){
   const adjs = r.adjs.map((a) => `<div class="prev-row"><span>${a.date.slice(5)} · ${a.kind==="MINUS" ? (ko?"공제":"Deduction") : (ko?"기타 지급":"Other pay")}${a.note ? ` <span class="muted">· ${esc(a.note)}</span>` : ""}</span>
       <span><b class="${a.kind==="MINUS"?"neg":""}">${a.kind==="MINUS"?"−":"+"}${fmt2(a.amount)}</b> ${paid ? "" : `<button class="link-del" aria-label="delete" onclick="delAdj(${a.id})">✕</button>`}</span></div>`).join("");
   return `<div class="card" id="payDetail"><div class="card-head"><h2>${esc(empName(r.e))} <span class="muted">${period.start.slice(5)} ~ ${period.end.slice(5)}</span></h2>
-      <button class="btn-mini" onclick="printPayslip(${r.id})">🖨 ${ko?"급여 기록지":"Payroll record"}</button></div>
+      <button class="btn-mini" onclick="printPayslip(${r.id})"><svg class=ic><use href=#i-printer></use></svg> ${ko?"급여 기록지":"Payroll record"}</button></div>
     <div class="muted" style="margin-bottom:10px">${ko?"일급":"Daily rate"} ${fmt2(r.p.rate)} · ${ko?"기준":"std"} ${r.p.std}h · ${ko?"근무":"shift"} ${String(Math.floor(r.p.start/60)).padStart(2,"0")}:${String(r.p.start%60).padStart(2,"0")}–${String(Math.floor(r.p.end/60)).padStart(2,"0")}:${String(r.p.end%60).padStart(2,"0")} · ${ko?"시급":"hourly"} ${fmt2(round2(r.hourly))}</div>
     <div class="tscroll"><table class="data-table"><thead><tr><th>${ko?"날짜":"Date"}</th><th class="num">In</th><th class="num">Out</th><th class="num">${ko?"정규":"Reg."}</th><th class="num">${ko?"지각/조퇴":"Late"}</th><th class="num">OT</th><th class="num">${ko?"금액":"Pay"}</th><th></th></tr></thead>
       <tbody>${days || `<tr><td colspan="8" class="empty">—</td></tr>`}</tbody></table></div>
@@ -2178,15 +2200,15 @@ function payDetailHTML(r, period, paid, ended){
     <div class="report-pl" style="margin-top:14px">
       <div class="pl-row"><span>${ko?"기본급":"Basic pay"} (${fmtH(r.reg)})</span><b>${fmt2(r.basic)}</b></div>
       <div class="pl-row"><span>${ko?"OT 수당":"Overtime pay"} (${fmtH(r.ot)})</span><b>${fmt2(r.otPay)}</b></div>
-      ${r.transport ? `<div class="pl-row"><span>🗑 ${ko?"교통비 (쓰레기 운반)":"Transport (garbage trips)"} ${r.trips.length}${ko?"회":"×"}</span><b>${fmt2(r.transport)}</b></div>` : ""}
+      ${r.transport ? `<div class="pl-row"><span><svg class=ic><use href=#i-trash-2></use></svg> ${ko?"교통비 (쓰레기 운반)":"Transport (garbage trips)"} ${r.trips.length}${ko?"회":"×"}</span><b>${fmt2(r.transport)}</b></div>` : ""}
       <div class="pl-row"><span>${ko?"기타 지급":"Other pay"}</span><b>${fmt2(r.other)}</b></div>
       <div class="pl-row"><span>${ko?"공제":"Deductions"}</span><b>−${fmt2(r.ded)}</b></div>
       <div class="pl-row total"><span>${ko?"실지급액":"Net pay"}</span><b>${fmt2(r.net)}</b></div></div>
-    ${r.open ? `<div class="setup-note">⚠️ ${ko?`퇴근 기록이 없는 날이 ${r.open}일 있어요. 근태 탭에서 퇴근 시각을 입력하면 계산에 포함됩니다.`:`${r.open} day(s) have no clock-out. Fix them in Attendance to include them.`}</div>` : ""}
+    ${r.open ? `<div class="setup-note"><svg class=ic><use href=#i-triangle-alert></use></svg> ${ko?`퇴근 기록이 없는 날이 ${r.open}일 있어요. 근태 탭에서 퇴근 시각을 입력하면 계산에 포함됩니다.`:`${r.open} day(s) have no clock-out. Fix them in Attendance to include them.`}</div>` : ""}
     ${paid ? `<div class="done-mark" style="margin-top:10px">✓ ${ko?"지급 완료":"Paid"} · ${fmt2(paid.net)} · ${ago(paid.paid_at)} ${ko?"(지출 '직원월급'에 기록됨)":"(recorded as a wage expense)"}</div>
-        ${Math.abs(Number(paid.net) - r.net) >= 0.01 ? `<div class="setup-note">⚠️ ${ko?`지급 후 근태가 바뀌어 지금 계산(${fmt2(r.net)})이 지급액(${fmt2(paid.net)})과 다릅니다. 차액은 다음 기간 '기타 지급/공제'로 정리하거나, 지급 취소 후 다시 처리하세요.`:`Attendance changed after payment: now ${fmt2(r.net)} vs paid ${fmt2(paid.net)}. Settle the difference next period or undo and re-pay.`}</div>` : ""}
+        ${Math.abs(Number(paid.net) - r.net) >= 0.01 ? `<div class="setup-note"><svg class=ic><use href=#i-triangle-alert></use></svg> ${ko?`지급 후 근태가 바뀌어 지금 계산(${fmt2(r.net)})이 지급액(${fmt2(paid.net)})과 다릅니다. 차액은 다음 기간 '기타 지급/공제'로 정리하거나, 지급 취소 후 다시 처리하세요.`:`Attendance changed after payment: now ${fmt2(r.net)} vs paid ${fmt2(paid.net)}. Settle the difference next period or undo and re-pay.`}</div>` : ""}
         <button class="btn-ghost" onclick="undoPay(${paid.id}, ${paid.expense_id || "null"})">${ko?"지급 취소":"Undo payment"}</button>`
-      : `<button class="btn-primary" onclick="markPaid(${r.id})" ${ended ? "" : "disabled"}>💸 ${ko?"지급 완료 처리":"Mark as paid"} · ${fmt2(r.net)}</button>
+      : `<button class="btn-primary" onclick="markPaid(${r.id})" ${ended ? "" : "disabled"}><svg class=ic><use href=#i-banknote></use></svg> ${ko?"지급 완료 처리":"Mark as paid"} · ${fmt2(r.net)}</button>
         <p class="hint">${ended ? "" : (ko ? `지급일(${period.end.slice(5)})부터 지급 완료 처리할 수 있어요. ` : `Available from pay day (${period.end.slice(5)}). `)}${ko?"지급 완료 처리하면 지출(직원월급)에 자동으로 기록되고 이 기간 금액이 고정됩니다.":"Marking as paid records a wage expense and locks this period."}</p>`}
   </div>`;
 }
@@ -2253,9 +2275,9 @@ async function trashCardHTML(){
   if (error) return ""; // 13 SQL 실행 전
   const fare = Number(state.settings.trash_fare ?? 30), mine = data || [], todayRec = mine.find((x) => x.date === today());
   const total = mine.reduce((t, x) => t + Number(x.fare), 0);
-  return `<div class="card"><h2>🗑 ${ko?"쓰레기 버리기 (IM센터)":"Garbage to IM Center"}${ko?"":`<span class="lang-sub">Pagtapon ng basura</span>`}</h2>
+  return `<div class="card"><h2>${ko?"쓰레기 버리기 (IM센터)":"Garbage to IM Center"}${ko?"":`<span class="lang-sub">Pagtapon ng basura</span>`}</h2>
     ${todayRec ? `<div class="done-mark">✓ ${ko?`오늘 기록됨 ${timeHM(todayRec.created_at)} · ${fmt2(todayRec.fare)}`:`Recorded today ${timeHM(todayRec.created_at)} · ${fmt2(todayRec.fare)}`}</div>`
-      : `<button class="btn-primary" id="trashBtn" onclick="recordTrashTrip()">📷 ${ko?"IM센터에서 사진 찍고 기록":"Take photo at IM Center"}</button>`}
+      : `<button class="btn-primary" id="trashBtn" onclick="recordTrashTrip()"><svg class=ic><use href=#i-camera></use></svg> ${ko?"IM센터에서 사진 찍고 기록":"Take photo at IM Center"}</button>`}
     <div class="kv" style="margin-top:10px"><span>${ko?"이번 급여 기간":"This pay period"} ${period.start.slice(5)} ~ ${period.end.slice(5)}</span><b>${mine.length}${ko?"회":"×"} · ${fmt2(total)}</b></div>
     ${mine.length ? `<div class="muted">${mine.map((x) => x.date.slice(5)).join(", ")}</div>` : ""}
     <p class="hint">${ko?`IM센터에 쓰레기를 버린 뒤 그 자리에서 사진을 찍어 주세요. 1회 ${fmt2(fare)}(지프니 왕복)이 급여에 교통비로 더해집니다. 하루 1회.`:`After dropping the garbage at the IM Center, take a photo there. ${fmt2(fare)} (jeepney round trip) is added to your pay. Once a day. / Kunan ng litrato sa IM Center pagkatapos itapon ang basura.`}</p></div>`;
@@ -2263,7 +2285,7 @@ async function trashCardHTML(){
 async function recordTrashTrip(){
   const ko = state.lang === "ko";
   let pos = null; const posP = getPosition().then((p) => { pos = p.coords; }).catch(() => {});
-  const blob = await cameraModal(`🗑 ${ko?"IM센터 쓰레기 버리기":"Garbage at IM Center"}`, "environment"); if (!blob) return;
+  const blob = await cameraModal(`${ko?"IM센터 쓰레기 버리기":"Garbage at IM Center"}`, "environment"); if (!blob) return;
   const btn = $("trashBtn"); if (btn) btn.disabled = true;
   await Promise.race([posP, new Promise((r) => setTimeout(r, 4000))]);
   const path = `${pathPrefix()}trash/${today()}/${state.user.id}_${Date.now()}.jpg`;
@@ -2276,15 +2298,15 @@ async function recordTrashTrip(){
     toast(/duplicate|unique/i.test(error.message) ? (ko ? "오늘은 이미 기록했어요 (하루 1회)" : "Already recorded today (once a day)") : tt("save_fail") + error.message);
     screenClock(); return;
   }
-  toast(ko ? "🗑 기록했습니다 · 교통비가 급여에 더해집니다" : "🗑 Recorded · added to your pay"); screenClock();
+  toast(ko ? "기록했습니다 · 교통비가 급여에 더해집니다" : "Recorded · added to your pay"); screenClock();
 }
 function trashPayHTML(r, period, paid){
   const ko = state.lang === "ko";
   r.trips.forEach((x) => trashRows.set(x.id, { ...x, employee_id: r.id }));
   const list = r.trips.map((x) => `<div class="prev-row"><span>${x.date.slice(5)} <span class="muted">${weekday(x.date)}</span>${x.admin_edit ? ` <span class="muted">· ${ko?"사장님 입력":"by owner"}${x.note ? " · " + esc(x.note) : ""}</span>` : ` <span class="muted">· ${timeHM(x.created_at)}</span>`}
-      ${x.photo_path ? ` <button class="photo-btn" aria-label="photo" onclick="showTrashPhoto(${x.id})">📷</button>` : x.photo_purged_at ? ` <span class="muted">📷✕</span>` : ""}</span>
+      ${x.photo_path ? ` <button class="photo-btn" aria-label="photo" onclick="showTrashPhoto(${x.id})"><svg class=ic><use href=#i-camera></use></svg></button>` : x.photo_purged_at ? ` <span class="muted"><svg class=ic><use href=#i-camera></use></svg>✕</span>` : ""}</span>
       <span><b>${fmt2(x.fare)}</b> ${paid ? "" : `<button class="link-del" aria-label="delete" onclick="delTrashTrip(${x.id})">✕</button>`}</span></div>`).join("");
-  return `<div class="section-label">🗑 ${ko?"교통비 · 쓰레기 운반 (IM센터)":"Transport · garbage trips (IM Center)"} — ${r.trips.length}${ko?"회":"×"} · ${fmt2(r.transport)}</div>
+  return `<div class="section-label">${ko?"교통비 · 쓰레기 운반 (IM센터)":"Transport · garbage trips (IM Center)"} — ${r.trips.length}${ko?"회":"×"} · ${fmt2(r.transport)}</div>
     ${list || `<p class="muted">—</p>`}
     ${paid ? "" : `<div class="add-form" style="margin-top:8px"><input id="trashDate" type="date" value="${today() < period.end ? today() : period.end}" min="${period.start}" max="${today() < period.end ? today() : period.end}" style="flex:none;max-width:150px" aria-label="date">
       <input id="trashNote" placeholder="${ko?"메모 (예: 사진 못 찍음)":"Note"}"><button class="btn-mini" onclick="addTrashTrip(${r.id})">${ko?"빠진 날 추가":"Add missed trip"}</button></div>`}`;
@@ -2309,7 +2331,7 @@ async function showTrashPhoto(id){
   const { data, error } = await sb.storage.from(STORAGE_BUCKET).createSignedUrl(r.photo_path, 300);
   if (error) { toast(error.message); return; }
   const m = document.createElement("div"); m.className = "modal"; m.setAttribute("role", "dialog");
-  m.innerHTML = `<div><img src="${data.signedUrl}" alt=""><div class="modal-cap">🗑 ${esc(empName(empById(r.employee_id)))} · ${r.date} ${timeHM(r.created_at)} · ${fmt2(r.fare)}</div></div>`;
+  m.innerHTML = `<div><img src="${data.signedUrl}" alt=""><div class="modal-cap"><svg class=ic><use href=#i-trash-2></use></svg> ${esc(empName(empById(r.employee_id)))} · ${r.date} ${timeHM(r.created_at)} · ${fmt2(r.fare)}</div></div>`;
   m.onclick = () => m.remove(); document.body.appendChild(m);
 }
 
@@ -2322,7 +2344,7 @@ function cameraModal(title, facing){
     const ko = state.lang === "ko", m = document.createElement("div");
     m.className = "modal cam-modal"; m.setAttribute("role", "dialog");
     m.innerHTML = `<div class="cam-sheet"><div class="cam-title">${esc(title)}</div><div class="cam-wrap"><video playsinline muted autoplay></video></div>
-      <button class="btn-primary" data-act="shot">📸 ${tl("take_photo")}</button><button class="btn-ghost" data-act="cancel">${tt("cancel")}</button></div>`;
+      <button class="btn-primary" data-act="shot"><svg class=ic><use href=#i-camera></use></svg> ${tl("take_photo")}</button><button class="btn-ghost" data-act="cancel">${tt("cancel")}</button></div>`;
     document.body.appendChild(m);
     let stream = null;
     const done = (b) => { if (stream) stream.getTracks().forEach((t) => t.stop()); m.remove(); resolve(b); };
@@ -2348,14 +2370,14 @@ async function cleanPhotosFor(attId){
 function cleanCardHTML(open, latest){
   if (!latest) return "";
   const ko = state.lang === "ko", n = Object.keys(CLEAN_AREAS).filter((a) => latest[a]).length;
-  return `<div class="section-label">🧹 ${tl("clean_photos")} (${n}/4)</div>
+  return `<div class="section-label">${tl("clean_photos")} (${n}/4)</div>
     <div class="clean-grid">${Object.keys(CLEAN_AREAS).map((a) => `<button class="clean-tile ${latest[a]?"done":""}" onclick="takeCleanPhoto(${open.id},'${a}')">
-      ${cleanShots[a] ? `<img src="${cleanShots[a]}" alt="">` : `<span class="clean-ico">${latest[a] ? "✓" : "📷"}</span>`}
+      ${cleanShots[a] ? `<img src="${cleanShots[a]}" alt="">` : `<span class="clean-ico">${latest[a] ? "✓" : "<svg class=ic><use href=#i-camera></use></svg>"}</span>`}
       <b>${areaLabel(a)}${ko?"":`<span class="lang-sub">${CLEAN_AREAS[a].tl}</span>`}</b>${latest[a] ? `<small>${timeHM(latest[a].created_at)}</small>` : ""}</button>`).join("")}</div>
     <p class="hint">${ko?"청소를 마치고 각 구역을 찍어 주세요. 사진 시각은 서버가 기록합니다.":"After cleaning, take a photo of each area. Time is recorded by the server. / Kunan ng litrato ang bawat lugar."}</p>`;
 }
 async function takeCleanPhoto(attId, area){
-  const blob = await cameraModal(`🧹 ${areaLabel(area)}`, "environment"); if (!blob) return;
+  const blob = await cameraModal(`${areaLabel(area)}`, "environment"); if (!blob) return;
   const path = `${pathPrefix()}clean/${today()}/${state.user.id}_${attId}_${area}_${Date.now()}.jpg`;
   const up = await sb.storage.from(STORAGE_BUCKET).upload(path, blob, { contentType:"image/jpeg", upsert:false });
   if (up.error) { toast(tt("save_fail") + up.error.message); return; }
@@ -2371,7 +2393,7 @@ async function showCleanPhotos(attId){
   const signed = list.length ? (await sb.storage.from(STORAGE_BUCKET).createSignedUrls(list.map((p) => p.photo_path), 300)).data || [] : [];
   const m = document.createElement("div"); m.className = "modal"; m.setAttribute("role", "dialog");
   m.innerHTML = `<div class="clean-gallery">${Object.keys(CLEAN_AREAS).map((a) => { const p = latest[a], k = list.indexOf(p), u = k >= 0 ? signed[k]?.signedUrl : null;
-    return `<figure>${u ? `<img src="${u}" alt="">` : `<div class="clean-missing">${p?.photo_purged_at ? "📷✕" : "—"}</div>`}<figcaption>${areaLabel(a)}${p ? ` · ${timeHM(p.created_at)}` : ""}</figcaption></figure>`; }).join("")}</div>`;
+    return `<figure>${u ? `<img src="${u}" alt="">` : `<div class="clean-missing">${p?.photo_purged_at ? "<svg class=ic><use href=#i-camera></use></svg>✕" : "—"}</div>`}<figcaption>${areaLabel(a)}${p ? ` · ${timeHM(p.created_at)}` : ""}</figcaption></figure>`; }).join("")}</div>`;
   m.onclick = () => m.remove(); document.body.appendChild(m);
 }
 
@@ -2406,11 +2428,11 @@ async function myPayHTML(){
   const me = empById(state.user.id); if (!me || me.daily_rate === undefined) return "";
   const ko = state.lang === "ko", cp = currentPeriod(), period = payPeriod(cp.month, cp.half);
   let r; try { [r] = await computePayroll(period, [me.id]); } catch (_) { return ""; }
-  return `<div class="card"><h2>💰 ${tl("my_pay")} <span class="muted">${period.start.slice(5)} ~ ${period.end.slice(5)}</span></h2>
+  return `<div class="card"><h2>${tl("my_pay")} <span class="muted">${period.start.slice(5)} ~ ${period.end.slice(5)}</span></h2>
     <div class="kv"><span>${ko?"근무":"Worked"}</span><b>${r.worked}${ko?"일":"d"} · ${fmtH(r.reg)}</b></div>
     ${r.late ? `<div class="kv"><span>${ko?"지각":"Late"}</span><b class="neg">${r.late}${ko?"분":"m"}</b></div>` : ""}
     ${r.ot ? `<div class="kv"><span>OT</span><b>${fmtH(r.ot)}</b></div>` : ""}
-    ${r.transport ? `<div class="kv"><span>🗑 ${ko?"교통비":"Transport"}</span><b>${r.trips.length}${ko?"회":"×"} · ${fmt2(r.transport)}</b></div>` : ""}
+    ${r.transport ? `<div class="kv"><span><svg class=ic><use href=#i-trash-2></use></svg> ${ko?"교통비":"Transport"}</span><b>${r.trips.length}${ko?"회":"×"} · ${fmt2(r.transport)}</b></div>` : ""}
     <div class="kv"><span>${ko?"예상 급여":"Estimated pay"}</span><b>${fmt2(r.net)}</b></div>
     <p class="hint">${ko?`지급일 ${period.end.slice(5)} · 근무시간표(${toHM(me.shift_start)}–${toHM(me.shift_end)}) 기준, 지각·조퇴는 차감됩니다.`:`Pay day ${period.end.slice(5)} · based on your shift ${toHM(me.shift_start)}–${toHM(me.shift_end)}; late/early time is deducted.`}</p></div>`;
 }
@@ -2444,7 +2466,7 @@ async function menuCostMap(){
 function costLine(m, cm){
   const ko = state.lang === "ko", o = cm?.[m.id];
   if (!cm) return "";
-  if (!o) return `<span class="m-en">${ko?"재료 연결 없음 (재고 탭 🔗)":"No ingredients linked"}</span>`;
+  if (!o) return `<span class="m-en">${ko?"재료 연결 없음 (재고 탭 <svg class=ic><use href=#i-link></use></svg>)":"No ingredients linked"}</span>`;
   const price = Number(m.price)||0, margin = price ? (price - o.cost) / price * 100 : 0;
   return `<span class="m-en">${ko?"원가":"Cost"} ${fmt2(Math.round(o.cost*100)/100)} · ${ko?"마진":"Margin"} <b class="${margin < 50 ? "neg" : "pos"}">${margin.toFixed(0)}%</b>${o.missing.length ? ` · <span class="neg">${ko?"단가 미입력":"no cost"} ${o.missing.length}</span>` : ""}</span>`;
 }
@@ -2456,14 +2478,14 @@ async function marginHTML(agg){
     return { id, m, o, unit, cost, profit, margin: o.rev && cost != null ? profit / o.rev * 100 : null, missing: c?.missing.length || 0 }; })
     .sort((a, b) => (b.profit ?? -1e12) - (a.profit ?? -1e12));
   const known = rows.filter((r) => r.profit != null), totRev = known.reduce((s, r) => s + r.o.rev, 0), totProfit = known.reduce((s, r) => s + r.profit, 0);
-  return `<div class="card"><h2>💹 ${ko?"메뉴별 원가·마진":"Cost & margin by menu"} ${known.length ? `<span class="muted">${ko?"매출총이익":"Gross profit"} ${fmt2(Math.round(totProfit))} · ${totRev ? (totProfit/totRev*100).toFixed(0) : 0}%</span>` : ""}</h2>
+  return `<div class="card"><h2>${ko?"메뉴별 원가·마진":"Cost & margin by menu"} ${known.length ? `<span class="muted">${ko?"매출총이익":"Gross profit"} ${fmt2(Math.round(totProfit))} · ${totRev ? (totProfit/totRev*100).toFixed(0) : 0}%</span>` : ""}</h2>
     <div class="tscroll"><table class="data-table"><thead><tr><th>${ko?"메뉴":"Menu"}</th><th class="num">${ko?"판매":"Sold"}</th><th class="num">${ko?"매출":"Sales"}</th><th class="num">${ko?"1개 원가":"Unit cost"}</th><th class="num">${ko?"이익":"Profit"}</th><th class="num">${ko?"마진":"Margin"}</th></tr></thead>
     <tbody>${rows.map((r) => `<tr><td>${esc(menuName(r.m) || r.id)}${r.missing ? ` <span class="neg" title="${ko?"단가 미입력 재료":"ingredients without cost"}">*</span>` : ""}</td>
       <td class="num">${r.o.q}${r.o.free ? `<small class="muted">+${r.o.free}</small>` : ""}</td><td class="num">${fmt(r.o.rev)}</td>
       <td class="num">${r.unit == null ? `<span class="muted">${ko?"연결 없음":"—"}</span>` : fmt2(Math.round(r.unit*100)/100)}</td>
       <td class="num">${r.profit == null ? "—" : fmt2(Math.round(r.profit))}</td>
       <td class="num ${r.margin == null ? "" : r.margin < 50 ? "neg" : "pos"}">${r.margin == null ? "—" : r.margin.toFixed(0) + "%"}</td></tr>`).join("") || `<tr><td colspan="6" class="empty">—</td></tr>`}</tbody></table></div>
-    <p class="hint">${ko?"원가 = 재고 탭 '품목 관리'의 🔗(메뉴 1개당 사용량) × 단가(₱). 무료 쿠폰 음료도 재료가 들어가므로 원가에 포함됩니다. 마진 50% 미만은 빨간색, * 는 단가를 아직 안 넣은 재료가 있는 메뉴입니다.":"Cost = usage per item (🔗 in Items) × unit cost. Free/coupon items count as cost. Under 50% margin is red; * = some ingredient has no cost yet."}</p></div>`;
+    <p class="hint">${ko?"원가 = 재고 탭 '품목 관리'의 <svg class=ic><use href=#i-link></use></svg>(메뉴 1개당 사용량) × 단가(₱). 무료 쿠폰 음료도 재료가 들어가므로 원가에 포함됩니다. 마진 50% 미만은 빨간색, * 는 단가를 아직 안 넣은 재료가 있는 메뉴입니다.":"Cost = usage per item (<svg class=ic><use href=#i-link></use></svg> in Items) × unit cost. Free/coupon items count as cost. Under 50% margin is red; * = some ingredient has no cost yet."}</p></div>`;
 }
 
 // ── 고정비 (매달 자동 등록) ──
@@ -2471,7 +2493,7 @@ async function recurringHTML(){
   const ko = state.lang === "ko";
   const { data, error } = await sb.from("recurring_expenses").select("*").order("day_of_month");
   if (error) return `<p class="setup-note">${ko?"고정비 자동 등록에는 supabase/11_owner_tools.sql 실행이 필요합니다.":"Run supabase/11_owner_tools.sql to enable recurring expenses."}</p>`;
-  return `<div class="section-label">📌 ${ko?"고정비 · 매달 자동 등록":"Fixed monthly expenses"}</div>
+  return `<div class="section-label">${ko?"고정비 · 매달 자동 등록":"Fixed monthly expenses"}</div>
     ${(data||[]).map((r) => `<div class="prev-row ${r.active ? "" : "off"}"><span>${ko?"매달":"Monthly"} <b>${r.day_of_month}${ko?"일":""}</b> · ${esc(expCatLabel(r.category))}${r.note ? ` <span class="muted">· ${esc(r.note)}</span>` : ""}</span>
       <span><b>${fmt(r.amount)}</b> <button class="btn-mini" style="padding:3px 8px" onclick="toggleRecurring(${r.id}, ${!r.active})">${r.active ? (ko?"중지":"Pause") : (ko?"재개":"Resume")}</button>
       <button class="link-del" aria-label="delete" onclick="delRecurring(${r.id})">✕</button></span></div>`).join("") || `<p class="muted" style="margin-bottom:8px">${ko?"등록된 고정비가 없습니다.":"None yet."}</p>`}
@@ -2513,23 +2535,23 @@ const kakaoAppUrl = () => location.origin + location.pathname;
 async function alertCardHTML(){
   const ko = state.lang === "ko";
   const st = await sb.rpc("alert_status");
-  if (st.error) return `<div class="card"><h2>📲 ${ko?"매일 요약 알림":"Daily summary alert"}</h2><p class="setup-note">${ko?"Supabase SQL Editor 에서 supabase/12_daily_alert.sql(또는 00_ALL_IN_ONE.sql)을 실행하면 켜집니다.":"Run supabase/12_daily_alert.sql to enable."}</p></div>`;
+  if (st.error) return `<div class="card"><h2>${ko?"매일 요약 알림":"Daily summary alert"}</h2><p class="setup-note">${ko?"Supabase SQL Editor 에서 supabase/12_daily_alert.sql(또는 00_ALL_IN_ONE.sql)을 실행하면 켜집니다.":"Run supabase/12_daily_alert.sql to enable."}</p></div>`;
   const s = st.data || {}, hours = Array.from({ length: 24 }, (_, h) => h);
   const hasKakao = "channel" in s, ch = s.channel || "telegram"; // 14 SQL 실행 전이면 텔레그램만
   if (!alertUi.ch) alertUi.ch = hasKakao ? (ch === "telegram" && !s.telegram_ready ? "kakao" : ch) : "telegram";
   const view = alertUi.ch;
   const chName = (c) => c === "kakao" ? (ko?"카카오톡":"KakaoTalk") : (ko?"텔레그램":"Telegram");
-  const last = s.last_sent_at ? `${ago(s.last_sent_at)}${s.last_status ? ` · ${s.last_status === 200 ? "✓" : "⚠️ " + s.last_status}` : ""}${s.last_error ? ` <span class="neg">${esc(String(s.last_error).slice(0, 80))}</span>` : ""}` : "—";
+  const last = s.last_sent_at ? `${ago(s.last_sent_at)}${s.last_status ? ` · ${s.last_status === 200 ? "✓" : "<svg class=icw><use href=#i-triangle-alert></use></svg> " + s.last_status}` : ""}${s.last_error ? ` <span class="neg">${esc(String(s.last_error).slice(0, 80))}</span>` : ""}` : "—";
   const ready = view === "kakao" ? s.kakao_ready : (hasKakao ? s.telegram_ready : s.configured);
-  return `<div class="card" id="alertCard"><h2>📲 ${ko?"매일 요약 알림":"Daily summary alert"}</h2>
-    ${hasKakao ? `<div class="fchips" style="margin:0 0 10px">${["kakao","telegram"].map((c) => `<button class="fchip ${view===c?"on":""}" onclick="alertUi.ch='${c}';renderScreen()">${c==="kakao"?"💬":"✈️"} ${chName(c)}${ch===c && s.configured ? " ✓" : ""}</button>`).join("")}</div>` : ""}
-    <div class="kv"><span>${ko?"상태":"Status"}</span><b>${s.configured ? (s.enabled ? `✅ ${chName(ch)}${ko?"으로 보내는 중":""}${ch==="telegram" && s.chat_hint ? ` (${esc(s.chat_hint)})` : ""}` : (ko?"⏸ 꺼짐":"⏸ Off")) : (ko?"연결 안 됨":"Not connected")}</b></div>
+  return `<div class="card" id="alertCard"><h2>${ko?"매일 요약 알림":"Daily summary alert"}</h2>
+    ${hasKakao ? `<div class="fchips" style="margin:0 0 10px">${["kakao","telegram"].map((c) => `<button class="fchip ${view===c?"on":""}" onclick="alertUi.ch='${c}';renderScreen()">${c==="kakao"?"<svg class=ic><use href=#i-message-circle></use></svg>":"<svg class=ic><use href=#i-send></use></svg>"} ${chName(c)}${ch===c && s.configured ? " ✓" : ""}</button>`).join("")}</div>` : ""}
+    <div class="kv"><span>${ko?"상태":"Status"}</span><b>${s.configured ? (s.enabled ? `<svg class=ick><use href=#i-circle-check></use></svg> ${chName(ch)}${ko?"으로 보내는 중":""}${ch==="telegram" && s.chat_hint ? ` (${esc(s.chat_hint)})` : ""}` : (ko?"꺼짐":"Off")) : (ko?"연결 안 됨":"Not connected")}</b></div>
     ${hasKakao && ready && ch !== view ? `<button class="btn-mini" style="margin:4px 0 8px" onclick="setAlertChannel('${view}')">${ko?`${chName(view)}으로 받기로 바꾸기`:`Switch to ${chName(view)}`}</button>` : ""}
     ${view === "kakao" && s.kakao_refresh_exp ? `<div class="kv"><span>${ko?"카카오 연결 유지":"Kakao link valid"}</span><span class="muted">${ko?"서버가 자동 연장 · 현재":"auto-renewed · now until"} ${esc(String(s.kakao_refresh_exp).slice(0, 10))}</span></div>` : ""}
     <div class="kv"><span>${ko?"보내는 시각 (필리핀)":"Send at (PH time)"}</span><span><select id="alHour" aria-label="hour" onchange="saveAlert(null, null, null, Number(this.value))">${hours.map((h) => `<option value="${h}" ${h===s.hour?"selected":""}>${String(h).padStart(2,"0")}:00</option>`).join("")}</select></span></div>
     ${s.configured ? `<div class="kv"><span>${ko?"매일 보내기":"Send daily"}</span><input type="checkbox" ${s.enabled?"checked":""} onchange="saveAlert(null, null, this.checked, null)" style="width:22px;height:22px" aria-label="enabled"></div>` : ""}
     <div class="kv"><span>${ko?"마지막 전송":"Last sent"}</span><span>${last}</span></div>
-    <div class="note-actions" style="margin:10px 0"><button class="btn-mini" onclick="previewSummary()">👀 ${ko?"오늘 요약 미리보기":"Preview today"}</button>${s.configured ? `<button class="btn-mini" onclick="sendSummaryNow()">📤 ${ko?"지금 보내기":"Send now"}</button>` : ""}</div>
+    <div class="note-actions" style="margin:10px 0"><button class="btn-mini" onclick="previewSummary()"><svg class=ic><use href=#i-eye></use></svg> ${ko?"오늘 요약 미리보기":"Preview today"}</button>${s.configured ? `<button class="btn-mini" onclick="sendSummaryNow()"><svg class=ic><use href=#i-send></use></svg> ${ko?"지금 보내기":"Send now"}</button>` : ""}</div>
     <pre id="alPreview" class="summary-pre" hidden></pre>
     ${view === "kakao" ? kakaoStepsHTML(s) : tgDetailsHTML(s)}
   </div>`;
@@ -2543,7 +2565,7 @@ function tgDetailsHTML(s){
         <li><div class="add-form" style="margin:6px 0"><input id="tgToken" placeholder="123456789:AA…" aria-label="bot token" value="${esc(tg.token)}"><button class="btn-mini" onclick="checkBot()">${ko?"봇 확인":"Check bot"}</button></div><div id="tgBot" class="muted">${tg.bot ? `✓ @${esc(tg.bot)}` : ""}</div></li>
         <li>${ko?"알림 받을 폰의 텔레그램에서 위 봇을 열고 <b>아무 메시지</b>나 보냅니다 (여러 명이 받으려면 단체방을 만들고 봇을 초대한 뒤 그 방에 메시지).":"Open the bot on the phone that should receive alerts and send it <b>any message</b> (or add it to a group and post there)."}</li>
         <li><div class="add-form" style="margin:6px 0"><button class="btn-mini" onclick="findChat()">${ko?"받는 사람 찾기":"Find chat"}</button><input id="tgChat" placeholder="${ko?"또는 chat id 직접 입력":"or enter chat id"}" aria-label="chat id" value="${esc(tg.chat)}" style="max-width:180px"></div><div id="tgChatInfo" class="muted"></div></li>
-        <li><button class="btn-primary" onclick="connectAlert()">✅ ${ko?"연결하고 테스트 보내기":"Connect & send test"}</button></li>
+        <li><button class="btn-primary" onclick="connectAlert()"><svg class=ic><use href=#i-circle-check></use></svg> ${ko?"연결하고 테스트 보내기":"Connect & send test"}</button></li>
       </ol>
       <p class="hint">${ko?"토큰은 서버의 비공개 공간에만 저장되고 앱에서 다시 볼 수 없습니다. 매일 정한 시각에 서버가 직접 보내므로 앱을 열어 두지 않아도 됩니다.":"The token is stored server-side only. The server sends at the set time even when the app is closed."}</p></details>`;
 }
@@ -2559,7 +2581,7 @@ function kakaoStepsHTML(s){
         <li>${ko?"<b>앱 키</b>(또는 플랫폼 키)에서 <b>REST API 키</b>를 복사해 붙여넣기. <b>보안 → Client Secret</b>을 '사용'으로 켜 두었다면 그 코드도 넣으세요(안 쓰면 비워 두기).":"Paste the <b>REST API key</b>. If <b>Client Secret</b> is enabled, paste it too."}
           <div class="add-form" style="margin:6px 0"><input id="kkKey" placeholder="REST API ${ko?"키":"key"}" aria-label="REST API key" value="${esc(saved.key || "")}"></div>
           <div class="add-form" style="margin:6px 0"><input id="kkSecret" placeholder="Client Secret (${ko?"선택":"optional"})" aria-label="client secret" value=""></div></li>
-        <li><button class="btn-primary" onclick="startKakao()">💬 ${ko?"카카오 로그인으로 연결하기":"Connect with Kakao Login"}</button>
+        <li><button class="btn-primary" onclick="startKakao()"><svg class=ic><use href=#i-message-circle></use></svg> ${ko?"카카오 로그인으로 연결하기":"Connect with Kakao Login"}</button>
           <div class="muted">${ko?"카카오 화면에서 '카카오톡 메시지 전송'에 동의하면 이 화면으로 돌아와 오늘 요약을 카톡(나와의 채팅)으로 보내 봅니다.":"Agree to 'Send KakaoTalk message'; you'll come back here and a test summary is sent to your 'Chat with me'."}</div></li>
       </ol>
       <p class="hint">${ko?"요약은 카카오톡 <b>나와의 채팅</b>으로 옵니다. 카톡 한 통은 200자까지라 길면 2~4통으로 나눠 옵니다. 토큰은 서버 비공개 공간에만 저장되고 서버가 자동으로 연장합니다. 다른 사람이 받으려면 그 사람 카카오 계정으로 4번(로그인)을 하면 됩니다(앱을 만든 계정이 아니면 개발자 사이트의 팀원으로 추가해야 할 수 있어요).":"Summaries arrive in KakaoTalk 'Chat with me' (200 chars per message, so long summaries come as 2–4 messages). Tokens stay server-side and are renewed automatically."}</p></details>`;
@@ -2590,7 +2612,7 @@ async function finishKakao(){
   try { sessionStorage.setItem("kakao_setup", JSON.stringify({ key: saved.key })); } catch (_) {}
   if (r.error || !r.data?.ok) { toast((ko ? "카카오 연결 실패: " : "Kakao failed: ") + (r.error?.message || r.data?.error || "")); renderApp(); return; }
   const t = await sb.rpc("send_daily_summary", { p_date: today() });
-  toast(t.data === "sent" ? (ko ? "✅ 연결했어요 — 카톡 '나와의 채팅'에 오늘 요약이 왔는지 확인하세요" : "✅ Connected — check KakaoTalk 'Chat with me'") : (ko ? "연결은 됐지만 보내기에 실패했어요 — 아래 '마지막 전송' 오류를 확인하세요" : "Connected, but sending failed — see 'Last sent'"));
+  toast(t.data === "sent" ? (ko ? "연결했어요 — 카톡 '나와의 채팅'에 오늘 요약이 왔는지 확인하세요" : "Connected — check KakaoTalk 'Chat with me'") : (ko ? "연결은 됐지만 보내기에 실패했어요 — 아래 '마지막 전송' 오류를 확인하세요" : "Connected, but sending failed — see 'Last sent'"));
   renderApp();
 }
 const tgApi = async (token, method) => { if (!/^\d+:[\w-]+$/.test(token)) throw new Error("token format"); const r = await fetch(`https://api.telegram.org/bot${token}/${method}`); return r.json(); };
