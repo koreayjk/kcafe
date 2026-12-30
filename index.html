@@ -532,7 +532,8 @@ async function init() {
 }
 async function loadEmployees(){
   // PIN 은 로그인 순간에만 조회 (목록에는 싣지 않음)
-  let { data, error } = await sb.from("employees").select("id,name,name_en,role,active,daily_rate,std_hours,shift_start,shift_end,break_min").order("id");
+  let { data, error } = await sb.from("employees").select("id,name,name_en,role,active,daily_rate,std_hours,shift_start,shift_end,break_min,duty_expense,duty_kit").order("id");
+  if (error) ({ data, error } = await sb.from("employees").select("id,name,name_en,role,active,daily_rate,std_hours,shift_start,shift_end,break_min").order("id")); // 15 SQL 실행 전
   if (error) ({ data, error } = await sb.from("employees").select("id,name,name_en,role,active").order("id")); // 08 SQL 실행 전
   if (error) throw error;
   state.employees = data || [];
@@ -609,8 +610,8 @@ async function resetTestData(){
 
 // ── 탭 라우팅 (role 로 분기) ─────────────────────
 function tabsFor(){
-  if (isAdmin()) return ["dashboard","closing","daily","menurank","report","attendance","payroll","inventory","supply","board","manage"].map((k)=>[k,tt("tab_"+k)]);
-  const t = ["clock","inventory","board"];
+  if (isAdmin()) return ["dashboard","closing","daily","report","attendance","payroll","inventory","supply","manage"].map((k)=>[k,tt("tab_"+k)]);
+  const t = ["clock","inventory"]; // 매장 메모(board) 탭은 단체 채팅방으로 대체되어 숨김 (기록은 보관)
   if ((state.staffMode ? state.liveStaffClosing : state.settings.staff_closing) === "1") t.push("closing");
   return t.map((k)=>[k,tt("tab_"+k)]);
 }
@@ -635,6 +636,7 @@ function renderApp() {
   if (isAdmin() && !state.staffMode && /[?&](code|error)=/.test(location.search)) finishKakao();
 }
 function go(t) { resetCam(); if (t === "board") { board.mode = "list"; board.id = null; } state.tab = t; renderApp(); }
+const BOARD_ON = false;
 const SCREENS = {
   dashboard: () => screenDashboard(),
   manage:    () => screenManage(),
@@ -686,7 +688,7 @@ async function screenDashboard(){
   const supErr = sup.error ? `<div class="setup-note"><svg class=ic><use href=#i-triangle-alert></use></svg> K-Food 공용 테이블(kfr.supply_requests)을 읽지 못했어요: ${esc(sup.error.message)}</div>` : "";
   // 현장 피드: 게시글/댓글 + 오늘 출퇴근을 시간순으로 한 줄에
   const events = [];
-  (notes.data||[]).forEach((n) => {
+  (BOARD_ON ? notes.data||[] : []).forEach((n) => {
     const cnt = n.note_comments?.[0]?.count || 0, commented = cnt && String(n.last_activity_by) !== String(n.author_employee_id);
     events.push({ t: n.last_activity_at, html: `<button class="feed-row feed-btn" onclick="openNote(${n.id})">
       <span class="feed-ico">${commented ? "<svg class=ic><use href=#i-message-circle></use></svg>" : "<svg class=ic><use href=#i-file-text></use></svg>"}</span>
@@ -730,8 +732,8 @@ async function screenDashboard(){
       <div class="kpi ${low.length?"alert":""}"><div class="kpi-label">${ko?"저재고":"Low stock"}</div><div class="kpi-value">${low.length}</div><div class="kpi-sub">${lowTxt}</div></div>
       <div class="kpi ${sup.count?"alert":""}"><div class="kpi-label">${ko?"승인 대기":"Pending approval"}</div><div class="kpi-value">${sup.error?"—":(sup.count||0)}</div><div class="kpi-sub">${ko?"공급요청":"Supply requests"}</div></div>
     </div>
-    <div class="card"><div class="card-head"><h2>${ko?"현장 피드":"Live feed"}${unread.size?`<span class="dot-red">${unread.size}</span>`:""}</h2>
-      <div style="display:flex;gap:8px;align-items:center">${open.count ? `<span class="muted">${ko?"미해결":"Open"} ${open.count}</span>` : ""}<button class="btn-mini" onclick="go('board')">${tt("tab_board")} →</button></div></div>
+    <div class="card"><div class="card-head"><h2>${ko?"현장 피드":"Live feed"}${BOARD_ON && unread.size?`<span class="dot-red">${unread.size}</span>`:""}</h2>
+      ${BOARD_ON ? `<div style="display:flex;gap:8px;align-items:center">${open.count ? `<span class="muted">${ko?"미해결":"Open"} ${open.count}</span>` : ""}<button class="btn-mini" onclick="go('board')">${tt("tab_board")} →</button></div>` : ""}</div>
       ${events.slice(0, 20).map((e) => e.html).join("") || `<p class="empty">${ko?"최근 7일간 소식이 없습니다.":"Nothing in the last 7 days."}</p>`}</div>`;
 }
 
@@ -751,7 +753,9 @@ async function screenManage(){
         <label>${ko?"출근":"In"} <input type="time" value="${toHM(e.shift_start)}" onchange="updateEmployee(${e.id},'shift_start',this.value)"></label>
         <label>${ko?"퇴근":"Out"} <input type="time" value="${toHM(e.shift_end)}" onchange="updateEmployee(${e.id},'shift_end',this.value)"></label>
         <label>${ko?"기준":"Std"} <input type="number" min="1" max="24" step="0.5" value="${Number(e.std_hours)}" onchange="updateEmployee(${e.id},'std_hours',Number(this.value)||8)">h</label>
-        <label>${ko?"휴게":"Break"} <input type="number" min="0" max="180" step="5" value="${Number(e.break_min)}" onchange="updateEmployee(${e.id},'break_min',Number(this.value)||0)">${ko?"분":"m"}</label></div>` : ""}
+        <label>${ko?"휴게":"Break"} <input type="number" min="0" max="180" step="5" value="${Number(e.break_min)}" onchange="updateEmployee(${e.id},'break_min',Number(this.value)||0)">${ko?"분":"m"}</label>
+        ${e.duty_expense !== undefined && e.role === "STAFF" ? `<label><input type="checkbox" ${e.duty_expense?"checked":""} onchange="updateEmployee(${e.id},'duty_expense',this.checked)"> ${ko?"지출 담당 (매니저)":"Expenses (manager)"}</label>
+        <label><input type="checkbox" ${e.duty_kit?"checked":""} onchange="updateEmployee(${e.id},'duty_kit',this.checked)"> ${ko?"밀키트 담당":"Meal kits"}</label>` : ""}</div>` : ""}
     </div>`).join("");
   const s = state.settings;
   const hasStore = s.store_lat && s.store_lng;
@@ -1270,7 +1274,8 @@ const isTracked = (i) => i.daily_check || Number(i.reorder_level) > 0;
 const inv = { items:[], move:{ itemId:"", type:"OUT" }, req:{}, reqNote:"", reqCat:"DRINK", filter:"CHECK", check:{}, usageOpen:null, adminCat:"DRINK" };
 
 async function loadInventoryItems(){
-  let r = await sb.from("inventory_items").select("id,name,name_en,unit,stock,reorder_level,active,sort,category,groups,daily_check,unit_cost").order("sort").order("id");
+  let r = await sb.from("inventory_items").select("id,name,name_en,unit,stock,reorder_level,active,sort,category,groups,daily_check,unit_cost,orderable").order("sort").order("id");
+  if (r.error) r = await sb.from("inventory_items").select("id,name,name_en,unit,stock,reorder_level,active,sort,category,groups,daily_check,unit_cost").order("sort").order("id"); // 15 SQL 실행 전
   if (r.error) r = await sb.from("inventory_items").select("id,name,name_en,unit,stock,reorder_level,active,sort,category,groups,daily_check").order("sort").order("id"); // 11 SQL 실행 전
   if (r.error) r = await sb.from("inventory_items").select("id,name,name_en,unit,stock,reorder_level,active,sort").order("sort").order("id"); // 08 SQL 실행 전
   if (r.error) throw r.error;
@@ -1336,7 +1341,7 @@ async function screenInventory(){
         ${rows || `<p class="empty">${ko?"품목이 없습니다.":"No items."}</p>`}</div>
       ${moveCard}
     </div>
-    <div class="card" id="reqCard"><h2>${tl("order_request")}</h2>${requestFormHTML(items)}</div>
+    <div class="card" id="reqCard"><h2>${tl("order_request")}</h2>${requestFormHTML(items.filter((i) => i.orderable !== false))}</div>
     <div class="card"><h2>${tl("my_requests")}</h2>${reqList || `<p class="empty">—</p>`}</div>
     <div class="card"><h2>${tl("ledger")}</h2>${ledger ? `<div class="tscroll"><table class="data-table">
       <thead><tr><th>${ko?"날짜":"Date"}</th><th>${tt("item")}</th><th></th><th class="num">±</th><th class="num">${ko?"재고":"Stock"}</th><th>${ko?"담당":"By"}</th>${isAdmin()?"<th></th>":""}</tr></thead>
@@ -1446,10 +1451,10 @@ function setReq(id, v){ inv.req[id] = Math.max(0, Number(v) || 0); document.quer
 function stepReq(id, d){ inv.req[id] = Math.max(0, (Number(inv.req[id]) || 0) + d); document.querySelectorAll(".rq_" + id).forEach((el) => { el.value = inv.req[id] || ""; }); refreshReqSummary(); }
 function refreshReqSummary(){ const n = Object.values(inv.req).filter((q) => Number(q) > 0).length, b = $("rqSave"); if (b) b.disabled = !n; }
 function requestLowItems(){
-  inv.items.filter((i) => i.active !== false && isLow(i)).forEach((i) => {
+  inv.items.filter((i) => i.active !== false && i.orderable !== false && isLow(i)).forEach((i) => {
     if (!(Number(inv.req[i.id]) > 0)) inv.req[i.id] = Math.max(1, Number(i.reorder_level) * 2 - Number(i.stock));
   });
-  const first = inv.items.find((i) => i.active !== false && isLow(i)); if (first) inv.reqCat = itemCat(first);
+  const first = inv.items.find((i) => i.active !== false && i.orderable !== false && isLow(i)); if (first) inv.reqCat = itemCat(first);
   screenInventory().then(() => $("reqCard")?.scrollIntoView({ block:"start" }));
 }
 async function addCatalogItem(){
@@ -1490,7 +1495,8 @@ async function itemAdminHTML(){
     return `<div class="item-row ${i.active===false?"off":""}">
       <div><b>${esc(i.name)}</b>${i.name_en ? `<span class="m-en">${esc(i.name_en)}</span>` : ""}
         <span class="m-en">${itemGroups(i).map((g) => esc(g.split("/")[1])).join(" · ")}</span>
-        <select class="cat-sel" aria-label="category" onchange="updateItemCat(${i.id}, this.value)">${Object.keys(INV_CATS).map((c) => `<option value="${c}" ${itemCat(i)===c?"selected":""}>${invCatLabel(c)}</option>`).join("")}</select></div>
+        <select class="cat-sel" aria-label="category" onchange="updateItemCat(${i.id}, this.value)">${Object.keys(INV_CATS).map((c) => `<option value="${c}" ${itemCat(i)===c?"selected":""}>${invCatLabel(c)}</option>`).join("")}</select>
+        ${i.orderable !== undefined ? `<label class="chk-toggle" style="margin-top:4px"><input type="checkbox" ${i.orderable?"checked":""} onchange="updateItem(${i.id},'orderable',this.checked)"> ${ko?"주문요청에 표시 (S&R)":"In order requests (S&R)"}</label>` : ""}</div>
       <input aria-label="unit" value="${esc(i.unit||"")}" onchange="updateItem(${i.id},'unit',this.value.trim())">
       <input aria-label="reorder level" type="number" min="0" step="any" value="${qtyFmt(i.reorder_level)}" onchange="updateItem(${i.id},'reorder_level',Number(this.value)||0)">
       ${i.unit_cost !== undefined ? `<input aria-label="unit cost" type="number" min="0" step="any" placeholder="₱" value="${i.unit_cost ?? ""}" onchange="updateItem(${i.id},'unit_cost',this.value===''?null:Number(this.value))">` : "<span></span>"}
@@ -1900,6 +1906,10 @@ function svgTrend(labels, series){
 }
 
 // ── 메뉴 순위 ──
+function repSwitchHTML(){
+  const ko = state.lang === "ko", v = sales.repView || "report";
+  return `<div class="fchips" style="margin:0 0 16px">${[["report", ko?"월별 보고서":"Monthly report"], ["rank", ko?"메뉴 순위":"Menu ranking"]].map(([k, l]) => `<button class="fchip ${v===k?"on":""}" onclick="sales.repView='${k}';sales.rankMonth=sales.repMonth=(sales.repMonth||sales.rankMonth);renderScreen()">${l}</button>`).join("")}</div>`;
+}
 async function screenMenuRank(){
   await loadMenus();
   const month = sales.rankMonth ||= thisMonth(), { start, end } = monthRange(month), ko = state.lang === "ko";
@@ -1910,8 +1920,8 @@ async function screenMenuRank(){
   const by = sales.rankBy, marginView = by === "margin" ? await marginHTML(agg) : "", list = Object.entries(agg).map(([id, o]) => ({ id, ...o, m: menuById(id) })).sort((a, b) => (by === "rev" ? b.rev - a.rev : (b.q + b.free) - (a.q + a.free)));
   const max = Math.max(...list.map((r) => by === "rev" ? r.rev : r.q + r.free), 1), totQ = list.reduce((s, r) => s + r.q, 0), totR = list.reduce((s, r) => s + r.rev, 0);
   const catAgg = {}; list.forEach((r) => { const c = menuCat(r.m); catAgg[c] = (catAgg[c]||0) + r.rev; });
-  $("screen").innerHTML = `<div class="report-title">${tt("tab_menurank")} <span>· ${month}</span></div>
-    <div class="filter-bar"><input type="month" value="${month}" max="${thisMonth()}" aria-label="month" onchange="sales.rankMonth=this.value;screenMenuRank()">
+  $("screen").innerHTML = `<div class="report-title">${tt("tab_report")} <span>· ${month}</span></div>${repSwitchHTML()}
+    <div class="filter-bar"><input type="month" value="${month}" max="${thisMonth()}" aria-label="month" onchange="sales.rankMonth=sales.repMonth=this.value;screenMenuRank()">
       <div class="fchips" style="margin:0">${[["q", ko?"판매 수량":"By quantity"], ["rev", ko?"매출액":"By revenue"], ["margin", ko?"<svg class=ic><use href=#i-trending-up></use></svg> 원가·마진":"<svg class=ic><use href=#i-trending-up></use></svg> Margin"]].map(([k, l]) => `<button class="fchip ${by===k?"on":""}" onclick="sales.rankBy='${k}';screenMenuRank()">${l}</button>`).join("")}</div></div>
     ${marginView || `<div class="grid-2">
       <div class="card"><h2>${ko?"메뉴별":"By menu"} <span class="muted">${totQ}${ko?"잔/개":" sold"} · ${fmt(totR)}</span></h2>
@@ -1927,6 +1937,7 @@ async function screenMenuRank(){
 
 // ── 월별 보고서 ──
 async function screenReport(){
+  if (sales.repView === "rank") return screenMenuRank();
   await loadMenus();
   const month = sales.repMonth ||= thisMonth(), months = monthsEnding(month, 6), ko = state.lang === "ko";
   const first = monthRange(months[0]).start, { end, prev } = monthRange(month);
@@ -1951,7 +1962,7 @@ async function screenReport(){
   const top = Object.entries(cur.lines).sort((a, b) => b[1].rev - a[1].rev).slice(0, 5);
   const wdAvg = cur.wd.map((v, i) => cur.wdN[i] ? v / cur.wdN[i] : 0), wdMax = Math.max(...wdAvg, 1);
   const trend = months.map(stat);
-  $("screen").innerHTML = `<div class="report-title">${tt("tab_report")} <span>· ${month}</span></div>
+  $("screen").innerHTML = `<div class="report-title">${tt("tab_report")} <span>· ${month}</span></div>${repSwitchHTML()}
     <div class="filter-bar"><input type="month" value="${month}" max="${thisMonth()}" aria-label="month" onchange="sales.repMonth=this.value;screenReport()"></div>
     <div class="kpi-row four">
       <div class="kpi accent"><div class="kpi-label">${ko?"매출":"Sales"}</div><div class="kpi-value">${fmt(cur.sales)}</div>${delta(cur.sales, pv?.sales)}</div>
@@ -2125,26 +2136,37 @@ function shiftCalc(e, date, recs){
   reg = Math.min(reg, p.std * 60);
   return { reg, ot, late, early, open };
 }
+async function holidaysIn(start, end){
+  const { data, error } = await sb.from("holidays").select("date,name,kind,rate").gte("date", start).lte("date", end).order("date");
+  return error ? [] : (data || []); // 15 SQL 실행 전이면 공휴일 없이 계산
+}
+const holLabel = (h, ko) => h.kind === "REGULAR" ? (ko ? `정기 ${Math.round(h.rate*100)}%` : `Regular ${Math.round(h.rate*100)}%`) : (ko ? `특별 ${Math.round(h.rate*100)}%` : `Special ${Math.round(h.rate*100)}%`);
 async function computePayroll(period, empIds){
   const [att, adj, trips] = await Promise.all([
     sb.from("attendance").select("id,employee_id,date,clock_in,clock_out,manual_edit,verified").gte("date", period.start).lte("date", period.end).order("clock_in"),
     sb.from("pay_adjustments").select("id,employee_id,date,kind,amount,note").gte("date", period.start).lte("date", period.end).order("date"),
     sb.from("trash_trips").select("id,employee_id,date,fare,photo_path,photo_purged_at,admin_edit,note,created_at").gte("date", period.start).lte("date", period.end).order("date"),
   ]).then(([a, b, t]) => [a, b, t.error ? { data: [] } : t]); // 13 SQL 실행 전이면 교통비 없이 계산
+  const hols = await holidaysIn(period.start, period.end), holBy = Object.fromEntries(hols.map((h) => [h.date, h]));
+  const unworkedOn = state.settings.holiday_unworked_pay === "1";
   if (att.error) throw att.error;
   const otOn = state.settings.ot_enabled !== "0", mult = Number(state.settings.ot_multiplier || 1);
   return empIds.map((id) => {
     const e = empById(id), p = empPay(e), hourly = p.rate / p.std, mine = (att.data||[]).filter((r) => r.employee_id === id), byDate = {};
     mine.forEach((r) => (byDate[r.date] ||= []).push(r));
     const days = Object.keys(byDate).sort().map((d) => { const c = shiftCalc(e, d, byDate[d]);
-      return { date:d, recs:byDate[d], ...c, pay: round2(c.reg / 60 * hourly), otPay: otOn ? round2(c.ot / 60 * hourly * mult) : 0 }; });
+      const pay = round2(c.reg / 60 * hourly), otPay = otOn ? round2(c.ot / 60 * hourly * mult) : 0, hol = holBy[d] || null;
+      return { date:d, recs:byDate[d], ...c, pay, otPay, hol, holPay: hol ? round2((pay + otPay) * (Number(hol.rate) - 1)) : 0 }; });
     const adjs = (adj.data||[]).filter((a) => a.employee_id === id);
     const s = (f) => days.reduce((t, d) => t + d[f], 0);
     const other = adjs.filter((a) => a.kind !== "MINUS").reduce((t, a) => t + Number(a.amount), 0), ded = adjs.filter((a) => a.kind === "MINUS").reduce((t, a) => t + Number(a.amount), 0);
     const basic = round2(s("pay")), otPay = round2(s("otPay"));
     const myTrips = (trips.data||[]).filter((x) => x.employee_id === id), transport = round2(myTrips.reduce((t, x) => t + Number(x.fare), 0));
-    return { id, e, p, hourly, days, adjs, trips: myTrips, transport, worked: days.filter((d) => d.reg > 0).length, reg: s("reg"), ot: s("ot"), late: s("late"), early: s("early"), open: days.filter((d) => d.open).length,
-      basic, otPay, other: round2(other), ded: round2(ded), net: round2(basic + otPay + transport + other - ded) };
+    // 정기공휴일에 쉰 날: 설정이 켜져 있고, 이 기간에 하루라도 근무한 직원에게 일급 지급 (지난 날짜만)
+    const holOff = unworkedOn && days.some((d) => d.reg > 0) ? hols.filter((h) => h.kind === "REGULAR" && h.date <= today() && !days.some((d) => d.date === h.date && d.reg > 0)) : [];
+    const holiday = round2(s("holPay") + holOff.length * p.rate);
+    return { id, e, p, hourly, days, adjs, trips: myTrips, transport, holOff, holiday, holWorked: days.filter((d) => d.hol && d.reg + d.ot > 0), worked: days.filter((d) => d.reg > 0).length, reg: s("reg"), ot: s("ot"), late: s("late"), early: s("early"), open: days.filter((d) => d.open).length,
+      basic, otPay, other: round2(other), ded: round2(ded), net: round2(basic + otPay + holiday + transport + other - ded) };
   });
 }
 const pay = { month:null, half:null, open:null };
@@ -2162,6 +2184,7 @@ async function screenPayroll(){
       <td><b>${esc(empName(r.e))}</b>${r.open ? ` <span class="tag-due">${ko?"퇴근누락":"no out"} ${r.open}</span>` : ""}</td>
       <td class="num">${r.worked}</td><td class="num">${fmtH(r.reg)}</td><td class="num ${r.late?"neg":""}">${r.late ? `${r.late}${ko?"분":"m"}` : "—"}</td>
       <td class="num">${r.ot ? fmtH(r.ot) : "—"}</td><td class="num">${fmt2(r.basic)}</td><td class="num">${r.otPay ? fmt2(r.otPay) : "—"}</td>
+      <td class="num">${r.holiday ? fmt2(r.holiday) : "—"}</td>
       <td class="num">${r.transport ? `${fmt2(r.transport)} <span class="muted">(${r.trips.length})</span>` : "—"}</td>
       <td class="num">${r.other ? fmt2(r.other) : "—"}</td><td class="num ${r.ded?"neg":""}">${r.ded ? "−" + fmt2(r.ded) : "—"}</td>
       <td class="num"><b>${fmt2(r.net)}</b></td>
@@ -2171,17 +2194,18 @@ async function screenPayroll(){
     <div class="filter-bar"><input type="month" value="${pay.month}" aria-label="month" onchange="pay.month=this.value;pay.open=null;screenPayroll()">
       <div class="fchips" style="margin:0">${[[1, ko?"1일~15일":"1st–15th"], [2, ko?"16일~말일":"16th–end"]].map(([h, l]) => `<button class="fchip ${pay.half===h?"on":""}" onclick="pay.half=${h};pay.open=null;screenPayroll()">${l}</button>`).join("")}</div></div>
     <div class="card"><div class="tscroll"><table class="data-table pay-table">
-      <thead><tr><th>${ko?"직원":"Staff"}</th><th class="num">${ko?"근무일":"Days"}</th><th class="num">${ko?"정규":"Reg."}</th><th class="num">${ko?"지각":"Late"}</th><th class="num">OT</th><th class="num">${ko?"기본급":"Basic"}</th><th class="num">${ko?"OT수당":"OT pay"}</th><th class="num">${ko?"교통비":"Transport"}</th><th class="num">${ko?"기타지급":"Other"}</th><th class="num">${ko?"공제":"Deduct."}</th><th class="num">${ko?"실지급":"Net"}</th><th></th></tr></thead>
-      <tbody>${rows || `<tr><td colspan="12" class="empty">—</td></tr>`}</tbody></table></div>
+      <thead><tr><th>${ko?"직원":"Staff"}</th><th class="num">${ko?"근무일":"Days"}</th><th class="num">${ko?"정규":"Reg."}</th><th class="num">${ko?"지각":"Late"}</th><th class="num">OT</th><th class="num">${ko?"기본급":"Basic"}</th><th class="num">${ko?"OT수당":"OT pay"}</th><th class="num">${ko?"공휴일":"Holiday"}</th><th class="num">${ko?"교통비":"Transport"}</th><th class="num">${ko?"기타지급":"Other"}</th><th class="num">${ko?"공제":"Deduct."}</th><th class="num">${ko?"실지급":"Net"}</th><th></th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="13" class="empty">—</td></tr>`}</tbody></table></div>
       <p class="hint">${ko?"직원 이름을 누르면 근무시간표가 열립니다. 계산: 근무 시간표(관리 탭의 출근·퇴근 시각) 안에서 일한 시간만 인정 → 지각·조퇴는 그만큼 자동 차감, 5시간 넘게 근무하면 휴게시간 제외, 일급 ÷ 기준시간 × 근무시간. 퇴근 시각 30분 이상 지나서 퇴근하면 OT(30분 단위).":"Tap a name for the timesheet. Only time inside the shift counts (late/early is deducted), break is excluded for shifts over 5h, pay = daily rate ÷ standard hours × hours. Staying 30+ min past shift end counts as OT (30-min blocks)."}</p></div>
-    ${detail ? payDetailHTML(detail, period, paidBy[detail.id], ended) : ""}`;
+    ${detail ? payDetailHTML(detail, period, paidBy[detail.id], ended) : ""}
+    ${await holidayCardHTML(period)}`;
 }
 function payDetailHTML(r, period, paid, ended){
   const ko = state.lang === "ko";
   const days = r.days.map((d) => `<tr><td>${d.date.slice(5)} <span class="muted">${weekday(d.date)}</span></td>
       <td class="num">${d.recs.map((x) => timeHM(x.clock_in)).join("<br>")}</td><td class="num">${d.recs.map((x) => x.clock_out ? timeHM(x.clock_out) : `<span class="tag-due">?</span>`).join("<br>")}</td>
       <td class="num">${fmtH(d.reg)}</td><td class="num ${d.late?"neg":""}">${d.late ? d.late + (ko?"분":"m") : ""}${d.early ? `<div class="neg">${ko?"조퇴":"early"} ${d.early}${ko?"분":"m"}</div>` : ""}</td>
-      <td class="num">${d.ot ? fmtH(d.ot) : ""}</td><td class="num">${fmt2(d.pay + d.otPay)}</td>
+      <td class="num">${d.ot ? fmtH(d.ot) : ""}</td><td class="num">${fmt2(d.pay + d.otPay + d.holPay)}${d.hol ? `<div class="muted">${esc(holLabel(d.hol, ko))}</div>` : ""}</td>
       <td>${d.recs.some((x) => x.manual_edit) ? `<span class="muted">${ko?"수정됨":"edited"}</span>` : ""}</td></tr>`).join("");
   const adjs = r.adjs.map((a) => `<div class="prev-row"><span>${a.date.slice(5)} · ${a.kind==="MINUS" ? (ko?"공제":"Deduction") : (ko?"기타 지급":"Other pay")}${a.note ? ` <span class="muted">· ${esc(a.note)}</span>` : ""}</span>
       <span><b class="${a.kind==="MINUS"?"neg":""}">${a.kind==="MINUS"?"−":"+"}${fmt2(a.amount)}</b> ${paid ? "" : `<button class="link-del" aria-label="delete" onclick="delAdj(${a.id})">✕</button>`}</span></div>`).join("");
@@ -2200,6 +2224,7 @@ function payDetailHTML(r, period, paid, ended){
     <div class="report-pl" style="margin-top:14px">
       <div class="pl-row"><span>${ko?"기본급":"Basic pay"} (${fmtH(r.reg)})</span><b>${fmt2(r.basic)}</b></div>
       <div class="pl-row"><span>${ko?"OT 수당":"Overtime pay"} (${fmtH(r.ot)})</span><b>${fmt2(r.otPay)}</b></div>
+      ${r.holiday ? `<div class="pl-row"><span>${ko?"공휴일 수당":"Holiday pay"} <span class="muted">${[...r.holWorked.map((d) => `${d.date.slice(5)} ${holLabel(d.hol, ko)}`), ...r.holOff.map((h) => `${h.date.slice(5)} ${ko?"쉼·일급":"off, daily rate"}`)].join(" · ")}</span></span><b>${fmt2(r.holiday)}</b></div>` : ""}
       ${r.transport ? `<div class="pl-row"><span><svg class=ic><use href=#i-trash-2></use></svg> ${ko?"교통비 (쓰레기 운반)":"Transport (garbage trips)"} ${r.trips.length}${ko?"회":"×"}</span><b>${fmt2(r.transport)}</b></div>` : ""}
       <div class="pl-row"><span>${ko?"기타 지급":"Other pay"}</span><b>${fmt2(r.other)}</b></div>
       <div class="pl-row"><span>${ko?"공제":"Deductions"}</span><b>−${fmt2(r.ded)}</b></div>
@@ -2233,7 +2258,7 @@ async function markPaid(empId){
   const exp = await sb.from("expenses").insert({ date: today() < period.end ? today() : period.end, category:"LABOR", amount: r.net, note: `${ko?"급여":"Wages"} ${r.e.name} ${period.start.slice(5)}~${period.end.slice(5)}`, created_by: state.user.id }).select("id").single();
   if (exp.error) { toast(tt("save_fail") + exp.error.message); return; }
   const run = await sb.from("payroll_runs").insert({ employee_id: empId, period_start: period.start, period_end: period.end, days: r.worked, regular_hours: round2(r.reg/60), ot_hours: round2(r.ot/60), late_min: r.late,
-    basic: r.basic, ot_pay: r.otPay, transport: r.transport, other_pay: r.other, deductions: r.ded, net: r.net, details: r.days.map((d) => ({ date:d.date, reg:d.reg, ot:d.ot, late:d.late, early:d.early, pay:d.pay, ot_pay:d.otPay })), expense_id: exp.data.id, paid_by: state.user.id });
+    basic: r.basic, ot_pay: r.otPay, holiday: r.holiday, transport: r.transport, other_pay: r.other, deductions: r.ded, net: r.net, details: r.days.map((d) => ({ date:d.date, reg:d.reg, ot:d.ot, late:d.late, early:d.early, pay:d.pay, ot_pay:d.otPay, hol_pay:d.holPay, holiday:d.hol?.name || null })), expense_id: exp.data.id, paid_by: state.user.id });
   if (run.error) { await sb.from("expenses").delete().eq("id", exp.data.id); toast(tt("save_fail") + run.error.message); return; }
   toast(ko ? "지급 완료 처리했습니다" : "Marked as paid"); screenPayroll();
 }
@@ -2258,6 +2283,7 @@ async function printPayslip(empId){
     <table><thead><tr><th>Date</th><th>Day</th><th>Time In</th><th>Time Out</th><th>Regular Hrs</th><th>OT Hrs</th><th>Late</th><th>Basic Pay</th><th>OT Pay</th><th>Employee Initial/Signature</th></tr></thead><tbody>${rows}</tbody></table>
     <table class="sum"><tr><th>PAYROLL SUMMARY</th><th>AMOUNT</th></tr>
       <tr><td>Basic Pay</td><td>${fmt2(r.basic)}</td></tr><tr><td>Overtime Pay</td><td>${fmt2(r.otPay)}</td></tr>
+      ${r.holiday ? `<tr><td>Holiday Pay (${[...r.holWorked.map((d) => `${d.date.slice(5).replace("-", ".")} ${d.hol.name} ${Math.round(d.hol.rate*100)}%`), ...r.holOff.map((h) => `${h.date.slice(5).replace("-", ".")} ${h.name} unworked`)].join(", ")})</td><td>${fmt2(r.holiday)}</td></tr>` : ""}
       ${r.transport ? `<tr><td>Transport Allowance (garbage to IM Center: ${r.trips.map((x) => x.date.slice(5).replace("-", ".")).join(", ")})</td><td>${fmt2(r.transport)}</td></tr>` : ""}
       <tr><td>Other Pay / Benefits</td><td>${fmt2(r.other)}</td></tr><tr><td>Deductions</td><td>${r.ded ? "−" + fmt2(r.ded) : fmt2(0)}</td></tr>
       <tr><td><b>Net Pay</b></td><td><b>${fmt2(r.net)}</b></td></tr></table>
@@ -2424,6 +2450,41 @@ async function addShift(){
 }
 
 
+// ── 공휴일 (급여 탭 아래): 날짜별 배율 등록 ──
+const holUi = { year: null };
+async function holidayCardHTML(period){
+  const ko = state.lang === "ko", y = holUi.year ||= Number(period.start.slice(0, 4)) < 2027 ? 2027 : Number(period.start.slice(0, 4));
+  const { data, error } = await sb.from("holidays").select("date,name,kind,rate").gte("date", `${y}-01-01`).lte("date", `${y}-12-31`).order("date");
+  if (error) return `<div class="card"><h2>${ko?"공휴일":"Holidays"}</h2><p class="setup-note">${ko?"Supabase SQL Editor 에서 supabase/15_holidays_duties.sql 을 실행하면 켜집니다.":"Run supabase/15_holidays_duties.sql to enable."}</p></div>`;
+  const rows = (data||[]).map((h) => `<div class="prev-row"><span>${h.date.slice(5)} <span class="muted">${weekday(h.date)}</span> · ${esc(h.name)}</span>
+      <span><span class="status ${h.kind==="REGULAR"?"s-REJECTED":"s-SHIPPING"}">${esc(holLabel(h, ko))}</span> <button class="link-del" aria-label="delete" onclick="delHoliday('${h.date}')">✕</button></span></div>`).join("");
+  return `<div class="card" id="holCard"><div class="card-head"><h2>${ko?"공휴일":"Holidays"} <span class="muted">${(data||[]).length}${ko?"일":" days"}</span></h2>
+      <div class="fchips" style="margin:0">${[y-1, y, y+1].map((v) => `<button class="fchip ${v===y?"on":""}" onclick="holUi.year=${v};screenPayroll()">${v}</button>`).join("")}</div></div>
+    ${rows || `<p class="muted">${ko?"등록된 공휴일이 없습니다.":"No holidays yet."}</p>`}
+    <div class="add-form" style="margin-top:12px"><input id="holDate" type="date" min="${y}-01-01" max="${y}-12-31" style="flex:none;max-width:150px" aria-label="date">
+      <input id="holName" placeholder="${ko?"이름 (예: Eid al-Fitr)":"Name (e.g. Eid al-Fitr)"}">
+      <select id="holKind"><option value="REGULAR">${ko?"정기 200%":"Regular 200%"}</option><option value="SPECIAL">${ko?"특별 130%":"Special 130%"}</option></select>
+      <button class="btn-mini" onclick="addHoliday()">${ko?"추가":"Add"}</button></div>
+    <label class="chk-toggle" style="margin-top:12px;font-size:14px"><input type="checkbox" ${state.settings.holiday_unworked_pay==="1"?"checked":""} onchange="setHolidayUnworked(this.checked)"> ${ko?"정기공휴일에 쉰 직원에게도 일급 지급":"Pay the daily rate on regular holidays not worked"}</label>
+    <p class="hint">${ko?"공휴일에 일하면 그날 급여(정규+OT)에 배율이 적용됩니다: 정기공휴일 200%, 특별휴일 130%. 체크하면 정기공휴일에 쉰 날도 일급을 줍니다(필리핀 법 기준, 그 기간에 하루라도 근무한 직원만). 이드처럼 나중에 발표되는 휴일은 여기서 추가하세요. 이미 지급 완료한 기간에는 반영되지 않습니다.":"Working on a holiday multiplies that day's pay (regular + OT): regular holidays 200%, special days 130%. When checked, regular holidays not worked are paid the daily rate (PH law; only for staff who worked in that period). Add holidays announced later, like Eid, here. Paid periods are not changed."}</p></div>`;
+}
+async function addHoliday(){
+  const ko = state.lang === "ko", date = $("holDate").value, name = $("holName").value.trim(), kind = $("holKind").value;
+  if (!date || !name) { toast(ko ? "날짜와 이름을 입력하세요" : "Enter a date and name"); return; }
+  const { error } = await sb.from("holidays").upsert({ date, name, kind, rate: kind === "REGULAR" ? 2 : 1.3 });
+  if (error) { toast(tt("save_fail") + error.message); return; }
+  toast(tt("saved")); screenPayroll();
+}
+async function delHoliday(date){
+  if (!confirm(state.lang === "ko" ? `${date} 공휴일을 지울까요?` : `Delete the holiday on ${date}?`)) return;
+  const { error } = await sb.from("holidays").delete().eq("date", date);
+  if (error) { toast(tt("save_fail") + error.message); return; }
+  screenPayroll();
+}
+async function setHolidayUnworked(on){
+  await setSetting("holiday_unworked_pay", on ? "1" : "0"); screenPayroll();
+}
+
 async function myPayHTML(){
   const me = empById(state.user.id); if (!me || me.daily_rate === undefined) return "";
   const ko = state.lang === "ko", cp = currentPeriod(), period = payPeriod(cp.month, cp.half);
@@ -2432,6 +2493,7 @@ async function myPayHTML(){
     <div class="kv"><span>${ko?"근무":"Worked"}</span><b>${r.worked}${ko?"일":"d"} · ${fmtH(r.reg)}</b></div>
     ${r.late ? `<div class="kv"><span>${ko?"지각":"Late"}</span><b class="neg">${r.late}${ko?"분":"m"}</b></div>` : ""}
     ${r.ot ? `<div class="kv"><span>OT</span><b>${fmtH(r.ot)}</b></div>` : ""}
+    ${r.holiday ? `<div class="kv"><span>${ko?"공휴일 수당":"Holiday pay"}</span><b>${fmt2(r.holiday)}</b></div>` : ""}
     ${r.transport ? `<div class="kv"><span><svg class=ic><use href=#i-trash-2></use></svg> ${ko?"교통비":"Transport"}</span><b>${r.trips.length}${ko?"회":"×"} · ${fmt2(r.transport)}</b></div>` : ""}
     <div class="kv"><span>${ko?"예상 급여":"Estimated pay"}</span><b>${fmt2(r.net)}</b></div>
     <p class="hint">${ko?`지급일 ${period.end.slice(5)} · 근무시간표(${toHM(me.shift_start)}–${toHM(me.shift_end)}) 기준, 지각·조퇴는 차감됩니다.`:`Pay day ${period.end.slice(5)} · based on your shift ${toHM(me.shift_start)}–${toHM(me.shift_end)}; late/early time is deducted.`}</p></div>`;
