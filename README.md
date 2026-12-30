@@ -19,6 +19,7 @@
    - [`supabase/13_trash_trips.sql`](supabase/13_trash_trips.sql) — 쓰레기 운반(IM센터) 교통비: 직원 사진 기록(하루 1회, 금액·날짜는 서버가 결정) → 급여 '교통비'로 자동 합산, 지급 완료 기간은 잠금
    - [`supabase/14_kakao_alert.sql`](supabase/14_kakao_alert.sql) — 매일 요약을 카카오톡 "나에게 보내기"로 받기(텔레그램과 선택). http 확장 사용, 카카오 토큰은 `cafe_private` 에만 저장·서버가 자동 갱신, 200자 단위로 나눠 전송
    - [`supabase/15_holidays_duties.sql`](supabase/15_holidays_duties.sql) — 공휴일 급여(정기 200% · 특별 130%, 2027년 공휴일 등록), 직원 담당(지출 · 밀키트), 재고 주문요청은 S&R 품목만
+   - [`supabase/16_ledger_weekly.sql`](supabase/16_ledger_weekly.sql) — 공유 장부(입금 · 카페 매출 · 확정된 지출, K-Food 본사 화면에서 읽기), 토요일 주간 확정(토~금 현금 · GCash), 지출 증거사진, 밀키트 픽업 · 가격
 2. **Integrations → Data API → Settings → Exposed schemas** 에 `cafe`, `cafe_test` 추가 (`kfr` 도 유지)
 3. 앱 접속 → `사장` / PIN `0000` 로그인 → **관리** 탭에서 PIN 변경, 직원 추가
 4. 매장 안에서 **관리 → 📍 지금 위치를 매장 좌표로 등록** (출근 지오펜스 기준점, 기본 반경 100m)

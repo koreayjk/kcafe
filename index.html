@@ -288,6 +288,12 @@ textarea { width:100%; border:1.5px solid #D8CDBD; border-radius:12px; padding:1
 .menu-mng select { border:1px solid #D8CDBD; border-radius:8px; padding:8px; font-size:13px; width:100%; }
 .menu-mng .peso-field input { padding:8px; font-size:13px; }
 .menu-mng.off { opacity:.55; }
+.menu-mng.kit { grid-template-columns:1fr 120px auto; }
+.led-row { display:grid; grid-template-columns:44px 1fr auto 88px 24px; gap:8px; align-items:center; padding:8px 0; border-bottom:1px solid #F0E9DD; font-size:13px; }
+.led-row .in { color:#2E6B3A; } .led-row .out { color:#9A3B2E; } .led-row .bal { text-align:right; color:#7A6E60; font-variant-numeric:tabular-nums; }
+.pend-row { display:flex; gap:8px; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid #F0E9DD; font-size:13px; flex-wrap:wrap; }
+.pend-row .acts { display:flex; gap:6px; align-items:center; }
+@media(max-width:560px){ .led-row { grid-template-columns:40px 1fr auto 24px; } .led-row .bal { display:none; } }
 @media(max-width:560px){ .menu-mng { grid-template-columns:1fr 1fr; } }
 .login-logo-img { max-width:200px; border-radius:16px; }
 .topbar-logo { height:40px; border-radius:8px; }
@@ -368,7 +374,7 @@ button { transition:background-color .15s cubic-bezier(.22,1,.36,1), border-colo
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- icons: lucide (ISC) --><symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2" /><circle cx="12" cy="12" r="2" /><path d="M6 12h.01M18 12h.01" /></symbol><symbol id="i-brush" viewBox="0 0 24 24"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08" /><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol><symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" /><path d="M8.5 2h7" /><path d="M7 16h10" /></symbol><symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M12 8v13" /><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" /><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" /></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></symbol><symbol id="i-log-in" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" x2="3" y1="12" y2="12" /></symbol><symbol id="i-log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" x2="9" y1="12" y2="12" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /><path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-package-check" viewBox="0 0 24 24"><path d="m16 16 2 2 4-4" /><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" /><path d="m7.5 4.27 9 5.15" /><polyline points="3.29 7 12 12 20.71 7" /><line x1="12" x2="12" y1="22" y2="12" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /><path d="m21.854 2.147-10.94 10.939" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /><line x1="10" x2="10" y1="11" y2="17" /><line x1="14" x2="14" y1="11" y2="17" /></symbol><symbol id="i-trending-up" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></symbol><symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- icons: lucide (ISC) --><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /> <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" /> <path d="M12 17.5v-11" /></symbol><symbol id="i-shopping-basket" viewBox="0 0 24 24"><path d="m15 11-1 9" /> <path d="m19 11-4-7" /> <path d="M2 11h20" /> <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4" /> <path d="M4.5 15.5h15" /> <path d="m5 11 4-7" /> <path d="m9 11 1 9" /></symbol><symbol id="i-calendar-check" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="m9 16 2 2 4-4" /></symbol><symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2" /><circle cx="12" cy="12" r="2" /><path d="M6 12h.01M18 12h.01" /></symbol><symbol id="i-brush" viewBox="0 0 24 24"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08" /><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol><symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" /><path d="M8.5 2h7" /><path d="M7 16h10" /></symbol><symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M12 8v13" /><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" /><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" /></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></symbol><symbol id="i-log-in" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" x2="3" y1="12" y2="12" /></symbol><symbol id="i-log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" x2="9" y1="12" y2="12" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /><path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-package-check" viewBox="0 0 24 24"><path d="m16 16 2 2 4-4" /><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" /><path d="m7.5 4.27 9 5.15" /><polyline points="3.29 7 12 12 20.71 7" /><line x1="12" x2="12" y1="22" y2="12" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /><path d="m21.854 2.147-10.94 10.939" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /><line x1="10" x2="10" y1="11" y2="17" /><line x1="14" x2="14" y1="11" y2="17" /></symbol><symbol id="i-trending-up" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></symbol><symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></symbol></svg>
 <div id="root"><div class="loading">불러오는 중… / Loading…</div></div>
 <script>
 // ════════════════════════════════════════════════════════
@@ -426,6 +432,7 @@ const I18N = {
   tab_attendance:{ko:"근태",en:"Attendance"},
   tab_supply:{ko:"공급요청",en:"Supply Requests"},
   tab_manage:{ko:"관리",en:"Settings"},
+  tab_ledger:{ko:"장부",en:"Ledger"}, tab_expense:{ko:"지출",en:"Expenses",tl:"Gastos"}, tab_kit:{ko:"밀키트",en:"Meal kits",tl:"Meal kit"},
   coming_soon:{ko:"준비 중인 화면입니다",en:"Coming soon",tl:"Malapit na"},
   save:{ko:"저장",en:"Save",tl:"I-save"},
   saved:{ko:"저장되었습니다",en:"Saved / Na-save"},
@@ -610,9 +617,12 @@ async function resetTestData(){
 
 // ── 탭 라우팅 (role 로 분기) ─────────────────────
 function tabsFor(){
-  if (isAdmin()) return ["dashboard","closing","daily","report","attendance","payroll","inventory","supply","manage"].map((k)=>[k,tt("tab_"+k)]);
+  if (isAdmin()) return ["dashboard","closing","daily","report","ledger","attendance","payroll","inventory","supply","manage"].map((k)=>[k,tt("tab_"+k)]);
   const t = ["clock","inventory"]; // 매장 메모(board) 탭은 단체 채팅방으로 대체되어 숨김 (기록은 보관)
   if ((state.staffMode ? state.liveStaffClosing : state.settings.staff_closing) === "1") t.push("closing");
+  const me = empById(state.user.id) || {};
+  if (me.duty_expense) t.push("expense");
+  if (me.duty_kit) t.push("kit");
   return t.map((k)=>[k,tt("tab_"+k)]);
 }
 function renderApp() {
@@ -650,6 +660,9 @@ const SCREENS = {
   daily:      () => screenDaily(),
   menurank:   () => screenMenuRank(),
   report:     () => screenReport(),
+  ledger:     () => screenLedger(),
+  expense:    () => screenExpense(),
+  kit:        () => screenKit(),
 };
 async function renderScreen() {
   try { await (SCREENS[state.tab] || SCREENS[tabsFor()[0][0]])(); }
@@ -674,7 +687,7 @@ async function screenDashboard(){
     sb.from("stock_checks").select("date,item_id,diff,employee_id,created_at").gte("date", addDays(d, -6)),
     att.data?.length ? sb.from("clean_photos").select("attendance_id,area").in("attendance_id", att.data.map((a) => a.id)) : Promise.resolve({ data: [] }),
   ]);
-  const cleanN = {}; (cleans.data||[]).forEach((c) => (cleanN[c.attendance_id] ||= new Set()).add(c.area));
+  const cleanN = {}; (cleans.data||[]).forEach((c) => { if (CLEAN_AREAS[c.area]) (cleanN[c.attendance_id] ||= new Set()).add(c.area); });
   const itemNm = (id) => itemName((inv.data||[]).find((i) => i.id === id)) || `#${id}`;
   const attRows = att.data || []; attRows.forEach((r) => photoRows.set(r.id, r));
   const working = attRows.filter((a) => a.clock_in && !a.clock_out);
@@ -722,8 +735,9 @@ async function screenDashboard(){
       ${bad.length ? `<div class="muted">${bad.map((c) => `${esc(itemNm(c.item_id))} ${Number(c.diff)>0?"+":""}${qtyFmt(c.diff)}`).join(", ")}</div>` : ""}</div><span class="muted">${ago(t)}</span></button>` }); });
   events.sort((a, b) => new Date(b.t) - new Date(a.t));
   const pp = (() => { const c = currentPeriod(); return payPeriod(c.month, c.half); })();
+  const nudge = await ledgerNudgeHTML();
   $("screen").innerHTML = `<div class="report-title">${ko?"오늘의 매장":"Today at the cafe"} <span>· ${d}</span></div>
-    ${supErr}
+    ${supErr}${nudge}
     ${cst.streak >= 3 ? `<button class="payday cash-alert" onclick="go('report')"><svg class=ic><use href=#i-triangle-alert></use></svg> ${ko?`현금이 ${cst.streak}일 연속 부족합니다 · 이번 달 누적 ${diffTxt(cst.total)} — 보고서 보기`:`Cash short ${cst.streak} days in a row · month ${diffTxt(cst.total)}`} →</button>` : ""}
     ${d === pp.end ? `<button class="payday" onclick="pay.month=null;go('payroll')"><svg class=ic><use href=#i-banknote></use></svg> ${ko?`오늘은 급여일입니다 (${pp.start.slice(5)} ~ ${pp.end.slice(5)}) — 급여 확인하기`:`Pay day today (${pp.start.slice(5)} – ${pp.end.slice(5)}) — open payroll`} →</button>` : ""}
     <div class="kpi-row four">
@@ -887,6 +901,7 @@ async function screenClock(){
     ? `<div class="clock-state on">● ${tt("on_duty")}</div>
        <div class="clock-sub">${state.lang==="ko" ? `${timeHM(open.clock_in)}부터` : `since ${timeHM(open.clock_in)}`} · ${fmtDur(durMin(open.clock_in, new Date()))} · ${distTxt(open.distance_m)} ${open.verified?"<svg class=ick><use href=#i-circle-check></use></svg>":"<svg class=icw><use href=#i-triangle-alert></use></svg>"}</div>
        ${cleanCardHTML(open, latest)}
+       ${await weeklyCleanHTML(open)}
        <button class="btn-primary" id="clockOutBtn" onclick="clockOut(${open.id})" ${need && nClean < 4 ? "disabled" : ""}>${need && nClean < 4 ? `<svg class=ic><use href=#i-brush></use></svg> ${nClean}/4 · ` : ""}${tl("clock_out")}</button>
        ${need && nClean < 4 ? `<button class="link-btn" onclick="clockOut(${open.id}, true)">${tt("clean_skip")}</button>` : ""}`
     : `<div class="clock-state">${tl("off_duty")}</div>
@@ -1009,7 +1024,7 @@ async function screenAttendance(){
   if (error) ({ data, error } = await sb.from("attendance").select(cols).gte("date", `${month}-01`).lte("date", end).order("clock_in"));
   if (error) throw error;
   const cp = data?.length ? await sb.from("clean_photos").select("attendance_id,area").in("attendance_id", data.map((r) => r.id)) : { data: [] };
-  const cleanN = {}; (cp.data||[]).forEach((c) => (cleanN[c.attendance_id] ||= new Set()).add(c.area));
+  const cleanN = {}; (cp.data||[]).forEach((c) => { if (CLEAN_AREAS[c.area]) (cleanN[c.attendance_id] ||= new Set()).add(c.area); });
   const rows = attState.rows = data || [];
   rows.forEach((r) => photoRows.set(r.id, r));
   const ko = state.lang === "ko", d0 = today();
@@ -1655,9 +1670,10 @@ const menuCatLabel = (c) => state.lang==="ko" ? MENU_CATS[c].ko : MENU_CATS[c].e
 const EXP_CATS = {
   INGREDIENTS:{ko:"재료비",en:"Ingredients"}, ELECTRIC:{ko:"전기세",en:"Electricity"}, WATER:{ko:"수도세",en:"Water"},
   INTERNET:{ko:"인터넷비용",en:"Internet"}, RENT:{ko:"월세",en:"Rent"}, LABOR:{ko:"직원월급",en:"Wages"}, MARKETING:{ko:"홍보비용",en:"Marketing"},
-  SUPPLIES:{ko:"소모품·용품",en:"Supplies"}, EQUIPMENT:{ko:"장비·비품",en:"Equipment"}, OTHER:{ko:"기타",en:"Other"},
+  SUPPLIES:{ko:"소모품·용품",en:"Supplies"}, EQUIPMENT:{ko:"장비·비품",en:"Equipment"}, KIT:{ko:"밀키트",en:"Meal kits"}, OTHER:{ko:"기타",en:"Other"},
 };
 const EXP_LEGACY = { DAIRY:{ko:"우유·유제품",en:"Milk & dairy"}, PACKAGING:{ko:"포장재",en:"Packaging"}, REPAIR:{ko:"수리·유지보수",en:"Repairs"} };
+const STAFF_EXP_CATS = ["INGREDIENTS","SUPPLIES","ELECTRIC","WATER","INTERNET","EQUIPMENT","MARKETING","OTHER"];
 const expCatLabel = (c) => { const e = EXP_CATS[c] || EXP_LEGACY[c]; return !e ? (c || "—") : (state.lang==="ko" ? e.ko : e.en); };
 const WEEKDAYS = { ko:["일","월","화","수","목","금","토"], en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"] };
 const weekday = (d) => WEEKDAYS[state.lang==="ko"?"ko":"en"][new Date(d+"T00:00:00").getDay()];
@@ -1760,7 +1776,8 @@ async function screenClosing(){
       <p class="hint">${tt("closing_hint")}</p>
       <div class="section-label">${tl("today_expenses")} · ${cl.date.slice(5)}</div>
       ${expRows || `<p class="muted" style="margin-bottom:8px">—</p>`}
-      ${expenseFormHTML("cx", false)}
+      <p class="hint">${ko?"지출은 '지출' 탭에서 증거사진과 함께 올립니다.":"Expenses are added in the Expenses tab with a photo."}</p>
+      ${await weekSoFarHTML()}
       ${prev.data?.length ? `<div class="section-label">${tl("prev_closing")}</div>${prev.data.map((p) => `<button class="prev-row prev-btn ${p.date===cl.date?"sel":""}" onclick="changeClosingDate('${p.date}')" ${!isAdmin() && p.date < minClosingDate() ? "disabled" : ""}><span>${p.date} ${weekday(p.date)}</span><b>${fmt(closingTotal(p))}</b></button>`).join("")}` : ""}
     </div></div>`;
   recalcClosing();
@@ -2008,9 +2025,7 @@ async function screenReport(){
 async function manageSalesHTML(){
   await loadMenus();
   const ko = state.lang === "ko", month = sales.expMonth ||= thisMonth(), { start, end } = monthRange(month);
-  const [{ data: exps }, cm, recHTML] = await Promise.all([
-    sb.from("expenses").select("id,date,category,amount,note,created_by").gte("date", start).lt("date", end).order("date", { ascending:false }).order("id", { ascending:false }),
-    menuCostMap(), recurringHTML()]);
+  const [kitsRes, cm] = await Promise.all([sb.from("meal_kits").select("*").order("sort").order("id"), menuCostMap()]);
   const menuRows = Object.keys(MENU_CATS).map((c) => {
     const ms = (state.menusAll||[]).filter((m) => menuCat(m) === c); if (!ms.length) return "";
     return `<div class="section-label">${menuCatLabel(c)}</div>` + ms.map((m) => `<div class="menu-mng ${m.active===false?"off":""}">
@@ -2019,7 +2034,6 @@ async function manageSalesHTML(){
       <div class="peso-field"><span>${PESO}</span><input type="number" inputmode="decimal" min="0" aria-label="price" value="${Number(m.price)}" onchange="updateMenu('${esc(m.id)}','price',Number(this.value)||0)"></div>
       <button class="mng-del" onclick="updateMenu('${esc(m.id)}','active',${m.active===false})">${m.active===false?(ko?"복구":"Restore"):(ko?"숨김":"Hide")}</button></div>`).join("");
   }).join("");
-  const expTotal = (exps||[]).reduce((s, e) => s + Number(e.amount), 0);
   return `<div class="card"><h2>${ko?"메뉴":"Menu"}</h2>
       <div class="add-form">
         <input id="mnName" placeholder="${ko?"메뉴명":"Name"}"><input id="mnNameEn" placeholder="${ko?"영문명":"English name"}">
@@ -2028,13 +2042,7 @@ async function manageSalesHTML(){
         <button class="btn-mini" onclick="addMenu()">${ko?"추가":"Add"}</button></div>
       ${menuRows || `<p class="empty">${ko?"메뉴가 없습니다.":"No menu items."}</p>`}
       <p class="hint">${ko?"가격을 바꿔도 지난 마감 매출은 그대로입니다(마감 때 단가를 함께 저장). 안 파는 메뉴는 '숨김'.":"Changing a price doesn't change past closings. Hide items you no longer sell."}</p></div>
-    <div class="card"><div class="card-head"><h2>${ko?"지출":"Expenses"} <span class="muted">${fmt(expTotal)}</span></h2>
-        <input type="month" value="${month}" max="${thisMonth()}" aria-label="month" onchange="sales.expMonth=this.value;renderScreen()" style="border:1px solid #D8CDBD;border-radius:9px;padding:6px 8px"></div>
-      ${expenseFormHTML("mx", true)}
-      ${recHTML}
-      <div class="section-label">${ko?"이 달 지출":"This month"}</div>
-      ${(exps||[]).map((e) => `<div class="prev-row"><span>${e.date.slice(5)} · ${esc(expCatLabel(e.category))}${e.note ? ` <span class="muted">· ${esc(e.note)}</span>` : ""}${e.created_by ? ` <span class="muted">· ${esc(empName(empById(e.created_by)))}</span>` : ""}</span>
-        <span><b>${fmt(e.amount)}</b> <button class="link-del" aria-label="delete" onclick="delExpense(${e.id})">✕</button></span></div>`).join("") || `<p class="empty">—</p>`}</div>`;
+    ${mealKitCardHTML(kitsRes)}`;
 }
 async function addMenu(){
   const name = $("mnName").value.trim(), price = Number($("mnPrice").value);
@@ -2148,7 +2156,6 @@ async function computePayroll(period, empIds){
     sb.from("trash_trips").select("id,employee_id,date,fare,photo_path,photo_purged_at,admin_edit,note,created_at").gte("date", period.start).lte("date", period.end).order("date"),
   ]).then(([a, b, t]) => [a, b, t.error ? { data: [] } : t]); // 13 SQL 실행 전이면 교통비 없이 계산
   const hols = await holidaysIn(period.start, period.end), holBy = Object.fromEntries(hols.map((h) => [h.date, h]));
-  const unworkedOn = state.settings.holiday_unworked_pay === "1";
   if (att.error) throw att.error;
   const otOn = state.settings.ot_enabled !== "0", mult = Number(state.settings.ot_multiplier || 1);
   return empIds.map((id) => {
@@ -2162,9 +2169,8 @@ async function computePayroll(period, empIds){
     const other = adjs.filter((a) => a.kind !== "MINUS").reduce((t, a) => t + Number(a.amount), 0), ded = adjs.filter((a) => a.kind === "MINUS").reduce((t, a) => t + Number(a.amount), 0);
     const basic = round2(s("pay")), otPay = round2(s("otPay"));
     const myTrips = (trips.data||[]).filter((x) => x.employee_id === id), transport = round2(myTrips.reduce((t, x) => t + Number(x.fare), 0));
-    // 정기공휴일에 쉰 날: 설정이 켜져 있고, 이 기간에 하루라도 근무한 직원에게 일급 지급 (지난 날짜만)
-    const holOff = unworkedOn && days.some((d) => d.reg > 0) ? hols.filter((h) => h.kind === "REGULAR" && h.date <= today() && !days.some((d) => d.date === h.date && d.reg > 0)) : [];
-    const holiday = round2(s("holPay") + holOff.length * p.rate);
+    // 쉰 공휴일은 무급 (상시 10인 미만 사업장). 일한 날만 배율 적용
+    const holOff = [], holiday = round2(s("holPay"));
     return { id, e, p, hourly, days, adjs, trips: myTrips, transport, holOff, holiday, holWorked: days.filter((d) => d.hol && d.reg + d.ot > 0), worked: days.filter((d) => d.reg > 0).length, reg: s("reg"), ot: s("ot"), late: s("late"), early: s("early"), open: days.filter((d) => d.open).length,
       basic, otPay, other: round2(other), ded: round2(ded), net: round2(basic + otPay + holiday + transport + other - ded) };
   });
@@ -2363,7 +2369,8 @@ async function showTrashPhoto(id){
 
 // ── 퇴근 전 청소 사진 (매장·야외·주방·화장실) ──
 const CLEAN_AREAS = { STORE:{ko:"매장",en:"Store",tl:"Tindahan"}, OUTSIDE:{ko:"야외",en:"Outside",tl:"Labas"}, KITCHEN:{ko:"주방",en:"Kitchen",tl:"Kusina"}, RESTROOM:{ko:"화장실",en:"Restroom",tl:"Banyo"} };
-const areaLabel = (a) => { const e = CLEAN_AREAS[a]; return !e ? a : (state.lang==="ko" ? e.ko : e.en); };
+const WEEKLY_AREAS = { FRIDGE:{ko:"냉장고",en:"Fridge",tl:"Ref"}, DESSERT_FRIDGE:{ko:"디저트 냉장고",en:"Dessert fridge",tl:"Ref ng dessert"}, KITCHEN_SHELF:{ko:"주방 선반",en:"Kitchen shelf",tl:"Estante sa kusina"}, CAFE_SHELF:{ko:"카페 선반",en:"Cafe shelf",tl:"Estante sa cafe"}, TRAYS:{ko:"쟁반 닦기",en:"Trays",tl:"Mga tray"} };
+const areaLabel = (a) => { const e = CLEAN_AREAS[a] || WEEKLY_AREAS[a]; return !e ? a : (state.lang==="ko" ? e.ko : e.en); };
 const cleanShots = {}; // area → 방금 찍은 사진 미리보기 URL
 function cameraModal(title, facing){
   return new Promise(async (resolve) => {
@@ -2415,10 +2422,11 @@ async function takeCleanPhoto(attId, area){
 }
 async function showCleanPhotos(attId){
   const latest = await cleanPhotosFor(attId); if (!latest) return;
-  const list = Object.keys(CLEAN_AREAS).map((a) => latest[a]).filter((p) => p && p.photo_path);
+  const areas = [...Object.keys(CLEAN_AREAS), ...Object.keys(WEEKLY_AREAS).filter((a) => latest[a])];
+  const list = areas.map((a) => latest[a]).filter((p) => p && p.photo_path);
   const signed = list.length ? (await sb.storage.from(STORAGE_BUCKET).createSignedUrls(list.map((p) => p.photo_path), 300)).data || [] : [];
   const m = document.createElement("div"); m.className = "modal"; m.setAttribute("role", "dialog");
-  m.innerHTML = `<div class="clean-gallery">${Object.keys(CLEAN_AREAS).map((a) => { const p = latest[a], k = list.indexOf(p), u = k >= 0 ? signed[k]?.signedUrl : null;
+  m.innerHTML = `<div class="clean-gallery">${areas.map((a) => { const p = latest[a], k = list.indexOf(p), u = k >= 0 ? signed[k]?.signedUrl : null;
     return `<figure>${u ? `<img src="${u}" alt="">` : `<div class="clean-missing">${p?.photo_purged_at ? "<svg class=ic><use href=#i-camera></use></svg>✕" : "—"}</div>`}<figcaption>${areaLabel(a)}${p ? ` · ${timeHM(p.created_at)}` : ""}</figcaption></figure>`; }).join("")}</div>`;
   m.onclick = () => m.remove(); document.body.appendChild(m);
 }
@@ -2465,8 +2473,7 @@ async function holidayCardHTML(period){
       <input id="holName" placeholder="${ko?"이름 (예: Eid al-Fitr)":"Name (e.g. Eid al-Fitr)"}">
       <select id="holKind"><option value="REGULAR">${ko?"정기 200%":"Regular 200%"}</option><option value="SPECIAL">${ko?"특별 130%":"Special 130%"}</option></select>
       <button class="btn-mini" onclick="addHoliday()">${ko?"추가":"Add"}</button></div>
-    <label class="chk-toggle" style="margin-top:12px;font-size:14px"><input type="checkbox" ${state.settings.holiday_unworked_pay==="1"?"checked":""} onchange="setHolidayUnworked(this.checked)"> ${ko?"정기공휴일에 쉰 직원에게도 일급 지급":"Pay the daily rate on regular holidays not worked"}</label>
-    <p class="hint">${ko?"공휴일에 일하면 그날 급여(정규+OT)에 배율이 적용됩니다: 정기공휴일 200%, 특별휴일 130%. 체크하면 정기공휴일에 쉰 날도 일급을 줍니다(필리핀 법 기준, 그 기간에 하루라도 근무한 직원만). 이드처럼 나중에 발표되는 휴일은 여기서 추가하세요. 이미 지급 완료한 기간에는 반영되지 않습니다.":"Working on a holiday multiplies that day's pay (regular + OT): regular holidays 200%, special days 130%. When checked, regular holidays not worked are paid the daily rate (PH law; only for staff who worked in that period). Add holidays announced later, like Eid, here. Paid periods are not changed."}</p></div>`;
+    <p class="hint">${ko?"공휴일에 일하면 그날 급여(정규+OT)에 배율이 적용됩니다: 정기공휴일 200%, 특별휴일 130%. 쉰 공휴일은 무급입니다(상시 10인 미만 사업장). 이드처럼 나중에 발표되는 휴일은 여기서 추가하세요. 이미 지급 완료한 기간에는 반영되지 않습니다.":"Working on a holiday multiplies that day's pay (regular + OT): regular holidays 200%, special days 130%. Holidays not worked are unpaid (fewer than 10 regular workers). Add holidays announced later, like Eid, here. Paid periods are not changed."}</p></div>`;
 }
 async function addHoliday(){
   const ko = state.lang === "ko", date = $("holDate").value, name = $("holName").value.trim(), kind = $("holKind").value;
@@ -2481,8 +2488,369 @@ async function delHoliday(date){
   if (error) { toast(tt("save_fail") + error.message); return; }
   screenPayroll();
 }
-async function setHolidayUnworked(on){
-  await setSetting("holiday_unworked_pay", on ? "1" : "0"); screenPayroll();
+
+// ── 사진 보기 (지출 영수증 · 밀키트 픽업 · 주간 청소) ──
+const photoReg = new Map();
+const regPhoto = (path, cap) => { const k = photoReg.size + 1; photoReg.set(k, { path, cap }); return k; };
+const photoBtn = (path, cap) => path ? `<button class="photo-btn" aria-label="photo" onclick="viewPhoto(${regPhoto(path, cap)})"><svg class=ic><use href=#i-camera></use></svg></button>` : "";
+async function viewPhoto(k){
+  const r = photoReg.get(k); if (!r) return;
+  const { data, error } = await sb.storage.from(STORAGE_BUCKET).createSignedUrl(r.path, 300);
+  if (error) { toast(error.message); return; }
+  const m = document.createElement("div"); m.className = "modal"; m.setAttribute("role", "dialog");
+  m.innerHTML = `<div><img src="${data.signedUrl}" alt=""><div class="modal-cap">${esc(r.cap || "")}</div></div>`;
+  m.onclick = () => m.remove(); document.body.appendChild(m);
+}
+async function uploadShot(kind, date, blob){
+  const path = `${pathPrefix()}${kind}/${date}/${state.user.id}_${Date.now()}.jpg`;
+  const up = await sb.storage.from(STORAGE_BUCKET).upload(path, blob, { contentType:"image/jpeg", upsert:false });
+  if (up.error) { toast(tt("save_fail") + up.error.message); return null; }
+  return path;
+}
+
+// ── 주간 정산: 토요일 ~ 금요일. 토요일(한국)에 사장이 확정 → 토요일 매출은 다음 주로 ──
+const dowOf = (d) => new Date(d + "T00:00:00").getDay();
+const lastFriday = (d) => addDays(d, -(((dowOf(d) - 5 + 7) % 7) || 7));   // 오늘 이전의 가장 가까운 금요일
+const weekStartOf = (d) => addDays(d, -((dowOf(d) + 1) % 7));               // 그 주의 토요일
+const ledgerStart = () => state.settings.ledger_start || "2027-01-01";
+async function weekWindow(){
+  const { data, error } = await sb.from("weekly_confirms").select("*").order("end_date", { ascending:false }).limit(1);
+  if (error) return null; // 16 SQL 실행 전
+  const last = data?.[0] || null, ls = ledgerStart();
+  let start = last ? addDays(last.end_date, 1) : ls; if (start < ls) start = ls;
+  return { last, start };
+}
+async function closingSums(start, end){
+  const { data } = await sb.from("closings").select("date,cash,gcash").gte("date", start).lte("date", end).order("date");
+  const rows = data || [], sum = (f) => round2(rows.reduce((t, r) => t + Number(r[f] || 0), 0));
+  return { rows, days: rows.length, cash: sum("cash"), gcash: sum("gcash") };
+}
+async function weekSoFarHTML(){
+  const w = await weekWindow(), d = today(); if (!w || w.start > d) return "";
+  const ko = state.lang === "ko", s = await closingSums(w.start, d);
+  return `<div class="section-label">${ko?"확정 전 누계":"Not yet confirmed"} · ${w.start.slice(5)} ~ ${d.slice(5)}</div>
+    <div class="rec-row"><span>${tl("cash")}</span><b>${fmt(s.cash)}</b></div>
+    <div class="rec-row"><span>GCash</span><b>${fmt(s.gcash)}</b></div>
+    <p class="hint">${ko?`마감 ${s.days}일 · 토요일에 사장님이 확정하면 0부터 다시 셉니다. 현금은 센터로 가져가고, GCash는 금액만 확인합니다.`:`${s.days} closings · resets to 0 when the owner confirms on Saturday. Bring the cash to the center; GCash is checked only.`}</p>`;
+}
+async function ledgerNudgeHTML(){
+  const [pe, pk, w] = await Promise.all([
+    sb.from("expenses").select("id", { count:"exact", head:true }).is("confirmed_at", null),
+    sb.from("kit_pickups").select("id", { count:"exact", head:true }).is("confirmed_at", null),
+    weekWindow()]);
+  if (pe.error || pk.error || !w) return "";
+  const ko = state.lang === "ko", weekDue = w.start <= lastFriday(today()), n = (pe.count || 0) + (pk.count || 0);
+  if (!n && !weekDue) return "";
+  const parts = [weekDue ? (ko ? "주간 매출" : "weekly sales") : "", pe.count ? (ko ? `지출 ${pe.count}건` : `${pe.count} expenses`) : "", pk.count ? (ko ? `밀키트 ${pk.count}건` : `${pk.count} meal kit pickups`) : ""].filter(Boolean).join(" · ");
+  return `<button class="payday" onclick="go('ledger')"><svg class=ic><use href=#i-calendar-check></use></svg> ${ko?`확정할 항목: ${parts} — 장부에서 확정하기`:`To confirm: ${parts} — open the ledger`} →</button>`;
+}
+
+// ── 장부 (사장) ──
+const ledger = { month: null };
+const fmtS = (n) => (Number(n) < 0 ? "−" : "") + fmt(Math.abs(Number(n) || 0)), fmt2S = (n) => (Number(n) < 0 ? "−" : "") + fmt2(Math.abs(Number(n) || 0));
+const LEDGER_KINDS = { DEPOSIT:{ko:"입금",en:"Deposit"}, SALES:{ko:"카페 매출",en:"Cafe sales"}, OTHER_IN:{ko:"기타 수입",en:"Other income"}, OTHER_OUT:{ko:"기타 지출",en:"Other expense"} };
+const ledgerKindLabel = (k) => LEDGER_KINDS[k] ? (state.lang === "ko" ? LEDGER_KINDS[k].ko : LEDGER_KINDS[k].en) : expCatLabel(k);
+async function ledgerMonth(month){
+  const { start, end } = monthRange(month), ls = ledgerStart();
+  const [before, rows] = await Promise.all([
+    sb.from("ledger_view").select("amount").gte("date", ls).lt("date", start),
+    sb.from("ledger_view").select("*").gte("date", start > ls ? start : ls).lt("date", end).order("date").order("created_at")]);
+  if (rows.error) return { error: rows.error };
+  const opening = round2((before.data || []).reduce((t, r) => t + Number(r.amount), 0));
+  let bal = opening; const list = (rows.data || []).map((r) => { bal = round2(bal + Number(r.amount)); return { ...r, bal }; });
+  const inn = round2(list.filter((r) => r.amount > 0).reduce((t, r) => t + Number(r.amount), 0)), out = round2(list.filter((r) => r.amount < 0).reduce((t, r) => t - Number(r.amount), 0));
+  return { opening, list, inn, out, closing: bal };
+}
+function ledgerRowsHTML(list, canEdit){
+  const ko = state.lang === "ko";
+  return list.map((r) => `<div class="led-row"><span class="muted">${r.date.slice(5)}</span>
+      <span>${esc(ledgerKindLabel(r.kind))}${r.note ? ` <span class="muted">· ${esc(r.note)}</span>` : ""}</span>
+      <b class="${r.amount >= 0 ? "in" : "out"}">${r.amount >= 0 ? "+" : "−"}${fmt2(Math.abs(r.amount))}</b>
+      <span class="bal">${fmt2S(r.bal)}</span>
+      <span>${canEdit && !(r.kind === "LABOR" || (r.kind === "SALES" && r.key[0] === "L")) ? `<button class="link-del" aria-label="delete" onclick="delLedgerRow('${r.key}','${r.kind}')">✕</button>` : ""}</span></div>`).join("")
+    || `<p class="empty">${ko?"이 달 기록이 없습니다.":"Nothing this month."}</p>`;
+}
+async function screenLedger(){
+  const ko = state.lang === "ko", month = ledger.month ||= thisMonth();
+  const [m, confirmHTML, recHTML] = await Promise.all([ledgerMonth(month), weeklyConfirmHTML(), recurringHTML()]);
+  if (m.error) { $("screen").innerHTML = `<div class="setup-note">${ko?"장부를 쓰려면 supabase/16_ledger_weekly.sql 실행이 필요합니다.":"Run supabase/16_ledger_weekly.sql to use the ledger."}<br>${esc(m.error.message)}</div>`; return; }
+  $("screen").innerHTML = `<div class="report-title">${tt("tab_ledger")}</div>
+    <div class="grid-2">
+      ${confirmHTML}
+      <div class="card"><div class="card-head"><h2>${ko?"공유 장부":"Shared ledger"}</h2>
+          <input type="month" value="${month}" max="${thisMonth()}" aria-label="month" onchange="ledger.month=this.value;screenLedger()" style="border:1px solid #D8CDBD;border-radius:9px;padding:6px 8px"></div>
+        <div class="kpi-row four" style="margin-bottom:12px">
+          <div class="kpi"><div class="kpi-label">${ko?"이월":"Carried over"}</div><div class="kpi-value">${fmtS(m.opening)}</div></div>
+          <div class="kpi"><div class="kpi-label">${ko?"들어온 돈":"In"}</div><div class="kpi-value">${fmt(m.inn)}</div></div>
+          <div class="kpi"><div class="kpi-label">${ko?"나간 돈":"Out"}</div><div class="kpi-value">${fmt(m.out)}</div></div>
+          <div class="kpi accent"><div class="kpi-label">${ko?"잔액":"Balance"}</div><div class="kpi-value">${fmtS(m.closing)}</div></div></div>
+        ${ledgerRowsHTML(m.list, true)}
+        <div class="section-label">${ko?"입금 · 기타 수입/지출":"Deposit · other income or expense"}</div>
+        <div class="add-form"><input id="lgDate" type="date" value="${today()}" max="${today()}" aria-label="date" style="flex:none;max-width:150px">
+          <select id="lgKind" aria-label="kind">${Object.keys(LEDGER_KINDS).filter((k) => k !== "SALES").map((k) => `<option value="${k}">${ledgerKindLabel(k)}</option>`).join("")}</select>
+          <input id="lgAmt" type="number" inputmode="decimal" min="0" placeholder="${PESO}" aria-label="amount" style="max-width:110px">
+          <input id="lgNote" placeholder="${ko?"메모 (예: 1월 운영비)":"Note (e.g. January funds)"}" aria-label="note">
+          <button class="btn-mini" onclick="addLedgerEntry()">${ko?"추가":"Add"}</button></div>
+        <div class="section-label">${ko?"지출 바로 넣기 (사장)":"Add an expense (owner)"}</div>
+        ${expenseFormHTML("lx", true)}
+        ${recHTML}
+        <div class="field" style="margin-top:12px"><label for="lgStart">${ko?"장부 시작일":"Ledger starts on"}</label>
+          <input id="lgStart" type="date" value="${ledgerStart()}" onchange="setSetting('ledger_start', this.value).then(screenLedger)"></div>
+        <p class="hint">${ko?"장부 = 입금 + 카페 매출(가져온 현금) − 확정된 지출(시장 재료·공과금·월세·급여·밀키트). 월세 같은 고정비는 매달 자동으로 들어갑니다. 센터(K-Food 앱 본사 화면)에서도 같은 장부를 봅니다.":"Ledger = deposits + cafe sales (cash brought in) − confirmed expenses (market, bills, rent, wages, meal kits). Fixed costs like rent post monthly. The center sees the same ledger in the K-Food app."}</p>
+      </div>
+    </div>`;
+}
+async function addLedgerEntry(){
+  const ko = state.lang === "ko", amount = Number($("lgAmt").value);
+  if (!(amount > 0)) { toast(ko ? "금액을 입력하세요" : "Enter an amount"); return; }
+  const { error } = await sb.from("ledger_entries").insert({ date: $("lgDate").value || today(), kind: $("lgKind").value, amount, note: $("lgNote").value.trim() || null, created_by: state.user.id });
+  if (error) { toast(tt("save_fail") + error.message); return; }
+  toast(tt("saved")); screenLedger();
+}
+async function delLedgerRow(key, kind){
+  const ko = state.lang === "ko", id = Number(key.slice(1));
+  if (!confirm(ko ? "이 기록을 장부에서 지울까요?" : "Delete this entry?")) return;
+  let error;
+  if (key[0] === "L") ({ error } = await sb.from("ledger_entries").delete().eq("id", id));
+  else {
+    if (kind === "KIT") await sb.from("kit_pickups").update({ confirmed_at: null, confirmed_by: null, expense_id: null }).eq("expense_id", id); // 픽업은 다시 확정 대기로
+    ({ error } = await sb.from("expenses").delete().eq("id", id));
+  }
+  if (error) { toast(tt("save_fail") + error.message); return; }
+  screenLedger();
+}
+
+// 토요일 확정: 주간 매출 · 직원 지출 · 밀키트 픽업 · 주간 청소
+async function weeklyConfirmHTML(){
+  const ko = state.lang === "ko", d = today(), w = await weekWindow();
+  if (!w) return `<div class="card"><div class="setup-note">${ko?"supabase/16_ledger_weekly.sql 실행이 필요합니다.":"Run supabase/16_ledger_weekly.sql."}</div></div>`;
+  const end = lastFriday(d), ready = w.start <= end, cs = weekStartOf(end);
+  const [s, pe, pk, kits, past, wc] = await Promise.all([
+    ready ? closingSums(w.start, end) : null,
+    sb.from("expenses").select("id,date,category,amount,note,photo_path,created_by").is("confirmed_at", null).order("date").order("id"),
+    sb.from("kit_pickups").select("*").is("confirmed_at", null).order("date").order("id"),
+    sb.from("meal_kits").select("id,name,price"),
+    sb.from("weekly_confirms").select("*").order("end_date", { ascending:false }).limit(4),
+    weeklyCleanDone(cs, end)]);
+  const price = Object.fromEntries((kits.data || []).map((k) => [k.id, Number(k.price)]));
+  const kitTotal = (p) => round2((p.items || []).reduce((t, i) => t + (price[i.id] || 0) * Number(i.qty), 0));
+  const missing = ready ? (() => { const have = new Set(s.rows.map((r) => r.date)), out = []; for (let x = w.start; x <= end; x = addDays(x, 1)) if (!have.has(x)) out.push(x); return out; })() : [];
+  const weekBox = ready ? `<div class="reconcile">
+      <div class="rec-row"><span>${ko?"기간":"Period"}</span><b>${w.start.slice(5)} ~ ${end.slice(5)} · ${ko?`마감 ${s.days}일`:`${s.days} closings`}</b></div>
+      <div class="rec-row"><span>${tl("cash")}</span><b>${fmt2(s.cash)}</b></div>
+      <div class="rec-row"><span>GCash <span class="muted">${ko?"(드보라쌤 계좌 · 확인만)":"(checked only)"}</span></span><b>${fmt2(s.gcash)}</b></div></div>
+      ${missing.length ? `<div class="setup-note"><svg class=ic><use href=#i-triangle-alert></use></svg> ${ko?`마감이 없는 날 ${missing.length}일`:`No closing on ${missing.length} days`}: ${missing.slice(-7).map((x) => x.slice(5)).join(", ")}${missing.length > 7 ? (ko ? " 등" : " …") : ""}</div>` : ""}
+      <div class="add-form"><label for="wkCash" style="align-self:center">${ko?"받은 현금":"Cash received"}</label>
+        <div class="peso-field" style="max-width:140px"><span>${PESO}</span><input id="wkCash" type="number" inputmode="decimal" min="0" value="${s.cash}"></div>
+        <button class="btn-mini" onclick="confirmWeek('${w.start}','${end}',${s.days},${s.cash},${s.gcash})"><svg class=ic><use href=#i-circle-check></use></svg> ${ko?"주간 매출 확정":"Confirm week"}</button></div>
+      <p class="hint">${ko?"받은 현금이 장부에 카페 매출(+)로 들어가고, 직원 화면의 누계는 0부터 다시 셉니다.":"Cash received goes into the ledger as cafe sales; the staff running total resets."}</p>`
+    : `<p class="muted">${ko?`다음 확정: ${addDays(lastFriday(d), 8)} (토) — ${w.start.slice(5)}부터 그 전날까지`:`Next: Sat ${addDays(lastFriday(d), 8)}`}</p>`;
+  const expRows = (pe.data || []).map((e) => `<div class="pend-row"><span>${e.date.slice(5)} · ${esc(expCatLabel(e.category))}${e.note ? ` <span class="muted">· ${esc(e.note)}</span>` : ""} <span class="muted">· ${esc(empName(empById(e.created_by)))}</span></span>
+      <span class="acts"><b>${fmt2(e.amount)}</b>${photoBtn(e.photo_path, `${e.date} ${expCatLabel(e.category)} ${fmt2(e.amount)} ${e.note || ""}`)}
+        <button class="btn-mini" onclick="confirmExpense(${e.id})">${ko?"확정":"Confirm"}</button><button class="link-del" aria-label="reject" onclick="rejectExpense(${e.id})">✕</button></span></div>`).join("");
+  const kitRows = (pk.data || []).map((p) => { const t = kitTotal(p);
+    return `<div class="pend-row"><span>${p.date.slice(5)} · ${(p.items || []).map((i) => `${esc(i.name)} ×${i.qty}`).join(", ")} <span class="muted">· ${esc(empName(empById(p.employee_id)))}</span></span>
+      <span class="acts"><b>${t ? fmt2(t) : `<span class="tag-due">${ko?"가격 없음":"No price"}</span>`}</b>${photoBtn(p.photo_path, `${p.date} ${ko?"밀키트 픽업":"Meal kit pickup"}`)}
+        <button class="btn-mini" onclick="confirmKit(${p.id})">${ko?"확정":"Confirm"}</button><button class="link-del" aria-label="reject" onclick="rejectKit(${p.id})">✕</button></span></div>`; }).join("");
+  const cleanTiles = wc ? Object.keys(WEEKLY_AREAS).map((a) => `<span class="chip">${wc[a] ? "<svg class=ick><use href=#i-circle-check></use></svg>" : "—"} ${areaLabel(a)}${wc[a] ? photoBtn(wc[a].photo_path, `${areaLabel(a)} · ${new Date(wc[a].created_at).toLocaleDateString("en-CA").slice(5)} ${timeHM(wc[a].created_at)}`) : ""}</span>`).join("") : "";
+  const pastRows = (past.data || []).map((x, i) => `<div class="prev-row"><span>${x.start_date.slice(5)} ~ ${x.end_date.slice(5)} · ${tl("cash")} ${fmt(x.cash_received)} · GCash ${fmt(x.gcash)}</span>
+      <span class="muted">${ago(x.confirmed_at)}${i === 0 ? ` <button class="link-del" aria-label="undo" onclick="undoWeek(${x.id})">✕</button>` : ""}</span></div>`).join("");
+  return `<div class="card"><h2>${ko?"토요일 확정":"Saturday check"}</h2>
+    <div class="section-label">${ko?"주간 매출 (토~금)":"Weekly sales (Sat–Fri)"}</div>${weekBox}
+    <div class="section-label">${ko?"직원 지출":"Staff expenses"} ${(pe.data || []).length ? `<span class="muted">${(pe.data || []).length}${ko?"건":""} · ${fmt2((pe.data || []).reduce((t, e) => t + Number(e.amount), 0))}</span>` : ""}</div>
+    ${expRows || `<p class="muted">${ko?"확정할 지출이 없습니다.":"Nothing to confirm."}</p>`}
+    ${(pe.data || []).length > 1 ? `<button class="btn-ghost" style="margin-top:8px" onclick="confirmAllExpenses()">${ko?"지출 모두 확정":"Confirm all expenses"}</button>` : ""}
+    <div class="section-label">${ko?"밀키트 픽업":"Meal kit pickups"}</div>
+    ${kitRows || `<p class="muted">${ko?"확정할 픽업이 없습니다.":"Nothing to confirm."}</p>`}
+    ${wc ? `<div class="section-label">${ko?"주간 청소":"Weekly cleaning"} (${Object.keys(WEEKLY_AREAS).filter((a) => wc[a]).length}/5) · ${cs.slice(5)} ~ ${end.slice(5)}</div><div class="order-items">${cleanTiles}</div>` : ""}
+    ${pastRows ? `<div class="section-label">${ko?"지난 확정":"Past weeks"}</div>${pastRows}` : ""}
+  </div>`;
+}
+async function confirmWeek(start, end, days, cash, gcash){
+  const ko = state.lang === "ko", got = Number($("wkCash").value);
+  if (!(got >= 0)) { toast(ko ? "받은 현금을 입력하세요" : "Enter the cash received"); return; }
+  if (!confirm(`${start} ~ ${end}\n${ko?"받은 현금":"Cash received"} ${fmt2(got)} · GCash ${fmt2(gcash)}\n\n${ko?"확정할까요?":"Confirm?"}`)) return;
+  const { error } = await sb.from("weekly_confirms").insert({ start_date: start, end_date: end, days, cash, gcash, cash_received: got, confirmed_by: state.user.id });
+  if (error) { toast(tt("save_fail") + error.message); return; }
+  toast(ko ? "확정했습니다" : "Confirmed"); screenLedger();
+}
+async function undoWeek(id){
+  if (!confirm(state.lang === "ko" ? "이 주간 확정을 취소할까요? 장부의 매출 기록도 지워집니다." : "Undo this week? Its ledger entry is removed too.")) return;
+  const { error } = await sb.from("weekly_confirms").delete().eq("id", id);
+  if (error) { toast(error.message); return; }
+  screenLedger();
+}
+async function confirmExpense(id){
+  const { error } = await sb.from("expenses").update({ confirmed_at: new Date().toISOString(), confirmed_by: state.user.id }).eq("id", id);
+  if (error) { toast(tt("save_fail") + error.message); return; }
+  screenLedger();
+}
+async function confirmAllExpenses(){
+  if (!confirm(state.lang === "ko" ? "대기 중인 지출을 모두 확정할까요?" : "Confirm all pending expenses?")) return;
+  const { error } = await sb.from("expenses").update({ confirmed_at: new Date().toISOString(), confirmed_by: state.user.id }).is("confirmed_at", null);
+  if (error) { toast(tt("save_fail") + error.message); return; }
+  screenLedger();
+}
+async function rejectExpense(id){
+  if (!confirm(state.lang === "ko" ? "이 지출을 반려(삭제)할까요?" : "Reject (delete) this expense?")) return;
+  const { data } = await sb.from("expenses").select("photo_path").eq("id", id).single();
+  const { error } = await sb.from("expenses").delete().eq("id", id).is("confirmed_at", null);
+  if (error) { toast(error.message); return; }
+  if (data?.photo_path) await sb.storage.from(STORAGE_BUCKET).remove([data.photo_path]);
+  screenLedger();
+}
+async function confirmKit(id){
+  const ko = state.lang === "ko";
+  const [{ data: p }, { data: kits }] = await Promise.all([sb.from("kit_pickups").select("*").eq("id", id).single(), sb.from("meal_kits").select("id,name,price")]);
+  if (!p || p.confirmed_at) { screenLedger(); return; }
+  const price = Object.fromEntries((kits || []).map((k) => [k.id, Number(k.price)]));
+  const items = (p.items || []).map((i) => ({ ...i, price: price[i.id] || 0 })), total = round2(items.reduce((t, i) => t + i.price * Number(i.qty), 0));
+  if (items.some((i) => !i.price)) { toast(ko ? "가격이 없는 품목이 있어요. 관리 탭에서 밀키트 가격을 먼저 입력하세요." : "Some items have no price. Set meal kit prices in Settings first."); return; }
+  if (!confirm(`${p.date} ${ko?"밀키트 픽업":"Meal kit pickup"}\n${items.map((i) => `${i.name} ×${i.qty} · ${fmt2(i.price * i.qty)}`).join("\n")}\n${ko?"합계":"Total"} ${fmt2(total)}\n\n${ko?"확정할까요? 장부에 지출로 들어갑니다.":"Confirm? It goes into the ledger as an expense."}`)) return;
+  const now = new Date().toISOString();
+  const exp = await sb.from("expenses").insert({ date: p.date, category: "KIT", amount: total, note: items.map((i) => `${i.name}×${i.qty}`).join(", ").slice(0, 200), created_by: p.employee_id, photo_path: p.photo_path, confirmed_at: now, confirmed_by: state.user.id }).select("id").single();
+  if (exp.error) { toast(tt("save_fail") + exp.error.message); return; }
+  const { error } = await sb.from("kit_pickups").update({ items, expense_id: exp.data.id, confirmed_at: now, confirmed_by: state.user.id }).eq("id", id);
+  if (error) { await sb.from("expenses").delete().eq("id", exp.data.id); toast(tt("save_fail") + error.message); return; }
+  toast(ko ? "확정했습니다" : "Confirmed"); screenLedger();
+}
+async function rejectKit(id){
+  if (!confirm(state.lang === "ko" ? "이 픽업 기록을 반려(삭제)할까요?" : "Reject (delete) this pickup?")) return;
+  const { data } = await sb.from("kit_pickups").select("photo_path").eq("id", id).single();
+  const { error } = await sb.from("kit_pickups").delete().eq("id", id).is("confirmed_at", null);
+  if (error) { toast(error.message); return; }
+  if (data?.photo_path) await sb.storage.from(STORAGE_BUCKET).remove([data.photo_path]);
+  screenLedger();
+}
+
+// ── 지출 (지출 담당 직원): 증거사진 필수, 토요일에 사장 확정 ──
+async function screenExpense(){
+  const ko = state.lang === "ko", d = today();
+  const { data, error } = await sb.from("expenses").select("id,date,category,amount,note,photo_path,confirmed_at").eq("created_by", state.user.id).gte("date", addDays(d, -34)).order("date", { ascending:false }).order("id", { ascending:false });
+  if (error) throw error;
+  const pend = (data || []).filter((e) => !e.confirmed_at);
+  const rows = (data || []).map((e) => `<div class="pend-row"><span>${e.date.slice(5)} · ${esc(expCatLabel(e.category))}${e.note ? ` <span class="muted">· ${esc(e.note)}</span>` : ""}</span>
+      <span class="acts"><b>${fmt2(e.amount)}</b>${photoBtn(e.photo_path, `${e.date} ${expCatLabel(e.category)} ${fmt2(e.amount)}`)}
+        ${e.confirmed_at ? `<span class="status s-DELIVERED">${ko?"확정":"Confirmed"}</span>` : `<span class="status s-REQUESTED">${ko?"대기":"Pending"}</span><button class="link-del" aria-label="delete" onclick="delMyExpense(${e.id})">✕</button>`}</span></div>`).join("");
+  $("screen").innerHTML = `<div class="report-title">${tt("tab_expense")}</div>
+    <div class="grid-2">
+      <div class="card"><h2>${ko?"지출 올리기":"Add an expense"}</h2>
+        <div class="field"><label for="exDate">${ko?"날짜":"Date"}</label><input id="exDate" type="date" value="${d}" max="${d}" min="${addDays(d, -13)}"></div>
+        <div class="field"><label for="exCat">${ko?"분류":"Category"}</label><select id="exCat">${STAFF_EXP_CATS.map((k) => `<option value="${k}">${expCatLabel(k)}</option>`).join("")}</select></div>
+        <div class="field"><label for="exAmt">${ko?"금액":"Amount"}</label><div class="peso-field"><span>${PESO}</span><input id="exAmt" type="number" inputmode="decimal" min="0" placeholder="0"></div></div>
+        <div class="field"><label for="exNote">${ko?"항목":"Item"}</label><input id="exNote" placeholder="${ko?"예: 양파 2kg, 12월 전기세":"e.g. onions 2kg, December electricity"}"></div>
+        <button class="btn-primary" id="exBtn" onclick="addStaffExpense()"><svg class=ic><use href=#i-camera></use></svg> ${ko?"증거 사진 찍고 저장":"Take photo and save"}</button>
+        <p class="hint">${ko?"시장 재료는 산 음식 사진, 전기세·수도세는 고지서 사진을 찍어 주세요. 사진이 있어야 저장됩니다. 토요일에 사장님이 확인하면 '확정'으로 바뀝니다.":"Market items: photo of the food. Bills: photo of the bill. A photo is required. The owner confirms on Saturday. / Kailangan ng litrato."}</p></div>
+      <div class="card"><h2>${ko?"최근 지출":"Recent"} ${pend.length ? `<span class="muted">${ko?"대기":"pending"} ${pend.length} · ${fmt2(pend.reduce((t, e) => t + Number(e.amount), 0))}</span>` : ""}</h2>
+        ${rows || `<p class="empty">${ko?"아직 올린 지출이 없습니다.":"No expenses yet."}</p>`}</div>
+    </div>`;
+}
+async function addStaffExpense(){
+  const ko = state.lang === "ko", amount = Number($("exAmt").value), date = $("exDate").value || today(), category = $("exCat").value, note = $("exNote").value.trim() || null;
+  if (!(amount > 0)) { toast(ko ? "금액을 입력하세요" : "Enter an amount"); return; }
+  const blob = await cameraModal(ko ? "증거 사진 (음식 · 고지서)" : "Proof photo (food · bill)", "environment"); if (!blob) return;
+  const btn = $("exBtn"); if (btn) btn.disabled = true;
+  const path = await uploadShot("expense", date, blob); if (!path) { if (btn) btn.disabled = false; return; }
+  const { error } = await sb.from("expenses").insert({ date, category, amount, note, created_by: state.user.id, photo_path: path, confirmed_at: null });
+  if (error) { await sb.storage.from(STORAGE_BUCKET).remove([path]); toast(tt("save_fail") + error.message); if (btn) btn.disabled = false; return; }
+  toast(tt("saved")); screenExpense();
+}
+async function delMyExpense(id){
+  if (!confirm(state.lang === "ko" ? "이 지출을 지울까요?" : "Delete this expense?")) return;
+  const { data } = await sb.from("expenses").select("photo_path").eq("id", id).single();
+  const { data: del, error } = await sb.from("expenses").delete().eq("id", id).is("confirmed_at", null).select("id");
+  if (error) { toast(error.message); return; }
+  if (!del?.length) toast(state.lang === "ko" ? "이미 확정된 지출은 지울 수 없어요" : "Already confirmed");
+  else if (data?.photo_path) await sb.storage.from(STORAGE_BUCKET).remove([data.photo_path]);
+  screenExpense();
+}
+
+// ── 밀키트 (밀키트 담당 직원): 품목·개수 + 월요일 픽업 사진. 가격은 사장만 ──
+const kitUi = { qty: {}, list: [] };
+async function screenKit(){
+  const ko = state.lang === "ko", d = today();
+  const [kits, picks] = await Promise.all([
+    sb.from("meal_kits").select("id,name,name_en,sort").eq("active", true).order("sort").order("id"),
+    sb.from("kit_pickups").select("id,date,items,photo_path,confirmed_at").eq("employee_id", state.user.id).order("date", { ascending:false }).order("id", { ascending:false }).limit(10)]);
+  if (kits.error) throw kits.error;
+  kitUi.list = kits.data || [];
+  const rows = kitUi.list.map((k) => `<div class="src-row"><span>${esc(k.name)}${!ko && k.name_en ? `<span class="lang-sub">${esc(k.name_en)}</span>` : ""}</span>
+      <div class="stepper"><button aria-label="minus" onclick="stepKit(${k.id},-1)">−</button><input type="number" inputmode="numeric" id="kq_${k.id}" aria-label="count" value="${kitUi.qty[k.id] || ""}" placeholder="0" oninput="kitUi.qty[${k.id}]=Math.max(0,Math.floor(Number(this.value)||0))"><button aria-label="plus" onclick="stepKit(${k.id},1)">+</button></div></div>`).join("");
+  const past = (picks.data || []).map((p) => `<div class="pend-row"><span>${p.date.slice(5)} · ${(p.items || []).map((i) => `${esc(i.name)} ×${i.qty}`).join(", ")}</span>
+      <span class="acts">${photoBtn(p.photo_path, `${p.date} ${ko?"밀키트 픽업":"Meal kit pickup"}`)}${p.confirmed_at ? `<span class="status s-DELIVERED">${ko?"확정":"Confirmed"}</span>` : `<span class="status s-REQUESTED">${ko?"대기":"Pending"}</span><button class="link-del" aria-label="delete" onclick="delKitPickup(${p.id})">✕</button>`}</span></div>`).join("");
+  $("screen").innerHTML = `<div class="report-title">${tt("tab_kit")}</div>
+    <div class="grid-2">
+      <div class="card"><h2>${ko?"밀키트 픽업":"Meal kit pickup"}</h2>
+        <div class="field"><label for="kDate">${ko?"픽업 날짜":"Pickup date"}</label><input id="kDate" type="date" value="${d}" max="${d}" min="${addDays(d, -13)}"></div>
+        ${rows || `<p class="empty">${ko?"사장님이 관리 탭에서 밀키트 품목을 등록하면 여기에 보입니다.":"The owner adds meal kit items in Settings."}</p>`}
+        ${rows ? `<button class="btn-primary" id="kitBtn" style="margin-top:12px" onclick="saveKitPickup()"><svg class=ic><use href=#i-camera></use></svg> ${ko?"픽업 사진 찍고 저장":"Take photo and save"}</button>` : ""}
+        <p class="hint">${ko?"월요일에 받아 온 밀키트의 품목과 개수를 적고, 받은 밀키트를 사진으로 찍어 주세요. 사장님이 확인하면 '확정'으로 바뀝니다.":"Enter what you picked up on Monday and take a photo of it. The owner confirms it. / Kunan ng litrato."}</p></div>
+      <div class="card"><h2>${ko?"최근 픽업":"Recent pickups"}</h2>${past || `<p class="empty">—</p>`}</div>
+    </div>`;
+}
+function stepKit(id, d){ kitUi.qty[id] = Math.max(0, (kitUi.qty[id] || 0) + d); const el = $("kq_" + id); if (el) el.value = kitUi.qty[id] || ""; }
+async function saveKitPickup(){
+  const ko = state.lang === "ko", date = $("kDate").value || today();
+  const items = kitUi.list.filter((k) => kitUi.qty[k.id] > 0).map((k) => ({ id: k.id, name: k.name, qty: kitUi.qty[k.id] }));
+  if (!items.length) { toast(ko ? "받은 개수를 입력하세요" : "Enter the quantities"); return; }
+  const blob = await cameraModal(ko ? "받은 밀키트 사진" : "Photo of the meal kits", "environment"); if (!blob) return;
+  const btn = $("kitBtn"); if (btn) btn.disabled = true;
+  const path = await uploadShot("kit", date, blob); if (!path) { if (btn) btn.disabled = false; return; }
+  const { error } = await sb.from("kit_pickups").insert({ date, employee_id: state.user.id, items, photo_path: path });
+  if (error) { await sb.storage.from(STORAGE_BUCKET).remove([path]); toast(tt("save_fail") + error.message); if (btn) btn.disabled = false; return; }
+  kitUi.qty = {}; toast(tt("saved")); screenKit();
+}
+async function delKitPickup(id){
+  if (!confirm(state.lang === "ko" ? "이 픽업 기록을 지울까요?" : "Delete this pickup?")) return;
+  const { data } = await sb.from("kit_pickups").select("photo_path").eq("id", id).single();
+  const { data: del, error } = await sb.from("kit_pickups").delete().eq("id", id).is("confirmed_at", null).select("id");
+  if (error) { toast(error.message); return; }
+  if (!del?.length) toast(state.lang === "ko" ? "이미 확정된 기록은 지울 수 없어요" : "Already confirmed");
+  else if (data?.photo_path) await sb.storage.from(STORAGE_BUCKET).remove([data.photo_path]);
+  screenKit();
+}
+
+// 관리 탭: 밀키트 품목 · 가격 (사장만)
+function mealKitCardHTML(res){
+  const ko = state.lang === "ko";
+  if (res.error) return `<div class="card"><h2>${ko?"밀키트":"Meal kits"}</h2><div class="setup-note">${ko?"supabase/16_ledger_weekly.sql 실행이 필요합니다.":"Run supabase/16_ledger_weekly.sql."}</div></div>`;
+  const rows = (res.data || []).map((k) => `<div class="menu-mng kit ${k.active===false?"off":""}"><div><b>${esc(k.name)}</b>${k.name_en ? `<span class="m-en">${esc(k.name_en)}</span>` : ""}</div>
+      <div class="peso-field"><span>${PESO}</span><input type="number" inputmode="decimal" min="0" aria-label="price" value="${Number(k.price)}" onchange="updateMealKit(${k.id},'price',Number(this.value)||0)"></div>
+      <button class="mng-del" onclick="updateMealKit(${k.id},'active',${k.active===false})">${k.active===false?(ko?"복구":"Restore"):(ko?"숨김":"Hide")}</button></div>`).join("");
+  return `<div class="card"><h2>${ko?"밀키트 품목 · 가격":"Meal kits · prices"}</h2>
+      <div class="add-form"><input id="mkName" placeholder="${ko?"품목명":"Name"}"><input id="mkNameEn" placeholder="${ko?"영문명":"English name"}">
+        <input id="mkPrice" type="number" inputmode="decimal" min="0" placeholder="${PESO}" style="max-width:90px">
+        <button class="btn-mini" onclick="addMealKit()">${ko?"추가":"Add"}</button></div>
+      ${rows || `<p class="empty">${ko?"밀키트 품목이 없습니다.":"No meal kits yet."}</p>`}
+      <p class="hint">${ko?"가격은 사장님 화면에만 보입니다. 밀키트 담당 직원은 품목과 개수만 적고 픽업 사진을 올립니다. 가격을 바꾸면 그 뒤에 확정하는 픽업부터 적용됩니다.":"Prices are shown to the owner only. Staff enter items and counts with a photo. Price changes apply to pickups confirmed afterwards."}</p></div>`;
+}
+async function addMealKit(){
+  const name = $("mkName").value.trim(); if (!name) { toast(state.lang === "ko" ? "품목명을 입력하세요" : "Enter a name"); return; }
+  const { error } = await sb.from("meal_kits").insert({ name, name_en: $("mkNameEn").value.trim() || null, price: Number($("mkPrice").value) || 0 });
+  if (error) { toast(tt("save_fail") + error.message); return; }
+  toast(tt("saved")); renderScreen();
+}
+async function updateMealKit(id, field, value){
+  const { error } = await sb.from("meal_kits").update({ [field]: value }).eq("id", id);
+  if (error) { toast(tt("save_fail") + error.message); return; }
+  if (field === "active") renderScreen(); else toast(tt("saved"));
+}
+
+// ── 주간 청소 5곳: 일주일(토~금)에 한 번, 누가 찍어도 됨 ──
+async function weeklyCleanDone(start, end){
+  let q = sb.from("clean_photos").select("id,area,photo_path,created_at,employee_id").in("area", Object.keys(WEEKLY_AREAS)).gte("created_at", `${start}T00:00:00+08:00`).order("id");
+  if (end) q = q.lt("created_at", `${addDays(end, 1)}T00:00:00+08:00`);
+  const { data, error } = await q; if (error) return null;
+  const by = {}; (data || []).forEach((p) => { by[p.area] = p; }); return by;
+}
+async function weeklyCleanHTML(open){
+  const ws = weekStartOf(today()), done = await weeklyCleanDone(ws); if (!done) return "";
+  const ko = state.lang === "ko", keys = Object.keys(WEEKLY_AREAS), n = keys.filter((a) => done[a]).length;
+  return `<div class="section-label">${ko?"주간 청소":"Weekly cleaning"} (${n}/5) · ${ws.slice(5)} ~ ${addDays(ws, 6).slice(5)}</div>
+    <div class="clean-grid">${keys.map((a) => `<button class="clean-tile ${done[a]?"done":""}" onclick="takeCleanPhoto(${open.id},'${a}')">
+      ${cleanShots[a] ? `<img src="${cleanShots[a]}" alt="">` : `<span class="clean-ico">${done[a] ? "✓" : "<svg class=ic><use href=#i-camera></use></svg>"}</span>`}
+      <b>${areaLabel(a)}${ko?"":`<span class="lang-sub">${WEEKLY_AREAS[a].tl}</span>`}</b>${done[a] ? `<small>${WEEKDAYS[ko?"ko":"en"][new Date(done[a].created_at).getDay()]} ${timeHM(done[a].created_at)}</small>` : ""}</button>`).join("")}</div>
+    <p class="hint">${ko?"일주일(토~금)에 한 번씩 찍어 주세요. 누가 찍어도 됩니다. 퇴근에는 필요 없습니다.":"Once a week (Sat–Fri), anyone can take them. Not needed to clock out. / Isang beses kada linggo."}</p>`;
 }
 
 async function myPayHTML(){
